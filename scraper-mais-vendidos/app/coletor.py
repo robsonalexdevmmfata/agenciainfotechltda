@@ -15,7 +15,7 @@ Anti-bot real: Shopee e TikTok Shop bloqueiam IP de datacenter com
 frequência. Para uso sério: proxy residencial rotativo e/ou rodar na
 máquina do Alex (IP residencial). Ver README.
 """
-import asyncio, random, re
+import asyncio, os, random, re
 from . import db
 
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -58,7 +58,9 @@ async def _coletar(plataforma, termo, limite=30):
     capturados, json_hits = [], []
     async with async_playwright() as pw:
         browser = await pw.chromium.launch(headless=True)
+        proxy = os.environ.get("SCRAPER_PROXY")
         ctx = await browser.new_context(user_agent=UA, locale="pt-BR",
+                                        proxy={"server": proxy} if proxy else None,
                                         viewport={"width": 1366, "height": 900})
         page = await ctx.new_page()
 

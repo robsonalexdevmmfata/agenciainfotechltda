@@ -20,6 +20,10 @@ def pagina(corpo):
              if os.environ.get("VERCEL") else "")
     return HTMLResponse(f"<meta charset=utf-8><title>Mais Vendidos</title><style>{CSS}</style>{aviso}{corpo}")
 
+@app.get("/health")
+def health():
+    return {"ok": True}
+
 @app.get("/", response_class=HTMLResponse)
 def home(plataforma: str = "", busca: str = ""):
     rows = db.ranking(plataforma or None, busca or None)

@@ -63,3 +63,38 @@ ser preenchido manualmente depois.
 - **Coleta real NÃO roda na Vercel** (sem Playwright/Chromium no serverless e IP de datacenter é bloqueado por Shopee/TikTok). O painel online mostra produtos de **DEMONSTRAÇÃO** marcados com selo. Para dados reais: rodar o coletor local (IP residencial) ou com proxy residencial — ver seção de bloqueio acima.
 - `requirements.txt` = dependências leves da Vercel; `requirements-local.txt` = completo (Playwright + uvicorn) para rodar local.
 - O banco `data/produtos.db` não vai para o GitHub (`.gitignore`); ele só contém demonstração.
+
+## Render (Docker) — passo a passo p/ o Alex
+
+O projeto já vem pronto: `Dockerfile` (Python + Playwright/Chromium,
+FastAPI na porta `$PORT`) e `render.yaml` (Blueprint). Como não há
+conector Render aqui, o login e a conexão do GitHub são do Alex:
+
+1. Entre em https://render.com e crie conta / faça login (pode usar o GitHub).
+2. **New + → Blueprint** e conecte o repositório
+   `robsonalexdevmmfata/agenciainfotechltda`.
+3. Quando pedir o caminho do Blueprint, informe
+   `scraper-mais-vendidos/render.yaml` e confirme a criação.
+   - Alternativa manual: **New + → Web Service**, mesmo repo,
+     Runtime **Docker**, **Root Directory** `scraper-mais-vendidos`,
+     Health Check Path `/health`.
+4. Aguarde o build (instala Chromium, demora alguns minutos) e abra a
+   URL `https://scraper-mais-vendidos.onrender.com` que o Render gerar.
+5. Variáveis de ambiente: `SCRAPER_DB=/data/produtos.db` (já no
+   Blueprint) e, opcional, `SCRAPER_PROXY` com um proxy residencial
+   (formato `http://usuario:senha@host:porta`) para a coleta.
+
+### ⚠️ Limitações honestas no Render
+- **Disco persistente é recurso PAGO no Render.** No plano **free** não
+  há disco: o SQLite em `/data` **apaga a cada restart/deploy** e o
+  serviço dorme após inatividade (primeiro acesso demora ~1 min).
+  Para persistir de verdade: upgrade p/ plano pago + descomentar o
+  bloco `disk:` no `render.yaml`. Sem isso, persistência real continua
+  sendo o SQLite local na máquina do Alex.
+- **Coleta real pode ser bloqueada mesmo no Render**: o IP é de
+  datacenter e Shopee/TikTok Shop bloqueiam esse tipo de IP com
+  frequência (captcha/página vazia). O coletor para e registra o erro
+  em `execucoes`, sem forçar. Para dado real consistente, o caminho é
+  **proxy residencial** (`SCRAPER_PROXY`) ou rodar o coletor local
+  (IP residencial) e usar o Render só como painel.
+- Produtos com selo **DEMONSTRAÇÃO** não são dados reais.

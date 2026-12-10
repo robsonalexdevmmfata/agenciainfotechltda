@@ -1,0 +1,26 @@
+# Blueprint do Render — serviço web Docker
+# Como usar: Render > New > Blueprint > conectar o repo
+# robsonalexdevmmfata/agenciainfotechltda e apontar para este arquivo
+# (scraper-mais-vendidos/render.yaml). Ou crie o Web Service manualmente:
+# Runtime Docker, Root Directory = scraper-mais-vendidos.
+services:
+  - type: web
+    name: scraper-mais-vendidos
+    runtime: docker
+    rootDir: scraper-mais-vendidos
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: SCRAPER_DB
+        value: /data/produtos.db
+      # Proxy residencial (opcional, recomendado p/ coleta real):
+      # - key: SCRAPER_PROXY
+      #   sync: false
+    # ATENÇÃO: disco persistente no Render é recurso PAGO (planos pagos).
+    # No plano free NÃO há disco: o SQLite em /data apaga a cada
+    # restart/deploy. Para persistir, faça upgrade e descomente:
+    # disk:
+    #   name: dados-sqlite
+    #   mountPath: /data
+    #   sizeGB: 1
