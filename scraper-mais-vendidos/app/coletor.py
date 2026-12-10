@@ -28,6 +28,17 @@ ALVOS = {
 SINAIS_BLOQUEIO = ["captcha", "verify", "verifique", "robot", "access denied",
                    "too many requests", "faça login", "log in to continue"]
 
+def extrair_hashtags(*textos):
+    """Hashtags que a própria fonte traz (título/descrição/texto do card).
+    Sem inventar: só o que aparece no texto coletado."""
+    tags, vistos = [], set()
+    for t in textos:
+        for m in re.findall(r"#([\wÀ-ÿ]{2,40})", t or ""):
+            tag = "#" + m.lower()
+            if tag not in vistos:
+                vistos.add(tag); tags.append(tag)
+    return tags[:10]
+
 def _num(txt):
     if not txt: return None
     t = txt.lower().replace(".", "").replace(",", ".")
@@ -50,7 +61,8 @@ def _extrair_shopee_json(data):
             "url": f"https://shopee.com.br/product/{b.get('shopid')}/{b.get('itemid')}",
             "imagem": (f"https://down-br.img.susercontent.com/file/{b['image']}"
                        if b.get("image") else None),
-            "categoria": None, "fonte": "real"})
+            "categoria": None, "fonte": "real",
+            "hashtags": extrair_hashtags(b["name"], b.get("description"))})
     return itens
 
 async def _coletar(plataforma, termo, limite=30):
@@ -106,7 +118,8 @@ async def _coletar(plataforma, termo, limite=30):
                     "plataforma": plataforma, "titulo": linhas[0][:160],
                     "preco": preco, "vendas": int(vendas) if vendas else None,
                     "comissao": None, "loja": None, "url": l["href"].split("?")[0],
-                    "imagem": l["img"], "categoria": termo, "fonte": "real"})
+                    "imagem": l["img"], "categoria": termo, "fonte": "real",
+                    "hashtags": extrair_hashtags(l["texto"])})
         await browser.close()
     # dedup por url + posição no ranking
     vistos, out = set(), []

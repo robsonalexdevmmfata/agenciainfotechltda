@@ -98,3 +98,19 @@ conector Render aqui, o login e a conexão do GitHub são do Alex:
   **proxy residencial** (`SCRAPER_PROXY`) ou rodar o coletor local
   (IP residencial) e usar o Render só como painel.
 - Produtos com selo **DEMONSTRAÇÃO** não são dados reais.
+
+## Radar v2 — visual premium + hashtags virais (10/12/2026)
+
+Front refeito estilo **radar de produtos virais** (dark premium, responsivo):
+cards com imagem, badge Shopee/TikTok Shop, posição no ranking, variação
+▲▼ vs coleta anterior, sparkline de evolução, busca e filtros por
+plataforma/categoria. Seções: **Radar (mais vendidos)**, **🔥 Produtos em
+alta** (maior crescimento), **#️⃣ Hashtags virais** (volume + tendência,
+ligadas a produtos/categorias) e **🏷️ Categorias em alta**. Página do
+produto com gráfico de evolução e hashtags p/ usar no vídeo.
+
+Banco ganhou tabelas `hashtags` e `produto_hashtags`; o coletor extrai
+hashtags que a própria fonte traz (título/descrição/texto do card), sem
+inventar. APIs: `/api/ranking`, `/api/hashtags`, `/api/em-alta`,
+`/api/categorias`. Demonstração (produtos E hashtags) continua marcada
+**DEMONSTRAÇÃO**; dado real depende de coleta local/proxy residencial.
