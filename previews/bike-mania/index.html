@@ -1,551 +1,721 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light dark" />
-<link rel="icon" href="data:," />
-<title>Bike Mania — Bicicletaria em Andradina/SP | Prévia</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>Bike Mania — Bicicletaria em Andradina/SP | Bicicletas, artigos esportivos e aluguel</title>
+<meta name="description" content="Bicicletaria Bike Mania em Andradina/SP: bicicletas, artigos esportivos e aluguel de bikes na R. Padre Anchieta, 20 — Santa Cecília. Peça seu orçamento pelo site ou WhatsApp (18) 99710-0899.">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bike Mania — Bicicletaria em Andradina/SP">
+<meta property="og:description" content="Bicicletas, artigos esportivos e aluguel de bikes em Andradina/SP. R. Padre Anchieta, 20 — Santa Cecília.">
+<meta property="og:locale" content="pt_BR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b120e'/%3E%3Cg fill='none' stroke='%23ff7a00' stroke-width='4' stroke-linecap='round'%3E%3Ccircle cx='18' cy='44' r='10'/%3E%3Ccircle cx='47' cy='44' r='10'/%3E%3Cpath d='M18 44 28 24h10l9 20M28 24l-4-8h-6' stroke='%2322c55e'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,600;0,700;0,800;0,900;1,800;1,900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BicycleStore","name":"Bicicletaria Bike Mania","telephone":"+55 18 99710-0899","address":{"@type":"PostalAddress","streetAddress":"R. Padre Anchieta, 20 — Santa Cecília","addressLocality":"Andradina","addressRegion":"SP","postalCode":"16902-040","addressCountry":"BR"},"openingHours":["Mo 08:00-18:00","Tu 08:00-18:00","We 08:00-17:00","Th 08:00-18:00","Fr 09:00-17:00","Sa 08:00-18:00","Su 08:00-18:00"]}
+</script>
 <style>
 :root{
-  --bg:#f6f7f5; --surface:#ffffff; --surface2:#eef2ee; --ink:#12211a; --muted:#5b6b62;
-  --line:#dde5dd; --brand:#0e7a4f; --brand-dark:#0a5c3c; --accent:#f2b705; --accent-ink:#1a1a1a;
-  --nav:#ffffff; --danger:#c2410c; --radius:18px;
-  --shadow:0 10px 30px rgba(18,33,26,.10); --shadow-lg:0 24px 60px rgba(18,33,26,.18);
-  --bottom-padding:0px;
+ --bg:#f4f6f2;--surface:#fff;--surface2:#edf2ec;--ink:#101a13;--muted:#5a6b5f;--line:#dde6dc;
+ --brand:#16a34a;--brand-dark:#0d7a38;--accent:#ff7a00;--accent2:#ffb020;--dark:#0b120e;--dark2:#12211a;
+ --radius:20px;--shadow:0 12px 34px rgba(16,26,19,.10);--shadow-lg:0 28px 64px rgba(16,26,19,.20);
 }
-@media (prefers-color-scheme: dark){
-  :root{ --bg:#0d1512; --surface:#15211b; --surface2:#1b2a22; --ink:#eef5f0; --muted:#a7b8ad; --line:#26382e; --nav:#111c16; --shadow:0 10px 30px rgba(0,0,0,.35); --shadow-lg:0 24px 60px rgba(0,0,0,.5); }
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:'Manrope',system-ui,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));overflow-x:hidden}
-h1,h2,h3,.font-d{font-family:'Archivo',sans-serif}
-a{color:inherit}
-button,[role="button"],select,input,textarea{min-height:44px}
-img,svg{max-width:100%}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-/* NAV */
-header{position:sticky;top:0;z-index:60;background:var(--nav);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
-.nav{display:flex;align-items:center;gap:14px;padding:12px 0}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:'Archivo';font-weight:900;font-size:1.25rem;letter-spacing:-.02em}
-.logo-mark{width:44px;height:44px;border-radius:12px;background:var(--brand);display:grid;place-items:center;flex:none}
-.logo span em{font-style:normal;color:var(--brand)}
-.logo small{display:block;font-family:'Manrope';font-weight:700;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.nav-links{display:flex;gap:4px;margin-left:auto}
-.nav-links a{text-decoration:none;font-weight:700;font-size:.92rem;padding:10px 12px;border-radius:10px;color:var(--muted)}
+@media(prefers-color-scheme:dark){:root{--bg:#0c130f;--surface:#141f17;--surface2:#1a2920;--ink:#eef6ef;--muted:#a5b8a9;--line:#26382c;--shadow:0 12px 34px rgba(0,0,0,.4);--shadow-lg:0 28px 64px rgba(0,0,0,.55)}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden}
+h1,h2,h3,.fd{font-family:Archivo,sans-serif}a{color:inherit}
+button,input,select,textarea{font:inherit}button{min-height:44px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+::selection{background:var(--accent);color:#fff}
+/* preview banner */
+.preview-bar{background:linear-gradient(90deg,#7c2d12,var(--accent),#7c2d12);color:#fff;text-align:center;font-weight:800;font-size:.82rem;padding:9px 16px;line-height:1.45}
+.preview-bar b{text-transform:uppercase;letter-spacing:.06em}
+/* nav */
+header.navwrap{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:14px;padding:11px 0}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none}
+.logo-mark{width:48px;height:48px;border-radius:14px;background:linear-gradient(140deg,var(--dark2),#000);display:grid;place-items:center;flex:none;box-shadow:0 10px 22px rgba(0,0,0,.28)}
+.logo-name{font-family:Archivo;font-weight:900;font-style:italic;font-size:1.32rem;letter-spacing:-.02em;line-height:1}
+.logo-name em{font-style:italic;color:var(--accent)}
+.logo-name small{display:block;font-family:Manrope;font-style:normal;font-weight:800;font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.nav-links{display:flex;gap:2px;margin-left:auto}
+.nav-links a{text-decoration:none;font-weight:800;font-size:.92rem;padding:10px 12px;border-radius:10px;color:var(--muted)}
 .nav-links a:hover{color:var(--ink);background:var(--surface2)}
-.nav-actions{display:flex;gap:8px;margin-left:8px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;border-radius:12px;padding:12px 18px;font-weight:800;font-size:.95rem;text-decoration:none;transition:transform .18s ease, box-shadow .18s ease, background .18s ease;font-family:'Manrope'}
-.btn:active{transform:scale(.98)}
-.btn-brand{background:var(--brand);color:#fff}
-.btn-brand:hover{background:var(--brand-dark)}
-.btn-accent{background:var(--accent);color:var(--accent-ink)}
+.nav-actions{display:flex;gap:8px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;border-radius:13px;padding:13px 20px;font-weight:800;font-size:.95rem;text-decoration:none;transition:transform .18s,box-shadow .18s,background .18s}
+.btn:active{transform:scale(.97)}
+.btn-accent{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#1c1000;box-shadow:0 12px 26px rgba(255,122,0,.35)}
+.btn-accent:hover{box-shadow:0 16px 34px rgba(255,122,0,.48);transform:translateY(-1px)}
+.btn-brand{background:var(--brand);color:#fff}.btn-brand:hover{background:var(--brand-dark)}
 .btn-ghost{background:var(--surface2);color:var(--ink)}
 .btn-outline{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
-.icon-btn{position:relative;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:pointer;display:grid;place-items:center;font-size:1.05rem}
-.badge{position:absolute;top:-6px;right:-6px;background:var(--accent);color:#111;font-size:.68rem;font-weight:900;min-width:20px;height:20px;border-radius:99px;display:grid;place-items:center;padding:0 5px}
-.badge.pop{animation:pop .35s ease}
-@keyframes pop{50%{transform:scale(1.45)}}
+.btn-glass{background:rgba(255,255,255,.13);color:#fff;border:1px solid rgba(255,255,255,.32);backdrop-filter:blur(6px)}
+.btn-glass:hover{background:rgba(255,255,255,.22)}
+.icon-btn{position:relative;width:46px;height:46px;border-radius:13px;border:1px solid var(--line);background:var(--surface);cursor:pointer;display:grid;place-items:center;font-size:1.1rem;color:var(--ink)}
+.badge{position:absolute;top:-7px;right:-7px;background:var(--accent);color:#fff;font-size:.68rem;font-weight:900;min-width:21px;height:21px;border-radius:99px;display:grid;place-items:center;padding:0 5px}
+.badge.pop{animation:pop .35s}@keyframes pop{50%{transform:scale(1.5)}}
 .menu-btn{display:none}
-@media(max-width:860px){.nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--nav);flex-direction:column;padding:12px 20px 18px;border-bottom:1px solid var(--line)} .nav-links.open{display:flex} .menu-btn{display:grid} .nav-actions .btn span.lbl{display:none} .nav-actions .btn{padding:12px}}
-/* HERO */
-.hero{position:relative;background:#0b241a;color:#fff;overflow:hidden}
-.slides{overflow:hidden}
-.track{display:flex;transition:transform .65s ease}
-.slide{flex:0 0 100%;min-height:480px;display:flex;align-items:center}
-.slide-inner{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:center;padding:56px 0 72px;width:100%}
-.slide h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.02;margin:0 0 14px;font-weight:900;letter-spacing:-.02em}
-.slide h1 mark{background:var(--accent);color:#111;padding:0 8px;border-radius:6px}
-.slide p{font-size:1.08rem;line-height:1.6;color:#cfe3d8;max-width:52ch;margin:0 0 24px}
-.slide-art{display:grid;place-items:center}
-.slide-art svg{width:100%;max-width:480px;height:auto;filter:drop-shadow(0 24px 30px rgba(0,0,0,.35))}
-.chip{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);padding:8px 14px;border-radius:99px;font-weight:800;font-size:.8rem;margin-bottom:18px}
-.hero-ctrl{position:absolute;left:0;right:0;bottom:22px;z-index:5}
+@media(max-width:900px){.nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--surface);flex-direction:column;padding:12px 20px 18px;border-bottom:1px solid var(--line)}.nav-links.open{display:flex}.menu-btn{display:grid}.hide-m{display:none!important}}
+/* hero */
+.hero{position:relative;background:var(--dark);color:#fff;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(720px 420px at 85% -10%,rgba(255,122,0,.34),transparent 60%),radial-gradient(640px 460px at -10% 110%,rgba(34,197,94,.30),transparent 60%);pointer-events:none}
+.track{display:flex;transition:transform .7s cubic-bezier(.22,.9,.3,1)}
+.slide{flex:0 0 100%;min-height:560px;display:flex;align-items:center;position:relative}
+.slide-inner{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:center;padding:64px 0 96px;width:100%;position:relative;z-index:2}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.24);padding:8px 15px;border-radius:99px;font-weight:800;font-size:.8rem;margin-bottom:20px}
+.pulse-dot{width:9px;height:9px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 0 rgba(74,222,128,.7);animation:pulse 1.8s infinite}
+.pulse-dot.closed{background:#f87171;box-shadow:none;animation:none}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+.slide h1{font-size:clamp(2.3rem,5.6vw,4.1rem);line-height:.98;margin:0 0 18px;font-weight:900;font-style:italic;letter-spacing:-.025em;text-transform:uppercase}
+.slide h1 .hl{background:linear-gradient(92deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.slide h1 .hlg{color:#4ade80}
+.slide p{font-size:1.1rem;line-height:1.65;color:#cfe0d2;max-width:54ch;margin:0 0 26px;font-weight:600}
+.hero-ctas{display:flex;gap:11px;flex-wrap:wrap}
+.hero-badges{display:flex;gap:9px;flex-wrap:wrap;margin-top:26px}
+.hbadge{display:inline-flex;gap:7px;align-items:center;font-weight:800;font-size:.82rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:99px;padding:8px 13px;color:#e6f2e8}
+.hero-art{display:grid;place-items:center;position:relative}
+.hero-art .ring{position:absolute;width:min(430px,88%);aspect-ratio:1;border-radius:50%;border:2px dashed rgba(255,255,255,.20);animation:spin 46s linear infinite}
+.hero-art .ring::after{content:"";position:absolute;inset:9%;border-radius:50%;border:1.5px solid rgba(255,176,32,.35)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-art svg.bike{width:100%;max-width:520px;height:auto;filter:drop-shadow(0 30px 34px rgba(0,0,0,.45));animation:floaty 5s ease-in-out infinite}
+@keyframes floaty{50%{transform:translateY(-10px)}}
+.wheel{transform-origin:center;transform-box:fill-box;animation:spin 3.2s linear infinite}
+.speed{stroke-dasharray:26 18;animation:dash 1.1s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-44}}
+.hero-ctrl{position:absolute;left:0;right:0;bottom:24px;z-index:5}
 .hero-ctrl .wrap{display:flex;align-items:center;gap:10px}
-.dots{display:flex;gap:8px}
-.dot{width:36px;height:36px;border-radius:99px;border:0;background:transparent;cursor:pointer;display:grid;place-items:center}
-.dot i{width:26px;height:5px;border-radius:99px;background:rgba(255,255,255,.35);display:block;transition:.3s}
-.dot.on i{background:var(--accent);width:40px}
-.arrow{width:44px;height:44px;border-radius:99px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;cursor:pointer;font-size:1.1rem}
-@media(max-width:860px){.slide-inner{grid-template-columns:1fr;padding:40px 0 84px}.slide-art{order:-1}.slide-art svg{max-width:300px}.slide{min-height:0}}
-/* INFO STRIP */
+.dots{display:flex;gap:6px}
+.dot{width:40px;height:40px;border:0;background:transparent;cursor:pointer;display:grid;place-items:center}
+.dot i{width:26px;height:5px;border-radius:99px;background:rgba(255,255,255,.32);display:block;transition:.3s}
+.dot.on i{background:linear-gradient(90deg,var(--accent),var(--accent2));width:44px}
+.arrow{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;cursor:pointer;font-size:1.15rem}
+@media(max-width:900px){.slide-inner{grid-template-columns:1fr;padding:44px 0 96px}.hero-art{order:-1}.hero-art svg.bike{max-width:330px}.slide{min-height:0}}
+/* strip */
 .strip{background:var(--surface);border-bottom:1px solid var(--line)}
-.strip .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
-.strip-item{padding:18px 16px;display:flex;gap:12px;align-items:flex-start;border-left:1px solid var(--line)}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.strip-item{padding:19px 16px;display:flex;gap:12px;align-items:flex-start;border-left:1px solid var(--line)}
 .strip-item:first-child{border-left:0}
-.strip-item b{display:block;font-size:.95rem}
-.strip-item small{color:var(--muted);font-weight:600;line-height:1.45;display:block}
-.strip-ic{width:40px;height:40px;flex:none;border-radius:11px;background:#e5f3ec;color:var(--brand-dark);display:grid;place-items:center;font-size:1.05rem}
-@media (prefers-color-scheme: dark){.strip-ic{background:#1d3328;color:#7fd6ab}}
-@media(max-width:760px){.strip .wrap{grid-template-columns:1fr}.strip-item{border-left:0;border-top:1px solid var(--line)}.strip-item:first-child{border-top:0}}
-/* SECTIONS */
-section{padding:64px 0}
-.sec-head{max-width:640px;margin-bottom:28px}
-.sec-head h2{font-size:clamp(1.6rem,3.4vw,2.3rem);margin:0 0 10px;letter-spacing:-.02em}
+.strip-item b{display:block;font-size:.94rem}
+.strip-item small{color:var(--muted);font-weight:600;line-height:1.45;display:block;margin-top:2px}
+.strip-ic{width:42px;height:42px;flex:none;border-radius:12px;display:grid;place-items:center;font-size:1.1rem;background:linear-gradient(140deg,#fff3e4,#ffe3c2)}
+@media(prefers-color-scheme:dark){.strip-ic{background:#2c2113}}
+@media(max-width:900px){.strip .wrap{grid-template-columns:1fr 1fr}.strip-item{border-top:1px solid var(--line)}}
+@media(max-width:520px){.strip .wrap{grid-template-columns:1fr}}
+/* sections */
+section{padding:70px 0}
+.sec-head{max-width:680px;margin-bottom:30px}
+.kicker{font-weight:900;letter-spacing:.14em;text-transform:uppercase;font-size:.72rem;color:var(--accent);display:block;margin-bottom:10px}
+.sec-head h2{font-size:clamp(1.7rem,3.6vw,2.5rem);margin:0 0 11px;letter-spacing:-.02em;font-weight:900}
 .sec-head p{color:var(--muted);line-height:1.65;margin:0;font-weight:600}
-.reveal{opacity:1}
-@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto} .track{transition:none}}
-/* CATEGORIES */
-.cats{display:flex;gap:26px;flex-wrap:wrap}
-.cat{text-align:center;text-decoration:none;width:150px}
-.cat-ball{width:128px;height:128px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line);background:var(--surface);transition:.25s;box-shadow:var(--shadow)}
-.cat:hover .cat-ball{border-color:var(--brand);transform:translateY(-4px)}
-.cat b{font-size:1rem}
-.cat small{display:block;color:var(--muted);font-weight:700;margin-top:3px}
-@media(max-width:560px){.cats{gap:16px}.cat{width:calc(33.33% - 12px)}.cat-ball{width:92px;height:92px}.cat b{font-size:.85rem}}
-/* CATALOG */
-.notice{display:flex;gap:12px;align-items:flex-start;background:#fff7db;border:1.5px dashed #d9a400;color:#5c4300;border-radius:14px;padding:16px 18px;font-weight:700;line-height:1.55;margin-bottom:24px}
-@media (prefers-color-scheme: dark){.notice{background:#2b2305;color:#ffe28a;border-color:#8a6d00}}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.track,.reveal{transition:none}.reveal{opacity:1;transform:none}.wheel,.hero-art .ring,.hero-art svg.bike,.speed{animation:none}}
+/* categories */
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+@media(max-width:900px){.cats{grid-template-columns:repeat(2,1fr)}}
+.cat{text-align:center;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:26px 14px 22px;transition:.25s}
+.cat:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:transparent}
+.cat-ball{width:118px;height:118px;margin:0 auto 15px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 -14px 28px rgba(0,0,0,.16),0 16px 30px rgba(0,0,0,.16)}
+.cat b{font-size:1.02rem;display:block}
+.cat small{display:block;color:var(--muted);font-weight:700;margin-top:4px;line-height:1.45}
+.cat .src{display:inline-block;margin-top:10px;font-size:.66rem;font-weight:900;letter-spacing:.07em;text-transform:uppercase;padding:4px 9px;border-radius:99px;background:#e7f6ec;color:#0d7a38}
+.cat .src.confirm{background:#fff1c2;color:#6b4e00}
+@media(prefers-color-scheme:dark){.cat .src{background:#17301f;color:#7fd6ab}.cat .src.confirm{background:#3a2d05;color:#ffd95e}}
+/* catalog */
+.notice{display:flex;gap:13px;align-items:flex-start;background:linear-gradient(120deg,#fff7db,#ffefc4);border:1.5px dashed #d9a400;color:#5c4300;border-radius:16px;padding:17px 19px;font-weight:700;line-height:1.6;margin-bottom:24px}
+@media(prefers-color-scheme:dark){.notice{background:#2b2305;color:#ffe28a;border-color:#8a6d00}}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
-.fbtn{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:99px;padding:10px 18px;font-weight:800;cursor:pointer;min-height:44px}
-.fbtn.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-@media(max-width:920px){.grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:560px){.grid{grid-template-columns:1fr}}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .25s ease, transform .25s ease}
-.card:hover{box-shadow:var(--shadow-lg);transform:translateY(-3px)}
-.ph{aspect-ratio:4/3;background:repeating-linear-gradient(45deg,var(--surface2),var(--surface2) 14px,transparent 14px,transparent 28px);display:grid;place-items:center;text-align:center;padding:18px;border-bottom:1px dashed var(--line)}
-.ph .ph-box{border:1.5px dashed var(--muted);border-radius:14px;padding:16px 18px;background:var(--surface)}
-.ph b{display:block;margin-top:8px;font-size:.9rem}
-.ph small{color:var(--muted);font-weight:700}
-.card-body{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
-.tag{align-self:flex-start;font-size:.7rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;background:#e5f3ec;color:var(--brand-dark);padding:5px 10px;border-radius:99px}
-@media (prefers-color-scheme: dark){.tag{background:#1d3328;color:#7fd6ab}}
-.card-body h3{margin:0;font-size:1.05rem}
-.card-body p{margin:0;color:var(--muted);font-weight:600;font-size:.92rem;line-height:1.55;flex:1}
-.price-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px}
-.price{font-family:'Archivo';font-weight:800;font-size:1.05rem}
-.price small{display:block;font-family:'Manrope';color:var(--muted);font-weight:700;font-size:.72rem}
-/* STEPS / RENT */
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-@media(max-width:820px){.steps{grid-template-columns:1fr}}
-.step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
-.step .n{width:42px;height:42px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-family:'Archivo';font-weight:900;margin-bottom:14px}
-.step h3{margin:0 0 8px}.step p{margin:0;color:var(--muted);line-height:1.6;font-weight:600}
-/* INFO */
-.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-@media(max-width:820px){.info-grid{grid-template-columns:1fr}}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.fbtn{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:99px;padding:10px 18px;font-weight:800;cursor:pointer}
+.fbtn.on{background:var(--dark);color:#fff;border-color:var(--dark)}
+@media(prefers-color-scheme:dark){.fbtn.on{background:var(--accent);border-color:var(--accent);color:#1c1000}}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:19px}
+@media(max-width:960px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:580px){.grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .25s,transform .25s}
+.card:hover{box-shadow:var(--shadow-lg);transform:translateY(-4px)}
+.ph{aspect-ratio:4/2.9;display:grid;place-items:center;text-align:center;padding:20px;position:relative;overflow:hidden}
+.ph::before{content:"";position:absolute;inset:0;background:radial-gradient(320px 190px at 80% 0%,rgba(255,255,255,.30),transparent 60%)}
+.ph .ph-inner{position:relative;z-index:1}
+.ph b{display:block;margin-top:9px;font-size:.92rem;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.ph small{color:rgba(255,255,255,.88);font-weight:700}
+.ph .ph-tag{position:absolute;top:13px;left:13px;z-index:2;background:rgba(0,0,0,.45);color:#fff;font-size:.66rem;font-weight:900;letter-spacing:.07em;text-transform:uppercase;padding:5px 10px;border-radius:99px;backdrop-filter:blur(4px)}
+.card-body{padding:19px;display:flex;flex-direction:column;gap:8px;flex:1}
+.tag{align-self:flex-start;font-size:.68rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;background:#e7f6ec;color:#0d7a38;padding:5px 10px;border-radius:99px}
+@media(prefers-color-scheme:dark){.tag{background:#17301f;color:#7fd6ab}}
+.card-body h3{margin:0;font-size:1.06rem;line-height:1.35}
+.card-body p{margin:0;color:var(--muted);font-weight:600;font-size:.92rem;line-height:1.58;flex:1}
+.price-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}
+.price{font-family:Archivo;font-weight:800;font-size:1.02rem;color:var(--accent)}
+.price small{display:block;font-family:Manrope;color:var(--muted);font-weight:700;font-size:.7rem}
+/* services + steps */
+.svc-grid,.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:860px){.svc-grid,.steps{grid-template-columns:1fr}}
+.svc{background:linear-gradient(160deg,var(--dark2),var(--dark));color:#e8f3ea;border-radius:22px;padding:27px;position:relative;overflow:hidden}
+.svc::after{content:"";position:absolute;right:-46px;top:-46px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(255,122,0,.4),transparent 70%)}
+.svc .ic{font-size:2rem;display:block;margin-bottom:14px}
+.svc h3{margin:0 0 9px;color:#fff}
+.svc p{margin:0;color:#b9cec0;line-height:1.65;font-weight:600;position:relative;z-index:1}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:26px}
+.step .n{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#1c1000;display:grid;place-items:center;font-family:Archivo;font-weight:900;font-size:1.15rem;margin-bottom:15px}
+.step h3{margin:0 0 8px}.step p{margin:0;color:var(--muted);line-height:1.62;font-weight:600}
+/* store */
+.info-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:18px}
+@media(max-width:860px){.info-grid{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:26px}
 .panel h3{margin:0 0 16px}
+.mapbox{border-radius:16px;overflow:hidden;border:1px solid var(--line);margin-top:16px}
+.mapbox iframe{width:100%;height:250px;border:0;display:block}
 .hours{width:100%;border-collapse:collapse;font-weight:600}
-.hours td{padding:10px 4px;border-bottom:1px solid var(--line)}
+.hours td{padding:11px 4px;border-bottom:1px solid var(--line)}
 .hours tr:last-child td{border-bottom:0}
 .hours td:last-child{text-align:right;font-weight:800}
-.today td{color:var(--brand);font-weight:900}
-/* DRAWER / MODALS */
-.overlay{position:fixed;inset:0;background:rgba(8,18,13,.55);z-index:80;opacity:0;pointer-events:none;transition:.25s}
+.hours tr.today td{color:var(--brand-dark);font-weight:900}
+@media(prefers-color-scheme:dark){.hours tr.today td{color:#7fd6ab}}
+.open-pill{display:inline-flex;gap:8px;align-items:center;font-weight:900;font-size:.85rem;padding:8px 14px;border-radius:99px;background:#e7f6ec;color:#0d7a38;margin-bottom:14px}
+.open-pill.closed{background:#fde8e8;color:#b91c1c}
+@media(prefers-color-scheme:dark){.open-pill{background:#17301f;color:#7fd6ab}.open-pill.closed{background:#3a1515;color:#fca5a5}}
+/* faq */
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:11px}
+.faq summary{font-weight:800;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq p{color:var(--muted);font-weight:600;line-height:1.65;margin:11px 0 0}
+/* cta band */
+.cta-band{background:linear-gradient(120deg,#052e16,#0d7a38 55%,var(--accent));border-radius:28px;color:#fff;padding:44px;display:grid;grid-template-columns:1.3fr .7fr;gap:24px;align-items:center;overflow:hidden;position:relative}
+.cta-band h2{margin:0 0 10px;font-size:clamp(1.6rem,3.4vw,2.3rem);font-weight:900}
+.cta-band p{margin:0;color:#e4f5e8;font-weight:600;line-height:1.65}
+@media(max-width:760px){.cta-band{grid-template-columns:1fr;padding:32px 24px}}
+/* footer */
+footer{background:var(--dark);color:#b9cec0;padding:56px 0 34px}
+footer h3{color:#fff;margin:0 0 11px}footer a{color:#fff;font-weight:700;text-decoration:none}
+.foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:28px;margin-bottom:30px}
+@media(max-width:820px){.foot-grid{grid-template-columns:1fr}}
+.foot-note{border-top:1px solid rgba(255,255,255,.14);padding-top:18px;font-size:.85rem;line-height:1.65}
+/* drawer */
+.overlay{position:fixed;inset:0;background:rgba(5,12,8,.58);z-index:80;opacity:0;pointer-events:none;transition:.25s}
 .overlay.open{opacity:1;pointer-events:auto}
-.drawer{position:fixed;top:0;right:0;bottom:0;width:min(430px,100vw);background:var(--surface);z-index:90;display:none;flex-direction:column;box-shadow:var(--shadow-lg)}
-.drawer.open{display:flex;animation:slideIn .3s ease}
-@keyframes slideIn{from{transform:translateX(40px);opacity:.4}to{transform:none;opacity:1}}
-.drawer header{position:static;background:var(--surface);border-bottom:1px solid var(--line);padding:16px 20px;display:flex;align-items:center;justify-content:space-between}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100vw);background:var(--surface);z-index:90;display:none;flex-direction:column;box-shadow:var(--shadow-lg)}
+.drawer.open{display:flex;animation:slideIn .3s}@keyframes slideIn{from{transform:translateX(46px);opacity:.4}}
+.drawer header{padding:17px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
 .drawer-body{padding:20px;overflow-y:auto;flex:1}
-.cart-item{display:flex;gap:12px;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;align-items:center}
-.cart-item b{font-size:.92rem;display:block}
-.cart-item small{color:var(--muted);font-weight:700}
-.qty{display:flex;align-items:center;gap:6px;margin-left:auto}
-.qty button{width:36px;height:36px;min-height:36px;border-radius:9px;border:1px solid var(--line);background:var(--surface2);cursor:pointer;font-weight:900}
-.field{margin-bottom:14px}
-.field label{display:block;font-weight:800;font-size:.85rem;margin-bottom:6px}
-.field input,.field textarea,.field select{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px;background:var(--surface);color:var(--ink);font:inherit}
-.empty{text-align:center;color:var(--muted);font-weight:700;padding:28px 10px;line-height:1.6}
-.success{text-align:center;padding:20px 6px}
-.success .ok{width:74px;height:74px;border-radius:50%;background:#e5f3ec;display:grid;place-items:center;margin:0 auto 16px;font-size:2rem}
-@media (prefers-color-scheme: dark){.success .ok{background:#1d3328}}
-/* CHAT */
-.chat-fab{position:fixed;right:18px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:70;width:60px;height:60px;border-radius:50%;border:0;background:var(--brand);color:#fff;font-size:1.5rem;cursor:pointer;box-shadow:var(--shadow-lg)}
-.chat{position:fixed;right:18px;bottom:calc(90px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:95;width:min(380px,calc(100vw - 24px));height:min(540px,70vh);background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow-lg);display:none;flex-direction:column;overflow:hidden}
-.chat.open{display:flex}
-.chat header{position:static;background:var(--brand);color:#fff;padding:14px 16px;display:flex;gap:10px;align-items:center;border:0}
-.chat header b{display:block}.chat header small{opacity:.85;font-weight:600}
+.cart-item{display:flex;gap:12px;border:1px solid var(--line);border-radius:15px;padding:13px;margin-bottom:10px;align-items:center}
+.cart-item b{font-size:.92rem;display:block;line-height:1.4}.cart-item small{color:var(--muted);font-weight:700}
+.qty{display:flex;align-items:center;gap:6px;margin-left:auto;flex:none}
+.qty button{width:37px;height:37px;min-height:37px;border-radius:9px;border:1px solid var(--line);background:var(--surface2);cursor:pointer;font-weight:900;color:var(--ink)}
+.field{margin-bottom:14px}.field label{display:block;font-weight:800;font-size:.85rem;margin-bottom:6px}
+.field input,.field textarea,.field select{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px;background:var(--surface);color:var(--ink)}
+.empty{text-align:center;color:var(--muted);font-weight:700;padding:30px 10px;line-height:1.65}
+.success{text-align:center;padding:22px 6px}
+.success .ok{width:78px;height:78px;border-radius:50%;background:#e7f6ec;display:grid;place-items:center;margin:0 auto 16px;font-size:2.1rem}
+@media(prefers-color-scheme:dark){.success .ok{background:#17301f}}
+/* chat + whatsapp fabs */
+.fabs{position:fixed;right:17px;bottom:calc(17px + env(safe-area-inset-bottom,0px));z-index:70;display:flex;flex-direction:column;gap:11px}
+.fab{width:60px;height:60px;border-radius:50%;border:0;color:#fff;font-size:1.5rem;cursor:pointer;box-shadow:var(--shadow-lg);display:grid;place-items:center;text-decoration:none}
+.fab.chat-fab{background:linear-gradient(140deg,var(--brand),#22c55e)}
+.fab.wa-fab{background:#25d366;font-size:1.65rem}
+.chat{position:fixed;right:17px;bottom:calc(150px + env(safe-area-inset-bottom,0px));z-index:95;width:min(385px,calc(100vw - 24px));height:min(545px,68vh);background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow-lg);display:none;flex-direction:column;overflow:hidden}
+.chat.open{display:flex;animation:slideIn .28s}
+.chat header{background:linear-gradient(120deg,#052e16,var(--brand-dark));color:#fff;padding:15px 16px;display:flex;gap:11px;align-items:center}
+.chat header b{display:block}.chat header small{opacity:.86;font-weight:600}
 .chat-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px;background:var(--bg)}
-.msg{max-width:85%;padding:10px 13px;border-radius:14px;line-height:1.5;font-size:.92rem;font-weight:600;white-space:pre-line}
+.msg{max-width:86%;padding:10px 13px;border-radius:15px;line-height:1.52;font-size:.92rem;font-weight:600;white-space:pre-line}
 .msg.bot{background:var(--surface);border:1px solid var(--line);border-bottom-left-radius:4px}
 .msg.me{background:var(--brand);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.msg.typing{color:var(--muted);letter-spacing:.2em}
 .quick{display:flex;gap:6px;flex-wrap:wrap;padding:10px 12px;border-top:1px solid var(--line);background:var(--surface)}
 .quick button{border:1px solid var(--line);background:var(--surface2);border-radius:99px;padding:8px 12px;font-weight:800;cursor:pointer;min-height:38px;font-size:.82rem;color:var(--ink)}
 .chat-form{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line);background:var(--surface)}
-.chat-form input{flex:1;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;background:var(--surface);color:var(--ink);min-width:0}
-.chat-form button{background:var(--brand);color:#fff;border:0;border-radius:12px;padding:0 16px;font-weight:800;cursor:pointer}
-/* ADMIN */
+.chat-form input{flex:1;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface);color:var(--ink);min-width:0}
+.chat-form button{background:var(--brand);color:#fff;border:0;border-radius:12px;padding:0 17px;font-weight:800;cursor:pointer}
+/* admin */
 .admin{position:fixed;inset:0;z-index:100;background:var(--bg);display:none;flex-direction:column}
 .admin.open{display:flex}
-.admin header{position:static;background:var(--nav);border-bottom:1px solid var(--line);padding:14px 20px;display:flex;align-items:center;gap:12px}
-.admin-layout{display:grid;grid-template-columns:220px 1fr;flex:1;min-height:0}
+.admin>header{background:var(--surface);border-bottom:1px solid var(--line);padding:14px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.admin-layout{display:grid;grid-template-columns:228px 1fr;flex:1;min-height:0}
 .admin-side{border-right:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:6px;background:var(--surface)}
-.admin-side button{text-align:left;border:0;background:transparent;padding:12px 14px;border-radius:11px;font-weight:800;cursor:pointer;color:var(--muted);font:inherit}
+.admin-side button{text-align:left;border:0;background:transparent;padding:12px 14px;border-radius:11px;font-weight:800;cursor:pointer;color:var(--muted)}
 .admin-side button.on{background:var(--surface2);color:var(--ink)}
-.admin-main{padding:24px;overflow-y:auto}
+.admin-main{padding:26px;overflow-y:auto}
 @media(max-width:760px){.admin-layout{grid-template-columns:1fr}.admin-side{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line)}}
-.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
-@media(max-width:760px){.kpis{grid-template-columns:1fr}}
-.kpi{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
-.kpi small{color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.07em;font-size:.68rem}
-.kpi b{font-family:'Archivo';font-size:1.7rem;display:block;margin-top:6px}
-.demo-tag{display:inline-block;background:#fff1c2;color:#6b4e00;font-size:.68rem;font-weight:900;padding:4px 9px;border-radius:99px;letter-spacing:.06em;text-transform:uppercase}
-@media (prefers-color-scheme: dark){.demo-tag{background:#3a2d05;color:#ffd95e}}
-table.admin-t{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:17px;padding:19px}
+.kpi small{color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.07em;font-size:.67rem}
+.kpi b{font-family:Archivo;font-size:1.65rem;display:block;margin-top:6px}
+.demo-tag{display:inline-block;background:#fff1c2;color:#6b4e00;font-size:.66rem;font-weight:900;padding:4px 9px;border-radius:99px;letter-spacing:.06em;text-transform:uppercase;vertical-align:middle}
+@media(prefers-color-scheme:dark){.demo-tag{background:#3a2d05;color:#ffd95e}}
+table.admin-t{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line)}
 table.admin-t th,table.admin-t td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);font-size:.92rem}
-table.admin-t th{background:var(--surface2);font-size:.75rem;text-transform:uppercase;letter-spacing:.06em}
-.bars{display:flex;align-items:flex-end;gap:14px;height:170px;padding:18px;background:var(--surface);border:1px solid var(--line);border-radius:16px}
+table.admin-t th{background:var(--surface2);font-size:.74rem;text-transform:uppercase;letter-spacing:.06em}
+.bars{display:flex;align-items:flex-end;gap:16px;height:180px;padding:19px;background:var(--surface);border:1px solid var(--line);border-radius:17px}
 .bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end}
-.bar i{display:block;width:100%;max-width:52px;background:var(--brand);border-radius:8px 8px 0 0}
-.bar small{font-weight:800;color:var(--muted)}
-/* FOOTER */
-footer{background:#0b241a;color:#cfe3d8;padding:52px 0 34px}
-footer h3{color:#fff;margin:0 0 10px}
-footer a{color:#fff;font-weight:700}
-.foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:28px;margin-bottom:30px}
-@media(max-width:820px){.foot-grid{grid-template-columns:1fr}}
-.foot-note{border-top:1px solid rgba(255,255,255,.15);padding-top:18px;font-size:.85rem;line-height:1.6}
-.toast{position:fixed;left:50%;transform:translate(-50%,20px);bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:var(--ink);color:var(--bg);padding:13px 20px;border-radius:12px;font-weight:800;z-index:120;opacity:0;pointer-events:none;transition:.3s;max-width:calc(100vw - 32px);text-align:center}
+.bar i{display:block;width:100%;max-width:54px;border-radius:8px 8px 0 0;background:linear-gradient(180deg,var(--accent2),var(--accent))}
+.bar small{font-weight:800;color:var(--muted);text-align:center}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}
+.swatch{width:52px;height:52px;border-radius:15px;border:3px solid transparent;cursor:pointer}
+.swatch.on{border-color:var(--ink)}
+.login-box{max-width:400px;margin:8vh auto;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:32px;box-shadow:var(--shadow)}
+.toast{position:fixed;left:50%;transform:translate(-50%,20px);bottom:calc(26px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:13px 21px;border-radius:13px;font-weight:800;z-index:130;opacity:0;pointer-events:none;transition:.3s;max-width:calc(100vw - 32px);text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 </style>
 </head>
 <body>
+<div class="preview-bar"><b>Prévia demonstrativa</b> — fotos, produtos e preços reais serão inseridos com o proprietário. Identidade visual provisória.</div>
 
-<header>
-  <div class="wrap nav">
-    <a class="logo" href="#inicio" aria-label="Bike Mania">
-      <span class="logo-mark" aria-hidden="true">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><circle cx="5.5" cy="17" r="3.2"/><circle cx="18.5" cy="17" r="3.2"/><path d="M5.5 17 9.5 9h5l4 8M9.5 9 8 5.5H6.2M14.5 9l-1.2-3.6h-2"/></svg>
-      </span>
-      <span>BIKE<em>MANIA</em><small>Bicicletaria • Andradina/SP</small></span>
-    </a>
-    <button class="icon-btn menu-btn" id="menuBtn" aria-label="Abrir menu">☰</button>
-    <nav class="nav-links" id="navLinks">
-      <a href="#inicio">Início</a><a href="#categorias">Categorias</a><a href="#catalogo">Catálogo</a><a href="#aluguel">Aluguel</a><a href="#loja">A loja</a><a href="#contato">Contato</a>
-    </nav>
-    <div class="nav-actions">
-      <button class="btn btn-ghost" id="adminBtn" type="button">⚙ <span class="lbl">Admin</span></button>
-      <button class="icon-btn" id="cartBtn" type="button" aria-label="Abrir sacola">🛍<span class="badge" id="cartBadge" style="display:none">0</span></button>
-    </div>
+<header class="navwrap">
+ <div class="wrap nav">
+  <a class="logo" href="#inicio" aria-label="Bike Mania — início">
+   <span class="logo-mark" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 64 64" fill="none" stroke="#ff7a00" stroke-width="4" stroke-linecap="round"><circle cx="18" cy="44" r="10"/><circle cx="47" cy="44" r="10"/><path d="M18 44 28 24h10l9 20M28 24l-4-8h-6" stroke="#22c55e"/></svg></span>
+   <span class="logo-name">BIKE<em>MANIA</em><small>Bicicletaria • Andradina/SP</small></span>
+  </a>
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Abrir menu" style="margin-left:auto">☰</button>
+  <nav class="nav-links" id="navLinks">
+   <a href="#inicio">Início</a><a href="#categorias">Categorias</a><a href="#catalogo">Catálogo</a><a href="#servicos">Serviços</a><a href="#aluguel">Aluguel</a><a href="#loja">A loja</a>
+  </nav>
+  <div class="nav-actions">
+   <button class="btn btn-ghost hide-m" id="adminBtn" type="button">⚙ Admin</button>
+   <button class="icon-btn" id="cartBtn" type="button" aria-label="Abrir sacola de orçamento">🛍<span class="badge" id="cartBadge" style="display:none">0</span></button>
   </div>
+ </div>
 </header>
 
 <!-- HERO -->
 <div class="hero" id="inicio">
-  <div class="slides" id="slides">
-   <div class="track" id="track">
-    <div class="slide active" style="background:linear-gradient(120deg,#0b241a,#0e7a4f)">
-      <div class="wrap slide-inner">
-        <div>
-          <span class="chip">🚲 Loja de bicicletas em Andradina/SP</span>
-          <h1>Sua próxima bike está <mark>aqui perto.</mark></h1>
-          <p>Bicicletas, artigos esportivos e aluguel de bikes na R. Padre Anchieta, 20 — Santa Cecília. Veja o catálogo, monte seu pedido no site e combine tudo com a loja.</p>
-          <div style="display:flex;gap:10px;flex-wrap:wrap">
-            <a class="btn btn-accent" href="#catalogo">Ver catálogo</a>
-            <a class="btn" style="background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3)" href="#aluguel">Como funciona o aluguel</a>
-          </div>
-        </div>
-        <div class="slide-art" aria-hidden="true">
-          <svg viewBox="0 0 320 200" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="70" cy="150" r="42"/><circle cx="250" cy="150" r="42"/><path d="M70 150 120 78h62l68 72M120 78l-14-24H88M182 78l-12-30h-16M120 78l50 72" stroke="#f2b705"/></svg>
-        </div>
-      </div>
+ <div class="track" id="track">
+  <div class="slide">
+   <div class="wrap slide-inner">
+    <div>
+     <span class="eyebrow"><span class="pulse-dot" id="heroDot"></span><span id="heroStatus">Bicicletaria em Andradina/SP</span></span>
+     <h1>Sua próxima bike está <span class="hl">aqui perto.</span></h1>
+     <p>Bicicletas, artigos esportivos e aluguel de bikes na R. Padre Anchieta, 20 — Santa Cecília. Monte seu orçamento aqui no site e combine tudo direto com a loja.</p>
+     <div class="hero-ctas">
+      <a class="btn btn-accent" href="#catalogo">🚲 Ver catálogo</a>
+      <a class="btn btn-glass" href="https://wa.me/5518997100899?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Bike%20Mania%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">💬 WhatsApp da loja</a>
+     </div>
+     <div class="hero-badges">
+      <span class="hbadge">📍 Andradina/SP</span><span class="hbadge">🕗 <span data-today-hours>Confira os horários</span></span><span class="hbadge">📅 Aluguel de bikes</span>
+     </div>
     </div>
-    <div class="slide" style="background:linear-gradient(120deg,#132a3a,#0e7a4f)">
-      <div class="wrap slide-inner">
-        <div>
-          <span class="chip">📅 Aluguel de bikes</span>
-          <h1>Pedale sem <mark>comprar</mark> a bike.</h1>
-          <p>A Bike Mania também aluga bicicletas. Escolha a opção de aluguel no catálogo, envie o pedido pelo site e confirme datas e condições direto com a loja.</p>
-          <div style="display:flex;gap:10px;flex-wrap:wrap">
-            <a class="btn btn-accent" href="#catalogo" data-goto-cat="aluguel">Ver opção de aluguel</a>
-            <button class="btn" style="background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3)" type="button" onclick="openChat()">Tirar dúvida no chat</button>
-          </div>
-        </div>
-        <div class="slide-art" aria-hidden="true">
-          <svg viewBox="0 0 320 200" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><circle cx="90" cy="70" r="34"/><path d="M90 104v40M90 122l-28 22M90 122l30 20M62 190l28-46 30 46" stroke="#f2b705"/><circle cx="235" cy="150" r="40"/><circle cx="120" cy="150" r="40" opacity=".55"/></svg>
-        </div>
-      </div>
-    </div>
-    <div class="slide" style="background:linear-gradient(120deg,#3a2410,#b97e06)">
-      <div class="wrap slide-inner">
-        <div>
-          <span class="chip">🏅 Artigos esportivos</span>
-          <h1>Tudo pro seu pedal, <mark>num só lugar.</mark></h1>
-          <p>Além das bikes, a loja trabalha com artigos esportivos. O catálogo completo, com fotos e preços reais, será publicado junto com o proprietário.</p>
-          <div style="display:flex;gap:10px;flex-wrap:wrap">
-            <a class="btn btn-accent" href="#catalogo">Explorar categorias</a>
-            <a class="btn" style="background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3)" href="#loja">Horários da loja</a>
-          </div>
-        </div>
-        <div class="slide-art" aria-hidden="true">
-          <svg viewBox="0 0 320 200" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M60 160a100 60 0 0 1 200 0" /><path d="M60 160h200M110 108v52M160 88v72M210 108v52" stroke="#ffe28a"/><circle cx="160" cy="52" r="18"/></svg>
-        </div>
-      </div>
+    <div class="hero-art" aria-hidden="true"><span class="ring"></span>
+     <svg class="bike" viewBox="0 0 360 220" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path class="speed" d="M8 62h74M0 96h58M14 130h66" stroke="#ffb020" stroke-width="5"/>
+      <g class="wheel"><circle cx="96" cy="162" r="46" stroke="#fff" stroke-width="6"/><path d="M96 116v92M50 162h92M64 130l64 64M128 130l-64 64" stroke="rgba(255,255,255,.45)" stroke-width="3"/></g>
+      <g class="wheel"><circle cx="282" cy="162" r="46" stroke="#fff" stroke-width="6"/><path d="M282 116v92M236 162h92M250 130l64 64M314 130l-64 64" stroke="rgba(255,255,255,.45)" stroke-width="3"/></g>
+      <path d="M96 162 152 82h58l72 80M152 82l-16-28h-22M210 82l-13-34h-18M152 82l56 80h-56" stroke="#ff7a00" stroke-width="8"/>
+      <circle cx="208" cy="162" r="13" stroke="#22c55e" stroke-width="6"/>
+     </svg>
     </div>
    </div>
   </div>
-  <div class="hero-ctrl"><div class="wrap">
-    <button class="arrow" id="prevSlide" aria-label="Slide anterior">‹</button>
-    <div class="dots" id="dots"></div>
-    <button class="arrow" id="nextSlide" aria-label="Próximo slide">›</button>
-  </div></div>
+  <div class="slide">
+   <div class="wrap slide-inner">
+    <div>
+     <span class="eyebrow">📅 Aluguel de bikes</span>
+     <h1>Pedale sem <span class="hlg">comprar</span> a bike.</h1>
+     <p>A Bike Mania também aluga bicicletas. Escolha a opção de aluguel no catálogo, envie o pedido pelo site e confirme datas e condições direto com a loja.</p>
+     <div class="hero-ctas">
+      <a class="btn btn-accent" href="#catalogo" data-goto-cat="aluguel">Ver opção de aluguel</a>
+      <button class="btn btn-glass" type="button" onclick="openChat()">Tirar dúvida no chat</button>
+     </div>
+     <div class="hero-badges"><span class="hbadge">✅ Pedido confirmado no site</span><span class="hbadge">📍 Retirada na loja</span></div>
+    </div>
+    <div class="hero-art" aria-hidden="true"><span class="ring"></span>
+     <svg class="bike" viewBox="0 0 360 220" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="96" y="34" width="168" height="152" rx="20" stroke="#fff" stroke-width="6"/>
+      <path d="M96 82h168M140 18v34M220 18v34" stroke="#22c55e" stroke-width="7"/>
+      <path d="M132 140l34 34 62-66" stroke="#ff7a00" stroke-width="10"/>
+     </svg>
+    </div>
+   </div>
+  </div>
+  <div class="slide">
+   <div class="wrap slide-inner">
+    <div>
+     <span class="eyebrow">🏅 Artigos esportivos</span>
+     <h1>Tudo pro seu pedal, <span class="hl">num só lugar.</span></h1>
+     <p>Além das bikes, a loja trabalha com artigos esportivos. O catálogo completo, com fotos e preços reais, será publicado junto com o proprietário — a estrutura já está pronta.</p>
+     <div class="hero-ctas">
+      <a class="btn btn-accent" href="#categorias">Explorar categorias</a>
+      <a class="btn btn-glass" href="#loja">Horários e endereço</a>
+     </div>
+     <div class="hero-badges"><span class="hbadge">🛍 Sacola de orçamento</span><span class="hbadge">💬 Atendimento no chat</span></div>
+    </div>
+    <div class="hero-art" aria-hidden="true"><span class="ring"></span>
+     <svg class="bike" viewBox="0 0 360 220" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="180" cy="110" r="78" stroke="#fff" stroke-width="6"/>
+      <path d="M104 82h152M104 138h152M180 32c42 46 42 110 0 156M180 32c-42 46-42 110 0 156" stroke="#ffb020" stroke-width="5"/>
+      <path d="M60 196h240" stroke="#22c55e" stroke-width="7"/>
+     </svg>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="hero-ctrl"><div class="wrap">
+  <button class="arrow" id="prevSlide" aria-label="Slide anterior">‹</button>
+  <div class="dots" id="dots"></div>
+  <button class="arrow" id="nextSlide" aria-label="Próximo slide">›</button>
+ </div></div>
 </div>
 
-<!-- INFO STRIP -->
-<div class="strip">
-  <div class="wrap">
-    <div class="strip-item"><span class="strip-ic">📍</span><div><b>R. Padre Anchieta, 20 — Santa Cecília</b><small>Andradina/SP • CEP 16902-040</small></div></div>
-    <div class="strip-item"><span class="strip-ic">🕗</span><div><b id="stripHours">Horários no Google</b><small>Seg, ter, qui, sáb e dom 08h–18h • Qua 08h–17h • Sex 09h–17h</small></div></div>
-    <div class="strip-item"><span class="strip-ic">💬</span><div><b>WhatsApp (18) 99710-0899</b><small>Atendimento direto com a loja</small></div></div>
-  </div>
-</div>
+<!-- STRIP -->
+<div class="strip"><div class="wrap">
+ <div class="strip-item"><span class="strip-ic">📍</span><div><b>R. Padre Anchieta, 20</b><small>Santa Cecília — Andradina/SP • CEP 16902-040</small></div></div>
+ <div class="strip-item"><span class="strip-ic">🕗</span><div><b data-open-label>Horários da loja</b><small>Seg/ter/qui/sáb/dom 08h–18h • Qua 08h–17h • Sex 09h–17h</small></div></div>
+ <div class="strip-item"><span class="strip-ic">💬</span><div><b>WhatsApp (18) 99710-0899</b><small>Atendimento direto com a loja</small></div></div>
+ <div class="strip-item"><span class="strip-ic">📅</span><div><b>Aluguel de bikes</b><small>Consulte disponibilidade pelo site</small></div></div>
+</div></div>
 
 <!-- CATEGORIES -->
-<section id="categorias">
-  <div class="wrap reveal">
-    <div class="sec-head"><h2>Categorias da loja</h2><p>As três frentes confirmadas da Bike Mania no Google: venda de bicicletas, artigos esportivos e aluguel de bikes.</p></div>
-    <div class="cats">
-      <a class="cat" href="#catalogo" data-goto-cat="bicicletas"><span class="cat-ball"><svg width="62" height="62" viewBox="0 0 24 24" fill="none" stroke="#0e7a4f" stroke-width="1.5" stroke-linecap="round"><circle cx="5.5" cy="17" r="3.2"/><circle cx="18.5" cy="17" r="3.2"/><path d="M5.5 17 9.5 9h5l4 8M9.5 9 8 5.5H6.2M14.5 9l-1.2-3.6h-2"/></svg></span><b>Bicicletas</b><small>Modelos a cadastrar</small></a>
-      <a class="cat" href="#catalogo" data-goto-cat="esportivos"><span class="cat-ball"><svg width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#0e7a4f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.5 9h17M3.5 15h17M12 3c3 3.5 3 14 0 18M12 3c-3 3.5-3 14 0 18"/></svg></span><b>Artigos esportivos</b><small>Itens a cadastrar</small></a>
-      <a class="cat" href="#catalogo" data-goto-cat="aluguel"><span class="cat-ball"><svg width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#0e7a4f" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 15h4"/></svg></span><b>Aluguel de bikes</b><small>Consulte disponibilidade</small></a>
-    </div>
-  </div>
-</section>
+<section id="categorias"><div class="wrap reveal">
+ <div class="sec-head"><span class="kicker">Navegue pela loja</span><h2>Categorias</h2><p>Bicicletas, artigos esportivos e aluguel de bikes são as frentes confirmadas da Bike Mania no Google. Peças e acessórios entram como espaço configurável, a confirmar com o proprietário.</p></div>
+ <div class="cats">
+  <a class="cat" href="#catalogo" data-goto-cat="bicicletas"><span class="cat-ball" style="background:linear-gradient(145deg,#ff7a00,#ffb020)"><svg width="66" height="66" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"><circle cx="5.5" cy="17" r="3.2"/><circle cx="18.5" cy="17" r="3.2"/><path d="M5.5 17 9.5 9h5l4 8M9.5 9 8 5.5H6.2M14.5 9l-1.2-3.6h-2"/></svg></span><b>Bicicletas</b><small>Modelos e preços a confirmar com a loja</small><span class="src">Confirmado no Google</span></a>
+  <a class="cat" href="#catalogo" data-goto-cat="pecas"><span class="cat-ball" style="background:linear-gradient(145deg,#334155,#64748b)"><svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg></span><b>Peças e acessórios</b><small>Espaço pronto — itens a confirmar</small><span class="src confirm">A confirmar</span></a>
+  <a class="cat" href="#catalogo" data-goto-cat="esportivos"><span class="cat-ball" style="background:linear-gradient(145deg,#0d7a38,#22c55e)"><svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3.5 9h17M3.5 15h17M12 3c3 3.5 3 14 0 18M12 3c-3 3.5-3 14 0 18"/></svg></span><b>Artigos esportivos</b><small>Itens e preços a confirmar com a loja</small><span class="src">Confirmado no Google</span></a>
+  <a class="cat" href="#catalogo" data-goto-cat="aluguel"><span class="cat-ball" style="background:linear-gradient(145deg,#0369a1,#38bdf8)"><svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8.5 15.5l2.5 2.5 4.5-4.5"/></svg></span><b>Aluguel de bikes</b><small>Consulte disponibilidade e condições</small><span class="src">Confirmado no Google</span></a>
+ </div>
+</div></section>
 
 <!-- CATALOG -->
-<section id="catalogo" style="padding-top:10px">
-  <div class="wrap reveal">
-    <div class="sec-head"><h2>Catálogo</h2><p>Monte seu pedido aqui no site. A confirmação acontece na tela — sem sair da página.</p></div>
-    <div class="notice"><span style="font-size:1.3rem">🏷️</span><div><b>Produtos reais a inserir com o proprietário.</b><br>Esta é uma prévia: os espaços abaixo mostram a estrutura pronta do catálogo. As fotos, modelos e preços reais da Bike Mania serão cadastrados junto com a loja antes da publicação — por isso, por enquanto, tudo aparece como “Consultar”.</div></div>
-    <div class="filters" id="filters">
-      <button class="fbtn on" data-filter="todos" type="button">Todos</button>
-      <button class="fbtn" data-filter="bicicletas" type="button">Bicicletas</button>
-      <button class="fbtn" data-filter="esportivos" type="button">Artigos esportivos</button>
-      <button class="fbtn" data-filter="aluguel" type="button">Aluguel de bikes</button>
-    </div>
-    <div class="grid" id="productGrid"></div>
-  </div>
-</section>
+<section id="catalogo" style="padding-top:6px"><div class="wrap reveal">
+ <div class="sec-head"><span class="kicker">Catálogo</span><h2>Monte seu orçamento</h2><p>Adicione os itens de interesse à sacola e confirme o pedido aqui no site — sem sair da página. A loja retorna com valores e disponibilidade.</p></div>
+ <div class="notice"><span style="font-size:1.35rem">🏷️</span><div><b>Fotos reais entram aqui.</b> Esta prévia mostra a estrutura vendável do catálogo: cada card é um espaço reservado para um produto real da Bike Mania. Modelos, marcas e preços serão cadastrados junto com o proprietário — por isso tudo aparece como “a confirmar”, sem nada inventado.</div></div>
+ <div class="filters" id="filters">
+  <button class="fbtn on" data-filter="todos" type="button">Todos</button>
+  <button class="fbtn" data-filter="bicicletas" type="button">🚲 Bicicletas</button>
+  <button class="fbtn" data-filter="pecas" type="button">⚙️ Peças e acessórios</button>
+  <button class="fbtn" data-filter="esportivos" type="button">🏅 Artigos esportivos</button>
+  <button class="fbtn" data-filter="aluguel" type="button">📅 Aluguel de bikes</button>
+ </div>
+ <div class="grid" id="productGrid"></div>
+</div></section>
 
-<!-- RENT STEPS -->
-<section id="aluguel" style="background:var(--surface);border-block:1px solid var(--line)">
-  <div class="wrap reveal">
-    <div class="sec-head"><h2>Como funciona o pedido e o aluguel</h2><p>Fluxo simples, do catálogo à confirmação — tudo dentro do site.</p></div>
-    <div class="steps">
-      <div class="step"><span class="n">1</span><h3>Escolha no catálogo</h3><p>Navegue pelas categorias, adicione o que te interessar à sacola — bike para compra, item esportivo ou a opção de aluguel.</p></div>
-      <div class="step"><span class="n">2</span><h3>Envie o pedido no site</h3><p>Preencha nome e telefone na sacola e confirme. Você recebe o número do pedido na tela, na hora.</p></div>
-      <div class="step"><span class="n">3</span><h3>Combine com a loja</h3><p>A loja entra em contato para confirmar disponibilidade, valores, datas do aluguel e retirada na R. Padre Anchieta, 20.</p></div>
-    </div>
-  </div>
-</section>
+<!-- SERVICES -->
+<section id="servicos" style="background:var(--surface);border-block:1px solid var(--line)"><div class="wrap reveal">
+ <div class="sec-head"><span class="kicker">Serviços</span><h2>Espaço de serviços <span class="demo-tag">A confirmar com a loja</span></h2><p>Se a Bike Mania oferece oficina e manutenção, esta seção já está pronta para divulgar — os serviços abaixo são exemplos configuráveis e só serão publicados com a confirmação do proprietário.</p></div>
+ <div class="svc-grid">
+  <div class="svc"><span class="ic">🔧</span><h3>Revisão <span class="demo-tag">A confirmar</span></h3><p>Espaço para divulgar revisão completa da bike, com itens inclusos e valor definidos pela loja.</p></div>
+  <div class="svc"><span class="ic">🛠️</span><h3>Manutenção <span class="demo-tag">A confirmar</span></h3><p>Espaço para serviços de manutenção do dia a dia, com agendamento pelo site ou WhatsApp.</p></div>
+  <div class="svc"><span class="ic">⚙️</span><h3>Troca de peças <span class="demo-tag">A confirmar</span></h3><p>Espaço para troca de peças e acessórios, com orçamento rápido direto pelo atendimento do site.</p></div>
+ </div>
+</div></section>
 
-<!-- STORE INFO -->
-<section id="loja">
-  <div class="wrap reveal">
-    <div class="sec-head"><h2>A loja</h2><p>Informações públicas confirmadas da Bicicletaria Bike Mania em Andradina/SP.</p></div>
-    <div class="info-grid">
-      <div class="panel">
-        <h3>📍 Endereço e contato</h3>
-        <p style="line-height:1.7;font-weight:600;color:var(--muted)">Bicicletaria Bike Mania<br>R. Padre Anchieta, 20 — Santa Cecília<br>Andradina/SP • CEP 16902-040</p>
-        <p style="line-height:1.7;font-weight:600;color:var(--muted)">WhatsApp: <a href="https://wa.me/5518997100899" target="_blank" rel="noopener" style="color:var(--brand);font-weight:800">(18) 99710-0899</a></p>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
-          <a class="btn btn-brand" href="https://wa.me/5518997100899" target="_blank" rel="noopener">Chamar no WhatsApp</a>
-          <a class="btn btn-outline" href="https://www.google.com/maps/search/?api=1&query=Bicicletaria+Bike+Mania+R.+Padre+Anchieta+20+Andradina+SP" target="_blank" rel="noopener">Como chegar</a>
-        </div>
-      </div>
-      <div class="panel">
-        <h3>🕗 Horário de funcionamento</h3>
-        <table class="hours" id="hoursTable">
-          <tr data-days="1"><td>Segunda-feira</td><td>08h – 18h</td></tr>
-          <tr data-days="2"><td>Terça-feira</td><td>08h – 18h</td></tr>
-          <tr data-days="3"><td>Quarta-feira</td><td>08h – 17h</td></tr>
-          <tr data-days="4"><td>Quinta-feira</td><td>08h – 18h</td></tr>
-          <tr data-days="5"><td>Sexta-feira</td><td>09h – 17h</td></tr>
-          <tr data-days="6"><td>Sábado</td><td>08h – 18h</td></tr>
-          <tr data-days="0"><td>Domingo</td><td>08h – 18h</td></tr>
-        </table>
-        <p style="color:var(--muted);font-weight:600;font-size:.85rem;margin:12px 0 0">Horários conforme o cadastro da loja no Google.</p>
-      </div>
-    </div>
-  </div>
-</section>
+<!-- HOW IT WORKS -->
+<section id="aluguel"><div class="wrap reveal">
+ <div class="sec-head"><span class="kicker">Simples assim</span><h2>Como funciona o pedido e o aluguel</h2><p>Do catálogo à confirmação, tudo dentro do site — inclusive para alugar uma bike.</p></div>
+ <div class="steps">
+  <div class="step"><span class="n">1</span><h3>Escolha no catálogo</h3><p>Navegue pelas categorias e adicione à sacola o que te interessar: bike para compra, item esportivo ou a opção de aluguel.</p></div>
+  <div class="step"><span class="n">2</span><h3>Confirme no site</h3><p>Preencha nome e telefone na sacola e confirme. Você recebe o número do pedido na tela, na hora.</p></div>
+  <div class="step"><span class="n">3</span><h3>Combine com a loja</h3><p>A Bike Mania entra em contato para confirmar disponibilidade, valores, datas do aluguel e retirada na R. Padre Anchieta, 20.</p></div>
+ </div>
+</div></section>
 
-<!-- FOOTER -->
-<footer id="contato">
-  <div class="wrap">
-    <div class="foot-grid">
-      <div><h3>BIKE MANIA</h3><p style="line-height:1.65;margin:0">Bicicletaria em Andradina/SP — bicicletas, artigos esportivos e aluguel de bikes.<br>R. Padre Anchieta, 20 — Santa Cecília • CEP 16902-040</p></div>
-      <div><h3>Contato</h3><p style="line-height:1.8;margin:0">WhatsApp: <a href="https://wa.me/5518997100899" target="_blank" rel="noopener">(18) 99710-0899</a><br>Seg a dom — horários na seção “A loja”</p></div>
-      <div><h3>Navegação</h3><p style="line-height:1.8;margin:0"><a href="#catalogo">Catálogo</a><br><a href="#aluguel">Aluguel de bikes</a><br><a href="#loja">Endereço e horários</a></p></div>
-    </div>
-    <div class="foot-note">Prévia demonstrativa criada pela <b>Agencia Info Tech</b> para a Bicicletaria Bike Mania. Catálogo real — fotos, modelos e preços — a inserir junto com o proprietário antes da publicação oficial.</div>
+<!-- STORE -->
+<section id="loja" style="padding-top:6px"><div class="wrap reveal">
+ <div class="sec-head"><span class="kicker">Visite a loja</span><h2>Endereço e horários</h2><p>Informações públicas confirmadas da Bicicletaria Bike Mania em Andradina/SP.</p></div>
+ <div class="info-grid">
+  <div class="panel">
+   <h3>📍 Onde estamos</h3>
+   <p style="line-height:1.75;font-weight:600;color:var(--muted);margin:0">Bicicletaria Bike Mania<br>R. Padre Anchieta, 20 — Santa Cecília<br>Andradina/SP • CEP 16902-040<br>WhatsApp: <a href="https://wa.me/5518997100899" target="_blank" rel="noopener" style="color:var(--brand-dark);font-weight:800">(18) 99710-0899</a></p>
+   <div class="mapbox"><iframe title="Mapa — Bicicletaria Bike Mania, Andradina/SP" loading="lazy" src="https://www.google.com/maps?q=Bicicletaria%20Bike%20Mania%2C%20R.%20Padre%20Anchieta%2C%2020%2C%20Andradina%20SP&output=embed"></iframe></div>
+   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+    <a class="btn btn-brand" href="https://wa.me/5518997100899?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Bike%20Mania%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">💬 Chamar no WhatsApp</a>
+    <a class="btn btn-outline" href="https://www.google.com/maps/search/?api=1&query=Bicicletaria+Bike+Mania+R.+Padre+Anchieta+20+Andradina+SP" target="_blank" rel="noopener">🧭 Como chegar</a>
+   </div>
   </div>
-</footer>
+  <div class="panel">
+   <h3>🕗 Horário de funcionamento</h3>
+   <span class="open-pill" id="openPill">Confira o horário de hoje</span>
+   <table class="hours" id="hoursTable">
+    <tr data-day="1"><td>Segunda-feira</td><td>08h – 18h</td></tr>
+    <tr data-day="2"><td>Terça-feira</td><td>08h – 18h</td></tr>
+    <tr data-day="3"><td>Quarta-feira</td><td>08h – 17h</td></tr>
+    <tr data-day="4"><td>Quinta-feira</td><td>08h – 18h</td></tr>
+    <tr data-day="5"><td>Sexta-feira</td><td>09h – 17h</td></tr>
+    <tr data-day="6"><td>Sábado</td><td>08h – 18h</td></tr>
+    <tr data-day="0"><td>Domingo</td><td>08h – 18h</td></tr>
+   </table>
+   <p style="color:var(--muted);font-weight:600;font-size:.85rem;margin:13px 0 0">Horários conforme o cadastro da loja no Google.</p>
+  </div>
+ </div>
+</div></section>
 
-<!-- CART DRAWER -->
+<!-- FAQ + CTA -->
+<section style="padding-top:6px"><div class="wrap reveal">
+ <div class="sec-head"><span class="kicker">Dúvidas frequentes</span><h2>Perguntas e respostas</h2></div>
+ <div class="faq">
+  <details><summary>Vocês alugam bicicletas? ▾</summary><p>Sim — o aluguel de bikes é uma das frentes da Bike Mania. Adicione a opção de aluguel no catálogo e envie o pedido pelo site, ou chame no WhatsApp (18) 99710-0899 para confirmar disponibilidade, datas e condições.</p></details>
+  <details><summary>Onde fica a loja? ▾</summary><p>Na R. Padre Anchieta, 20 — Santa Cecília, Andradina/SP, CEP 16902-040. Use o botão “Como chegar” na seção da loja para abrir a rota no mapa.</p></details>
+  <details><summary>Quais são os horários? ▾</summary><p>Segunda, terça, quinta, sábado e domingo das 08h às 18h; quarta das 08h às 17h; sexta das 09h às 17h — conforme o cadastro da loja no Google.</p></details>
+  <details><summary>Como peço um orçamento? ▾</summary><p>Monte sua sacola no catálogo e confirme aqui no site: você recebe o número do pedido na tela e a loja te contata com valores e disponibilidade. Se preferir, o chat de atendimento e o WhatsApp da loja também estão à disposição.</p></details>
+ </div>
+ <div class="cta-band" style="margin-top:34px">
+  <div><h2>Pronto pra pedalar?</h2><p>Monte seu orçamento agora ou fale direto com a Bike Mania em Andradina/SP. Atendimento pelo site, pelo chat ou pelo WhatsApp da loja.</p></div>
+  <div style="display:flex;gap:11px;flex-wrap:wrap"><a class="btn btn-accent" href="#catalogo">Montar orçamento</a><button class="btn btn-glass" type="button" onclick="openChat()">💬 Abrir atendimento</button></div>
+ </div>
+</div></section>
+
+<footer id="contato"><div class="wrap">
+ <div class="foot-grid">
+  <div><h3>BIKE MANIA</h3><p style="line-height:1.7;margin:0">Bicicletaria em Andradina/SP — bicicletas, artigos esportivos e aluguel de bikes.<br>R. Padre Anchieta, 20 — Santa Cecília • CEP 16902-040</p></div>
+  <div><h3>Contato</h3><p style="line-height:1.9;margin:0">WhatsApp: <a href="https://wa.me/5518997100899" target="_blank" rel="noopener">(18) 99710-0899</a><br>Seg/ter/qui/sáb/dom 08h–18h<br>Qua 08h–17h • Sex 09h–17h</p></div>
+  <div><h3>Navegação</h3><p style="line-height:1.9;margin:0"><a href="#categorias">Categorias</a><br><a href="#catalogo">Catálogo</a><br><a href="#aluguel">Aluguel de bikes</a><br><a href="#loja">Endereço e horários</a></p></div>
+ </div>
+ <div class="foot-note">Prévia demonstrativa criada pela <b style="color:#fff">Agencia Info Tech</b> para a Bicicletaria Bike Mania. Fotos, produtos e preços reais serão inseridos junto com o proprietário antes da publicação oficial. Identidade visual provisória.</div>
+</div></footer>
+
+<!-- CART -->
 <div class="overlay" id="overlay"></div>
-<aside class="drawer" id="cartDrawer" aria-label="Sacola de pedidos">
-  <header><b style="font-family:'Archivo';font-size:1.1rem">Sua sacola</b><button class="icon-btn" id="closeCart" aria-label="Fechar sacola">✕</button></header>
-  <div class="drawer-body" id="cartBody"></div>
+<aside class="drawer" id="cartDrawer" aria-label="Sacola de orçamento">
+ <header><b class="fd" style="font-size:1.12rem">🛍 Sua sacola de orçamento</b><button class="icon-btn" id="closeCart" aria-label="Fechar sacola">✕</button></header>
+ <div class="drawer-body" id="cartBody"></div>
 </aside>
 
-<!-- CHAT -->
-<button class="chat-fab" id="chatFab" aria-label="Abrir atendimento">💬</button>
+<!-- CHAT + WHATSAPP -->
+<div class="fabs">
+ <a class="fab wa-fab" href="https://wa.me/5518997100899?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Bike%20Mania%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener" aria-label="WhatsApp da loja">✆</a>
+ <button class="fab chat-fab" id="chatFab" aria-label="Abrir atendimento do site">💬</button>
+</div>
 <div class="chat" id="chatBox" role="dialog" aria-label="Atendimento Bike Mania">
-  <header><span style="font-size:1.4rem">🚲</span><div style="flex:1"><b>Atendimento Bike Mania</b><small>Respondo sobre horários, endereço, catálogo e aluguel</small></div><button class="icon-btn" id="closeChat" style="background:rgba(255,255,255,.15);border:0;color:#fff" aria-label="Fechar chat">✕</button></header>
-  <div class="chat-msgs" id="chatMsgs"></div>
-  <div class="quick" id="quickReplies">
-    <button data-q="horario" type="button">🕗 Horários</button>
-    <button data-q="endereco" type="button">📍 Endereço</button>
-    <button data-q="aluguel" type="button">📅 Aluguel</button>
-    <button data-q="catalogo" type="button">🚲 Catálogo</button>
-    <button data-q="whats" type="button">💬 WhatsApp</button>
-  </div>
-  <form class="chat-form" id="chatForm"><input id="chatInput" placeholder="Escreva sua dúvida…" autocomplete="off"><button type="submit">Enviar</button></form>
+ <header><span style="font-size:1.45rem">🚲</span><div style="flex:1"><b>Atendimento Bike Mania</b><small>Horários, endereço, catálogo, aluguel e orçamento</small></div><button class="icon-btn" id="closeChat" style="background:rgba(255,255,255,.16);border:0;color:#fff" aria-label="Fechar chat">✕</button></header>
+ <div class="chat-msgs" id="chatMsgs"></div>
+ <div class="quick" id="quickReplies">
+  <button data-q="horario" type="button">🕗 Horários</button>
+  <button data-q="endereco" type="button">📍 Endereço</button>
+  <button data-q="aluguel" type="button">📅 Aluguel</button>
+  <button data-q="orcamento" type="button">🧾 Orçamento</button>
+  <button data-q="catalogo" type="button">🚲 Catálogo</button>
+  <button data-q="whats" type="button">💬 WhatsApp</button>
+ </div>
+ <form class="chat-form" id="chatForm"><input id="chatInput" placeholder="Escreva sua dúvida…" autocomplete="off"><button type="submit">Enviar</button></form>
 </div>
 
 <!-- ADMIN -->
 <div class="admin" id="adminPanel" role="dialog" aria-label="Painel administrativo demonstrativo">
-  <header><b style="font-family:'Archivo'">Painel Bike Mania</b><span class="demo-tag">Demonstrativo</span><span style="margin-left:auto"></span><button class="btn btn-ghost" id="closeAdmin" type="button">✕ Fechar</button></header>
-  <div class="admin-layout">
-    <nav class="admin-side">
-      <button class="on" data-tab="dash" type="button">📊 Dashboard</button>
-      <button data-tab="prods" type="button">🚲 Produtos</button>
-      <button data-tab="orders" type="button">🧾 Pedidos</button>
-      <button data-tab="divulg" type="button">📣 Divulgação Automática</button>
-      <button data-tab="config" type="button">⚙️ Configurações</button>
-    </nav>
-    <div class="admin-main" id="adminMain"></div>
-  </div>
+ <header><b class="fd" style="font-size:1.08rem">Painel Bike Mania</b><span class="demo-tag">Demonstrativo</span><span style="margin-left:auto"></span><button class="btn btn-ghost" id="closeAdmin" type="button">✕ Fechar</button></header>
+ <div id="adminBody" style="flex:1;min-height:0;display:flex;flex-direction:column"></div>
 </div>
 
 <div class="toast" id="toast"></div>
 
 <script>
+/* ===== Dados reais (Google/Maps) — nada inventado ===== */
+var STORE={name:'Bicicletaria Bike Mania',address:'R. Padre Anchieta, 20 — Santa Cecília, Andradina/SP • CEP 16902-040',whatsDisplay:'(18) 99710-0899'};
+/* day: [abre, fecha] em horas decimais — seg/ter/qui/sáb/dom 8–18, qua 8–17, sex 9–17 */
+var HOURS={0:[8,18],1:[8,18],2:[8,18],3:[8,17],4:[8,18],5:[9,17],6:[8,18]};
+var DAYNAMES=['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
+function fmtH(h){var hh=Math.floor(h),mm=Math.round((h-hh)*60);return (hh<10?'0':'')+hh+'h'+(mm?(mm<10?'0':'')+mm:'');}
+function openState(now){
+ now=now||new Date();var d=now.getDay(),cur=now.getHours()+now.getMinutes()/60,h=HOURS[d];
+ if(cur>=h[0]&&cur<h[1])return{open:true,label:'Aberto agora • fecha às '+fmtH(h[1]),today:'Hoje ('+DAYNAMES[d]+'): '+fmtH(h[0])+' – '+fmtH(h[1])};
+ if(cur<h[0])return{open:false,label:'Fechado agora • abre hoje às '+fmtH(h[0]),today:'Hoje ('+DAYNAMES[d]+'): '+fmtH(h[0])+' – '+fmtH(h[1])};
+ var nd=(d+1)%7;return{open:false,label:'Fechado agora • abre amanhã às '+fmtH(HOURS[nd][0]),today:'Hoje ('+DAYNAMES[d]+'): '+fmtH(h[0])+' – '+fmtH(h[1])};
+}
+(function(){
+ var st=openState();
+ document.getElementById('heroStatus').textContent=st.label+' — Andradina/SP';
+ document.getElementById('heroDot').classList.toggle('closed',!st.open);
+ document.querySelectorAll('[data-today-hours]').forEach(function(el){el.textContent=st.today;});
+ document.querySelectorAll('[data-open-label]').forEach(function(el){el.textContent=st.label;});
+ var pill=document.getElementById('openPill');pill.textContent=(st.open?'🟢 ':'🔴 ')+st.label;pill.classList.toggle('closed',!st.open);
+ var today=new Date().getDay();
+ document.querySelectorAll('#hoursTable tr').forEach(function(tr){if(parseInt(tr.getAttribute('data-day'),10)===today)tr.classList.add('today');});
+})();
+
+/* ===== Catálogo: espaços reservados, sem modelo/marca/preço inventados ===== */
+var GRADS={bicicletas:'linear-gradient(140deg,#7c2d12,#ff7a00 60%,#ffb020)',pecas:'linear-gradient(140deg,#1e293b,#475569 60%,#94a3b8)',esportivos:'linear-gradient(140deg,#052e16,#0d7a38 60%,#22c55e)',aluguel:'linear-gradient(140deg,#082f49,#0369a1 60%,#38bdf8)'};
+var ICONS={
+ bicicletas:'<svg width="92" height="92" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.25" stroke-linecap="round"><circle cx="5.5" cy="17" r="3.2"/><circle cx="18.5" cy="17" r="3.2"/><path d="M5.5 17 9.5 9h5l4 8M9.5 9 8 5.5H6.2M14.5 9l-1.2-3.6h-2"/></svg>',
+ pecas:'<svg width="82" height="82" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.25" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg>',
+ esportivos:'<svg width="82" height="82" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.25" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3.5 9h17M3.5 15h17M12 3c3 3.5 3 14 0 18M12 3c-3 3.5-3 14 0 18"/></svg>',
+ aluguel:'<svg width="82" height="82" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.25" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8.5 15.5l2.5 2.5 4.5-4.5"/></svg>'};
 var PRODUCTS=[
  {id:'b1',cat:'bicicletas',catLabel:'Bicicletas',title:'Bicicleta — modelo a cadastrar',desc:'Espaço reservado para um modelo real vendido na loja, com foto, especificações e preço definidos pelo proprietário.'},
  {id:'b2',cat:'bicicletas',catLabel:'Bicicletas',title:'Bicicleta — modelo a cadastrar',desc:'Espaço reservado para um modelo real vendido na loja, com foto, especificações e preço definidos pelo proprietário.'},
+ {id:'b3',cat:'bicicletas',catLabel:'Bicicletas',title:'Bicicleta — modelo a cadastrar',desc:'Espaço reservado para um modelo real vendido na loja, com foto, especificações e preço definidos pelo proprietário.'},
+ {id:'p1',cat:'pecas',catLabel:'Peças e acessórios',title:'Peça / acessório — item a confirmar',desc:'Categoria configurável: os itens reais entram aqui se o proprietário confirmar que a loja trabalha com peças e acessórios.'},
+ {id:'p2',cat:'pecas',catLabel:'Peças e acessórios',title:'Peça / acessório — item a confirmar',desc:'Categoria configurável: os itens reais entram aqui se o proprietário confirmar que a loja trabalha com peças e acessórios.'},
  {id:'e1',cat:'esportivos',catLabel:'Artigos esportivos',title:'Artigo esportivo — item a cadastrar',desc:'Espaço reservado para um item real da loja, com foto e preço definidos pelo proprietário.'},
  {id:'e2',cat:'esportivos',catLabel:'Artigos esportivos',title:'Artigo esportivo — item a cadastrar',desc:'Espaço reservado para um item real da loja, com foto e preço definidos pelo proprietário.'},
  {id:'a1',cat:'aluguel',catLabel:'Aluguel de bikes',title:'Aluguel de bicicleta — consultar disponibilidade',desc:'A loja aluga bicicletas. Envie o pedido pelo site e confirme datas, valores e condições direto com a Bike Mania.'},
  {id:'a2',cat:'aluguel',catLabel:'Aluguel de bikes',title:'Aluguel de bicicleta — consultar disponibilidade',desc:'A loja aluga bicicletas. Envie o pedido pelo site e confirme datas, valores e condições direto com a Bike Mania.'}
 ];
-var cart={}; var orders=[]; var orderSeq=1000;
+var cart={},orders=[],orderSeq=1000,currentFilter='todos';
 var grid=document.getElementById('productGrid');
-function bikeSVG(){return '<svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#8aa596" stroke-width="1.3" stroke-linecap="round"><circle cx="5.5" cy="17" r="3.2"/><circle cx="18.5" cy="17" r="3.2"/><path d="M5.5 17 9.5 9h5l4 8M9.5 9 8 5.5H6.2M14.5 9l-1.2-3.6h-2"/></svg>';}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function renderProducts(filter){
-  grid.innerHTML='';
-  PRODUCTS.filter(function(p){return filter==='todos'||p.cat===filter;}).forEach(function(p){
-    var el=document.createElement('article'); el.className='card';
-    el.innerHTML='<div class="ph"><div class="ph-box">'+bikeSVG()+'<b>Foto real a inserir</b><small>Imagem do produto da loja</small></div></div>'+
-    '<div class="card-body"><span class="tag">'+p.catLabel+'</span><h3>'+p.title+'</h3><p>'+p.desc+'</p>'+
-    '<div class="price-row"><div class="price">Consultar<small>valor definido pela loja</small></div><button class="btn btn-brand" type="button">+ Sacola</button></div></div>';
-    el.querySelector('button').addEventListener('click',function(){addToCart(p.id);});
-    grid.appendChild(el);
-  });
-  if(!grid.children.length){grid.innerHTML='<div class="empty">Nenhum item nesta categoria ainda.</div>';}
+ currentFilter=filter;grid.innerHTML='';
+ PRODUCTS.filter(function(p){return filter==='todos'||p.cat===filter;}).forEach(function(p){
+  var el=document.createElement('article');el.className='card';
+  el.innerHTML='<div class="ph" style="background:'+GRADS[p.cat]+'"><span class="ph-tag">Foto real a inserir</span><div class="ph-inner">'+ICONS[p.cat]+'<b>'+esc(p.catLabel)+'</b><small>imagem do produto da loja entra aqui</small></div></div>'+
+  '<div class="card-body"><span class="tag">'+esc(p.catLabel)+'</span><h3>'+esc(p.title)+'</h3><p>'+esc(p.desc)+'</p>'+
+  '<div class="price-row"><div class="price">A confirmar<small>modelo e preço com a loja</small></div><button class="btn btn-accent" type="button">+ Sacola</button></div></div>';
+  el.querySelector('button').addEventListener('click',function(){addToCart(p.id);});
+  grid.appendChild(el);
+ });
+ if(!grid.children.length)grid.innerHTML='<div class="empty">Nenhum item nesta categoria ainda.</div>';
 }
 renderProducts('todos');
-document.getElementById('filters').addEventListener('click',function(e){
-  var b=e.target.closest('[data-filter]'); if(!b)return;
-  document.querySelectorAll('#filters .fbtn').forEach(function(x){x.classList.remove('on');});
-  b.classList.add('on'); renderProducts(b.getAttribute('data-filter'));
-});
-function gotoCat(cat){
-  document.querySelectorAll('#filters .fbtn').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-filter')===cat);});
-  renderProducts(cat);
+function setFilter(cat){
+ document.querySelectorAll('#filters .fbtn').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-filter')===cat);});
+ renderProducts(cat);
 }
-document.querySelectorAll('[data-goto-cat]').forEach(function(a){a.addEventListener('click',function(){gotoCat(a.getAttribute('data-goto-cat'));});});
-/* CART */
-var drawer=document.getElementById('cartDrawer'), overlay=document.getElementById('overlay');
-function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},2600);}
+document.getElementById('filters').addEventListener('click',function(e){var b=e.target.closest('[data-filter]');if(b)setFilter(b.getAttribute('data-filter'));});
+document.querySelectorAll('[data-goto-cat]').forEach(function(a){a.addEventListener('click',function(){setFilter(a.getAttribute('data-goto-cat'));});});
+
+/* ===== Sacola / orçamento (confirma dentro do site) ===== */
+var drawer=document.getElementById('cartDrawer'),overlay=document.getElementById('overlay');
+function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('show');},2800);}
 function cartCount(){var n=0;for(var k in cart)n+=cart[k];return n;}
 function updateBadge(){var b=document.getElementById('cartBadge'),n=cartCount();b.style.display=n?'grid':'none';b.textContent=n;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');}
-function addToCart(id){cart[id]=(cart[id]||0)+1;updateBadge();renderCart();toast('Adicionado à sacola ✓');}
+function addToCart(id){cart[id]=(cart[id]||0)+1;updateBadge();renderCart();toast('Adicionado à sacola ✓ Toque na sacola para confirmar o orçamento');}
 function renderCart(){
-  var body=document.getElementById('cartBody'); var keys=Object.keys(cart);
-  if(!keys.length){body.innerHTML='<div class="empty">🛍<br>Sua sacola está vazia.<br>Escolha itens no catálogo para montar seu pedido.</div>';return;}
-  var html='';
-  keys.forEach(function(id){var p=PRODUCTS.find(function(x){return x.id===id;});
-    html+='<div class="cart-item"><div><b>'+p.title+'</b><small>'+p.catLabel+' • Preço: consultar</small></div><div class="qty"><button data-dec="'+id+'" type="button">−</button><b>'+cart[id]+'</b><button data-inc="'+id+'" type="button">+</button></div></div>';});
-  html+='<form id="checkoutForm"><div class="field"><label>Seu nome</label><input required id="coName" placeholder="Ex.: Maria Silva"></div>'+
-  '<div class="field"><label>Seu telefone / WhatsApp</label><input required id="coPhone" placeholder="Ex.: (18) 99999-9999"></div>'+
-  '<div class="field"><label>Observações (opcional)</label><textarea id="coNotes" rows="2" placeholder="Ex.: datas do aluguel, dúvida sobre o item…"></textarea></div>'+
-  '<button class="btn btn-brand" style="width:100%" type="submit">Confirmar pedido no site ✓</button>'+
-  '<p style="color:var(--muted);font-weight:600;font-size:.85rem;line-height:1.55;text-align:center">A confirmação aparece aqui na tela. A loja combina valores e disponibilidade com você pelo telefone informado.</p></form>';
-  body.innerHTML=html;
-  body.querySelectorAll('[data-inc]').forEach(function(b){b.addEventListener('click',function(){cart[b.getAttribute('data-inc')]++;updateBadge();renderCart();});});
-  body.querySelectorAll('[data-dec]').forEach(function(b){b.addEventListener('click',function(){var id=b.getAttribute('data-dec');cart[id]--;if(cart[id]<=0)delete cart[id];updateBadge();renderCart();});});
-  document.getElementById('checkoutForm').addEventListener('submit',function(ev){
-    ev.preventDefault(); orderSeq++;
-    var order={num:orderSeq,name:document.getElementById('coName').value,phone:document.getElementById('coPhone').value,items:keys.map(function(id){var p=PRODUCTS.find(function(x){return x.id===id;});return cart[id]+'× '+p.catLabel;}).join(', '),status:'Novo'};
-    orders.unshift(order);
-    body.innerHTML='<div class="success"><div class="ok">✅</div><h3 style="font-family:Archivo">Pedido confirmado!</h3><p style="font-weight:700">Número do pedido: <b>#'+order.num+'</b></p><p style="color:var(--muted);font-weight:600;line-height:1.6">Recebemos seu pedido aqui no site. A Bike Mania vai te contatar no telefone informado para confirmar disponibilidade e valores.<br><br>Loja: R. Padre Anchieta, 20 — Santa Cecília, Andradina/SP<br>WhatsApp da loja: (18) 99710-0899</p><button class="btn btn-brand" id="okBtn" type="button">Continuar navegando</button></div>';
-    cart={}; updateBadge();
-    document.getElementById('okBtn').addEventListener('click',closeCartFn);
-  });
+ var body=document.getElementById('cartBody'),keys=Object.keys(cart);
+ if(!keys.length){body.innerHTML='<div class="empty">🛍<br><b>Sua sacola está vazia.</b><br>Escolha itens no catálogo para montar seu orçamento — a confirmação acontece aqui no site.</div>';return;}
+ var html='<p style="color:var(--muted);font-weight:600;line-height:1.6;margin:0 0 14px">Confira os itens e confirme o orçamento. Valores e disponibilidade são combinados pela loja com você — nada é cobrado aqui.</p>';
+ keys.forEach(function(id){var p=PRODUCTS.find(function(x){return x.id===id;});
+  html+='<div class="cart-item"><div><b>'+esc(p.title)+'</b><small>'+esc(p.catLabel)+' • preço a confirmar</small></div><div class="qty"><button data-dec="'+id+'" type="button" aria-label="Diminuir">−</button><b>'+cart[id]+'</b><button data-inc="'+id+'" type="button" aria-label="Aumentar">+</button></div></div>';});
+ html+='<form id="checkoutForm" style="margin-top:16px"><div class="field"><label for="coName">Seu nome</label><input required id="coName" placeholder="Ex.: Maria Silva" autocomplete="name"></div>'+
+ '<div class="field"><label for="coPhone">Seu telefone / WhatsApp</label><input required id="coPhone" placeholder="Ex.: (18) 99999-9999" autocomplete="tel" inputmode="tel"></div>'+
+ '<div class="field"><label for="coType">Tipo de pedido</label><select id="coType"><option>Orçamento de compra</option><option>Aluguel de bicicleta</option><option>Dúvida / outro</option></select></div>'+
+ '<div class="field"><label for="coNotes">Observações (opcional)</label><textarea id="coNotes" rows="2" placeholder="Ex.: datas do aluguel, o que você procura…"></textarea></div>'+
+ '<button class="btn btn-brand" style="width:100%" type="submit">Confirmar orçamento no site ✓</button>'+
+ '<p style="color:var(--muted);font-weight:600;font-size:.85rem;line-height:1.55;text-align:center">A confirmação aparece aqui na tela, com número do pedido. A loja combina valores e disponibilidade pelo telefone informado.</p></form>';
+ body.innerHTML=html;
+ body.querySelectorAll('[data-inc]').forEach(function(b){b.addEventListener('click',function(){cart[b.getAttribute('data-inc')]++;updateBadge();renderCart();});});
+ body.querySelectorAll('[data-dec]').forEach(function(b){b.addEventListener('click',function(){var id=b.getAttribute('data-dec');cart[id]--;if(cart[id]<=0)delete cart[id];updateBadge();renderCart();});});
+ document.getElementById('checkoutForm').addEventListener('submit',function(ev){
+  ev.preventDefault();orderSeq++;
+  var order={num:orderSeq,name:document.getElementById('coName').value.trim(),phone:document.getElementById('coPhone').value.trim(),type:document.getElementById('coType').value,items:keys.map(function(id){var p=PRODUCTS.find(function(x){return x.id===id;});return cart[id]+'× '+p.catLabel;}).join(', '),status:'Novo',when:new Date().toLocaleString('pt-BR')};
+  orders.unshift(order);
+  body.innerHTML='<div class="success"><div class="ok">✅</div><h3 class="fd" style="margin:0 0 8px">Orçamento confirmado!</h3><p style="font-weight:800;margin:0">Número do pedido: <b style="color:var(--accent)">#'+order.num+'</b></p><p style="color:var(--muted);font-weight:600;line-height:1.65">Recebemos seu pedido aqui no site, '+esc(order.name.split(' ')[0])+'. A Bike Mania vai te contatar em <b>'+esc(order.phone)+'</b> para confirmar disponibilidade e valores.<br><br>📍 '+STORE.address+'<br>💬 WhatsApp da loja: '+STORE.whatsDisplay+'</p><button class="btn btn-accent" id="okBtn" type="button">Continuar navegando</button></div>';
+  cart={};updateBadge();
+  document.getElementById('okBtn').addEventListener('click',closeCartFn);
+ });
 }
 function openCart(){renderCart();drawer.classList.add('open');overlay.classList.add('open');}
 function closeCartFn(){drawer.classList.remove('open');overlay.classList.remove('open');}
 document.getElementById('cartBtn').addEventListener('click',openCart);
 document.getElementById('closeCart').addEventListener('click',closeCartFn);
 overlay.addEventListener('click',closeCartFn);
-/* HERO SLIDER */
-var slides=document.querySelectorAll('.slide'), dotsBox=document.getElementById('dots'), cur=0, timer=null;
+
+/* ===== Hero slider ===== */
+var slides=document.querySelectorAll('.slide'),dotsBox=document.getElementById('dots'),cur=0,timer=null;
 slides.forEach(function(_,i){var d=document.createElement('button');d.className='dot'+(i===0?' on':'');d.setAttribute('aria-label','Slide '+(i+1));d.innerHTML='<i></i>';d.addEventListener('click',function(){go(i);restart();});dotsBox.appendChild(d);});
-function go(i){slides[cur].classList.remove('active');dotsBox.children[cur].classList.remove('on');cur=(i+slides.length)%slides.length;slides[cur].classList.add('active');dotsBox.children[cur].classList.add('on');document.getElementById('track').style.transform='translateX(-'+(cur*100)+'%)';}
-function restart(){clearInterval(timer); if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){timer=setInterval(function(){go(cur+1);},5200);}}
+function go(i){dotsBox.children[cur].classList.remove('on');cur=(i+slides.length)%slides.length;dotsBox.children[cur].classList.add('on');document.getElementById('track').style.transform='translateX(-'+(cur*100)+'%)';}
+function restart(){clearInterval(timer);if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(function(){go(cur+1);},5600);}
 document.getElementById('nextSlide').addEventListener('click',function(){go(cur+1);restart();});
 document.getElementById('prevSlide').addEventListener('click',function(){go(cur-1);restart();});
+var touchX=null,heroEl=document.querySelector('.hero');
+heroEl.addEventListener('touchstart',function(e){touchX=e.touches[0].clientX;},{passive:true});
+heroEl.addEventListener('touchend',function(e){if(touchX===null)return;var dx=e.changedTouches[0].clientX-touchX;if(Math.abs(dx)>48){go(cur+(dx<0?1:-1));restart();}touchX=null;},{passive:true});
 restart();
-/* MENU + REVEAL + TODAY */
+
+/* ===== Menu + reveal ===== */
 document.getElementById('menuBtn').addEventListener('click',function(){document.getElementById('navLinks').classList.toggle('open');});
 document.querySelectorAll('#navLinks a').forEach(function(a){a.addEventListener('click',function(){document.getElementById('navLinks').classList.remove('open');});});
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in');});},{threshold:.08});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.06});
 document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
-var today=new Date().getDay();
-document.querySelectorAll('#hoursTable tr').forEach(function(tr){if(parseInt(tr.getAttribute('data-days'),10)===today)tr.classList.add('today');});
-/* CHAT */
-var chatBox=document.getElementById('chatBox'), msgs=document.getElementById('chatMsgs'), greeted=false;
-function addMsg(text,me){var d=document.createElement('div');d.className='msg '+(me?'me':'bot');d.textContent=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;}
-function botAnswer(q){
-  var t=q.toLowerCase();
-  if(t.indexOf('horar')>-1||t==='horario')return '🕗 Horários da Bike Mania:\nSeg, ter, qui, sáb e dom: 08h–18h\nQuarta: 08h–17h\nSexta: 09h–17h';
-  if(t.indexOf('endere')>-1||t.indexOf('onde')>-1||t==='endereco')return '📍 Estamos na R. Padre Anchieta, 20 — Santa Cecília, Andradina/SP (CEP 16902-040). Te esperamos!';
-  if(t.indexOf('alugu')>-1||t==='aluguel')return '📅 Sim, a loja aluga bicicletas! Adicione a opção “Aluguel de bicicleta” no catálogo e envie o pedido aqui pelo site — ou, se preferir, me diga seu nome e telefone que eu registro seu interesse.';
-  if(t.indexOf('catalog')>-1||t.indexOf('bike')>-1||t.indexOf('bicicleta')>-1||t.indexOf('preç')>-1||t.indexOf('prec')>-1||t.indexOf('valor')>-1||t==='catalogo')return '🚲 O catálogo completo com fotos, modelos e preços reais está sendo cadastrado junto com o proprietário. Por enquanto você pode adicionar os itens de interesse à sacola e enviar o pedido — a loja confirma valores e disponibilidade com você.';
-  if(t.indexOf('whats')>-1||t.indexOf('telefone')>-1||t.indexOf('contato')>-1||t==='whats')return '💬 WhatsApp da loja: (18) 99710-0899. É só chamar por lá também, se preferir.';
-  if(t.indexOf('oi')===0||t.indexOf('olá')===0||t.indexOf('ola')===0||t.indexOf('bom dia')>-1||t.indexOf('boa tarde')>-1)return 'Olá! 👋 Posso te ajudar com horários, endereço, catálogo e aluguel de bikes. É só tocar num botão abaixo ou escrever sua dúvida.';
-  return 'Entendi! Posso ajudar com: 🕗 horários, 📍 endereço, 🚲 catálogo e 📅 aluguel de bikes. Para falar direto com a loja, o WhatsApp é (18) 99710-0899.';
+
+/* ===== Chatbot ===== */
+var chatBox=document.getElementById('chatBox'),msgs=document.getElementById('chatMsgs'),greeted=false;
+function addMsg(text,me){var d=document.createElement('div');d.className='msg '+(me?'me':'bot');d.textContent=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d;}
+function botAnswer(raw){
+ var t=' '+raw.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')+' ';
+ var st=openState();
+ if(raw==='horario'||/horar|abre|fecha|aberto|funciona/.test(t))return '🕗 Horários da Bike Mania:\nSeg, ter, qui, sáb e dom: 08h–18h\nQuarta: 08h–17h\nSexta: 09h–17h\n\n'+(st.open?'🟢 ':'🔴 ')+st.label+'.';
+ if(raw==='endereco'||/enderec|onde|local|chegar|fica/.test(t))return '📍 Estamos na '+STORE.address+'.\nNa seção “A loja” do site tem o mapa e o botão “Como chegar”. Te esperamos!';
+ if(raw==='aluguel'||/alug|locacao|diária|diaria/.test(t))return '📅 Sim, a loja aluga bicicletas!\n\nPara pedir: adicione a opção “Aluguel de bicicleta” no catálogo, confirme na sacola informando as datas nas observações — ou chame no WhatsApp '+STORE.whatsDisplay+'. A loja confirma disponibilidade, valores e condições com você.';
+ if(raw==='orcamento'||/orcament|pedido|comprar|quero uma|interesse/.test(t))return '🧾 Pedir orçamento é rapidinho:\n1) Adicione os itens de interesse à sacola no catálogo;\n2) Toque na sacola 🛍 e preencha nome e telefone;\n3) Confirme aqui no site e receba o número do pedido na tela.\n\nA loja te contata com valores e disponibilidade. Quer que eu te leve ao catálogo? É só rolar até a seção Catálogo. 🙂';
+ if(raw==='catalogo'||/catalog|bicicleta|bike|preco|valor|quanto|modelo|marca|peca|acessorio|esportivo/.test(t))return '🚲 O catálogo completo — com fotos, modelos e preços reais — está sendo cadastrado junto com o proprietário.\n\nPor enquanto, os cards do site mostram as categorias da loja (bicicletas, artigos esportivos e aluguel de bikes). Adicione o que te interessar à sacola e envie o orçamento: a loja confirma modelos, valores e disponibilidade com você.';
+ if(/servic|revisao|manutencao|oficina|consert|troca/.test(t))return '🔧 A seção de serviços do site (revisão, manutenção, troca de peças) é um espaço configurável, a confirmar com o proprietário.\n\nPara saber o que a loja oferece hoje, chama no WhatsApp '+STORE.whatsDisplay+' que eles te respondem direto.';
+ if(raw==='whats'||/whats|telefone|contato|ligar/.test(t))return '💬 WhatsApp da loja: '+STORE.whatsDisplay+'.\nTem também o botão verde aqui do lado, que abre a conversa direto. Se preferir, continuo te ajudando por aqui!';
+ if(/obrigad|valeu|agradec/.test(t))return 'Por nada! 😊 Se precisar de horários, endereço, aluguel ou orçamento, é só chamar. Bom pedal! 🚲';
+ if(/^\s*(oi|ola|bom dia|boa tarde|boa noite|eai|opa)\b/.test(t))return 'Olá! 👋 Posso te ajudar com horários, endereço, catálogo, aluguel de bikes e orçamento. Toca num botão abaixo ou escreve sua dúvida.';
+ return 'Entendi! Posso ajudar com: 🕗 horários, 📍 endereço, 🚲 catálogo, 📅 aluguel de bikes e 🧾 orçamento.\nPara falar direto com a loja, o WhatsApp é '+STORE.whatsDisplay+'.';
 }
-function openChat(){chatBox.classList.add('open');if(!greeted){greeted=true;addMsg('Olá! 👋 Sou o atendimento da Bike Mania. Como posso ajudar — horários, endereço, catálogo ou aluguel de bikes?',false);}}
+function botReply(q){
+ var typing=addMsg('•••',false);typing.classList.add('typing');
+ setTimeout(function(){typing.remove();addMsg(botAnswer(q),false);},480);
+}
+function openChat(){
+ chatBox.classList.add('open');
+ if(!greeted){greeted=true;var st=openState();addMsg('Olá! 👋 Sou o atendimento da Bike Mania, de Andradina/SP.\n'+(st.open?'🟢 ':'🔴 ')+st.label+'.\nComo posso ajudar — horários, endereço, catálogo, aluguel ou orçamento?',false);}
+}
 document.getElementById('chatFab').addEventListener('click',function(){chatBox.classList.contains('open')?chatBox.classList.remove('open'):openChat();});
 document.getElementById('closeChat').addEventListener('click',function(){chatBox.classList.remove('open');});
-document.getElementById('quickReplies').addEventListener('click',function(e){var b=e.target.closest('[data-q]');if(!b)return;var labels={horario:'Quais os horários?',endereco:'Qual o endereço?',aluguel:'Vocês alugam bikes?',catalogo:'Quero ver o catálogo',whats:'Qual o WhatsApp?'};addMsg(labels[b.getAttribute('data-q')],true);setTimeout(function(){addMsg(botAnswer(b.getAttribute('data-q')),false);},350);});
-document.getElementById('chatForm').addEventListener('submit',function(ev){ev.preventDefault();var inp=document.getElementById('chatInput');var v=inp.value.trim();if(!v)return;addMsg(v,true);inp.value='';setTimeout(function(){addMsg(botAnswer(v),false);},350);});
-/* ADMIN */
-var admin=document.getElementById('adminPanel'), adminMain=document.getElementById('adminMain');
-function adminTab(tab){
-  document.querySelectorAll('.admin-side button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-tab')===tab);});
-  if(tab==='dash'){
-    adminMain.innerHTML='<h2 style="font-family:Archivo;margin:0 0 6px">Dashboard <span class="demo-tag">Dados demonstrativos</span></h2><p style="color:var(--muted);font-weight:600;margin:0 0 20px">Visão geral da loja. Os números abaixo são apenas ilustrativos nesta prévia.</p>'+
-    '<div class="kpis"><div class="kpi"><small>Pedidos pelo site</small><b>'+orders.length+'</b></div><div class="kpi"><small>Itens no catálogo</small><b>'+PRODUCTS.length+' espaços</b></div><div class="kpi"><small>Categorias ativas</small><b>3</b></div></div>'+
-    '<h3 style="font-family:Archivo">Interesse por categoria <span class="demo-tag">Demonstrativo</span></h3><div class="bars"><div class="bar"><i style="height:78%"></i><small>Bicicletas</small></div><div class="bar"><i style="height:52%"></i><small>Esportivos</small></div><div class="bar"><i style="height:64%"></i><small>Aluguel</small></div></div>';
-  }
-  if(tab==='prods'){
-    var rows=PRODUCTS.map(function(p){return '<tr><td>'+p.title+'</td><td>'+p.catLabel+'</td><td>Consultar</td><td><span class="demo-tag">Foto a inserir</span></td></tr>';}).join('');
-    adminMain.innerHTML='<h2 style="font-family:Archivo;margin:0 0 6px">Produtos</h2><p style="color:var(--muted);font-weight:600;margin:0 0 18px">Estrutura do catálogo. Fotos, modelos e preços reais serão cadastrados com o proprietário.</p><div style="overflow-x:auto"><table class="admin-t"><tr><th>Produto</th><th>Categoria</th><th>Preço</th><th>Status</th></tr>'+rows+'</table></div>';
-  }
-  if(tab==='orders'){
-    var rows=orders.length?orders.map(function(o){return '<tr><td>#'+o.num+'</td><td>'+o.name+'</td><td>'+o.items+'</td><td>'+o.status+'</td></tr>';}).join(''):'<tr><td colspan="4" style="text-align:center;color:var(--muted);font-weight:700">Nenhum pedido nesta sessão ainda. Pedidos feitos na sacola aparecem aqui.</td></tr>';
-    adminMain.innerHTML='<h2 style="font-family:Archivo;margin:0 0 6px">Pedidos do site</h2><p style="color:var(--muted);font-weight:600;margin:0 0 18px">Pedidos confirmados pelos clientes dentro do site, nesta sessão de demonstração.</p><div style="overflow-x:auto"><table class="admin-t"><tr><th>Nº</th><th>Cliente</th><th>Itens</th><th>Status</th></tr>'+rows+'</table></div>';
-  }
-  if(tab==='divulg'){
-    adminMain.innerHTML='<h2 style="font-family:Archivo;margin:0 0 6px">Divulgação Automática <span class="demo-tag">Demonstração</span></h2><div class="panel" style="margin-top:14px"><h3>📣 Como vai funcionar</h3><p style="color:var(--muted);font-weight:600;line-height:1.7">Com o site ativo, a loja poderá gerar textos de divulgação com IA e publicar novidades e promoções nos canais dela.<br><br><b style="color:var(--ink)">Importante:</b> nesta prévia nada é postado de verdade. A publicação só acontece com a conta da loja conectada e autorizada pelo proprietário.</p><button class="btn btn-ghost" type="button" onclick="toast(\'Demonstração: exige a conta da loja conectada e autorizada\')">Simular publicação</button></div>';
-  }
-  if(tab==='config'){
-    adminMain.innerHTML='<h2 style="font-family:Archivo;margin:0 0 6px">Configurações da loja</h2><div class="panel" style="margin-top:14px"><p style="line-height:1.9;font-weight:600;color:var(--muted)"><b style="color:var(--ink)">Nome:</b> Bicicletaria Bike Mania<br><b style="color:var(--ink)">Endereço:</b> R. Padre Anchieta, 20 — Santa Cecília, Andradina/SP • CEP 16902-040<br><b style="color:var(--ink)">WhatsApp:</b> (18) 99710-0899<br><b style="color:var(--ink)">Categorias:</b> Bicicletas • Artigos esportivos • Aluguel de bikes<br><b style="color:var(--ink)">Horários:</b> seg/ter/qui/sáb/dom 08h–18h • qua 08h–17h • sex 09h–17h</p></div>';
-  }
+document.getElementById('quickReplies').addEventListener('click',function(e){
+ var b=e.target.closest('[data-q]');if(!b)return;
+ var labels={horario:'Quais os horários?',endereco:'Qual o endereço?',aluguel:'Vocês alugam bikes?',orcamento:'Como peço um orçamento?',catalogo:'Quero ver o catálogo',whats:'Qual o WhatsApp?'};
+ addMsg(labels[b.getAttribute('data-q')],true);botReply(b.getAttribute('data-q'));
+});
+document.getElementById('chatForm').addEventListener('submit',function(ev){
+ ev.preventDefault();var inp=document.getElementById('chatInput'),v=inp.value.trim();if(!v)return;
+ addMsg(v,true);inp.value='';botReply(v);
+});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeCartFn();chatBox.classList.remove('open');}});
+
+/* ===== Admin demonstrativo (login demo, edição local) ===== */
+var admin=document.getElementById('adminPanel'),adminBody=document.getElementById('adminBody'),adminLogged=false;
+function renderAdmin(){
+ if(!adminLogged){
+  adminBody.innerHTML='<div style="overflow-y:auto;padding:20px"><div class="login-box"><div style="text-align:center;font-size:2.4rem">🚲</div><h2 class="fd" style="text-align:center;margin:8px 0 4px">Área do lojista</h2><p style="text-align:center;color:var(--muted);font-weight:600;margin:0 0 20px">Painel demonstrativo da prévia.<br>Use o acesso demo para conhecer.</p><form id="loginForm"><div class="field"><label>Usuário</label><input id="loginUser" value="bike-mania" autocomplete="username"></div><div class="field"><label>Senha</label><input id="loginPass" type="password" value="demo" autocomplete="current-password"></div><button class="btn btn-accent" style="width:100%" type="submit">Entrar (demonstração)</button><p style="text-align:center;color:var(--muted);font-weight:600;font-size:.83rem;line-height:1.55">Na versão oficial, o acesso é exclusivo do proprietário, com login próprio.</p></form></div></div>';
+  document.getElementById('loginForm').addEventListener('submit',function(ev){ev.preventDefault();adminLogged=true;renderAdmin();toast('Bem-vindo ao painel demonstrativo ✓');});
+  return;
+ }
+ adminBody.innerHTML='<div class="admin-layout"><nav class="admin-side">'+
+ '<button class="on" data-tab="dash" type="button">📊 Dashboard</button>'+
+ '<button data-tab="prods" type="button">🚲 Produtos</button>'+
+ '<button data-tab="orders" type="button">🧾 Pedidos</button>'+
+ '<button data-tab="divulg" type="button">📣 Divulgação Automática</button>'+
+ '<button data-tab="aparencia" type="button">🎨 Aparência</button>'+
+ '<button data-tab="config" type="button">⚙️ Configurações</button></nav>'+
+ '<div class="admin-main" id="adminMain"></div></div>';
+ adminBody.querySelectorAll('.admin-side button').forEach(function(b){b.addEventListener('click',function(){adminTab(b.getAttribute('data-tab'));});});
+ adminTab('dash');
 }
-document.querySelectorAll('.admin-side button').forEach(function(b){b.addEventListener('click',function(){adminTab(b.getAttribute('data-tab'));});});
-document.getElementById('adminBtn').addEventListener('click',function(){admin.classList.add('open');adminTab('dash');});
+function adminTab(tab){
+ adminBody.querySelectorAll('.admin-side button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-tab')===tab);});
+ var m=document.getElementById('adminMain');if(!m)return;
+ if(tab==='dash'){
+  m.innerHTML='<h2 class="fd" style="margin:0 0 6px">Dashboard <span class="demo-tag">Dados demonstrativos</span></h2><p style="color:var(--muted);font-weight:600;margin:0 0 20px">Visão geral da loja. Pedidos feitos nesta sessão aparecem de verdade aqui; os demais números são ilustrativos.</p>'+
+  '<div class="kpis"><div class="kpi"><small>Pedidos nesta sessão</small><b>'+orders.length+'</b></div><div class="kpi"><small>Espaços no catálogo</small><b>'+PRODUCTS.length+'</b></div><div class="kpi"><small>Categorias</small><b>4</b></div><div class="kpi"><small>Status da loja</small><b style="font-size:1.05rem;padding-top:8px">'+openState().label+'</b></div></div>'+
+  '<h3 class="fd">Interesse por categoria <span class="demo-tag">Demonstrativo</span></h3><div class="bars"><div class="bar"><i style="height:82%"></i><small>Bicicletas</small></div><div class="bar"><i style="height:48%"></i><small>Peças*</small></div><div class="bar"><i style="height:58%"></i><small>Esportivos</small></div><div class="bar"><i style="height:70%"></i><small>Aluguel</small></div></div><p style="color:var(--muted);font-weight:600;font-size:.85rem">* Categoria a confirmar com o proprietário.</p>';
+ }
+ if(tab==='prods'){
+  var rows=PRODUCTS.map(function(p,i){return '<tr><td><input data-prod-title="'+i+'" value="'+esc(p.title)+'" style="width:100%;min-width:210px;border:1.5px solid var(--line);border-radius:9px;padding:8px;background:var(--surface);color:var(--ink)"></td><td>'+esc(p.catLabel)+'</td><td>A confirmar</td><td><span class="demo-tag">Foto a inserir</span></td></tr>';}).join('');
+  m.innerHTML='<h2 class="fd" style="margin:0 0 6px">Produtos <span class="demo-tag">Edição demonstrativa</span></h2><p style="color:var(--muted);font-weight:600;margin:0 0 18px">Edite os títulos abaixo e salve para ver o catálogo mudar na hora (só nesta sessão). Na versão oficial, o lojista cadastra fotos, modelos e preços reais.</p><div style="overflow-x:auto"><table class="admin-t"><tr><th>Título do card</th><th>Categoria</th><th>Preço</th><th>Status</th></tr>'+rows+'</table></div><button class="btn btn-brand" id="saveProds" type="button" style="margin-top:16px">Salvar títulos</button>';
+  document.getElementById('saveProds').addEventListener('click',function(){
+   m.querySelectorAll('[data-prod-title]').forEach(function(inp){PRODUCTS[parseInt(inp.getAttribute('data-prod-title'),10)].title=inp.value.trim()||PRODUCTS[parseInt(inp.getAttribute('data-prod-title'),10)].title;});
+   renderProducts(currentFilter);toast('Catálogo atualizado nesta sessão ✓');
+  });
+ }
+ if(tab==='orders'){
+  var rows=orders.length?orders.map(function(o){return '<tr><td>#'+o.num+'</td><td>'+esc(o.name)+'<br><small style="color:var(--muted)">'+esc(o.phone)+'</small></td><td>'+esc(o.type)+'</td><td>'+esc(o.items)+'</td><td>'+esc(o.when)+'</td><td><span class="demo-tag">'+esc(o.status)+'</span></td></tr>';}).join(''):'<tr><td colspan="6" style="text-align:center;color:var(--muted);font-weight:700">Nenhum pedido nesta sessão ainda. Faça um orçamento na sacola do site e ele aparece aqui.</td></tr>';
+  m.innerHTML='<h2 class="fd" style="margin:0 0 6px">Pedidos do site</h2><p style="color:var(--muted);font-weight:600;margin:0 0 18px">Orçamentos confirmados pelos clientes dentro do site, nesta sessão de demonstração.</p><div style="overflow-x:auto"><table class="admin-t"><tr><th>Nº</th><th>Cliente</th><th>Tipo</th><th>Itens</th><th>Quando</th><th>Status</th></tr>'+rows+'</table></div>';
+ }
+ if(tab==='divulg'){
+  m.innerHTML='<h2 class="fd" style="margin:0 0 6px">Divulgação Automática <span class="demo-tag">Demonstração</span></h2><div class="panel" style="margin-top:14px"><h3>📣 Como vai funcionar</h3><p style="color:var(--muted);font-weight:600;line-height:1.7;margin:0">Com o site oficial ativo, a loja poderá gerar textos de divulgação com IA e publicar novidades e promoções nos canais dela.<br><br><b style="color:var(--ink)">Importante:</b> nesta prévia nada é postado de verdade. A publicação só acontece com a conta da loja conectada e autorizada pelo proprietário.</p><div class="field" style="margin-top:16px"><label>Exemplo de texto gerado (demonstração)</label><textarea rows="3" readonly>🚲 Bike Mania em Andradina/SP: bicicletas, artigos esportivos e aluguel de bikes na R. Padre Anchieta, 20. Chama no WhatsApp (18) 99710-0899 e peça seu orçamento!</textarea></div><button class="btn btn-ghost" type="button" onclick="toast(\'Demonstração: exige a conta da loja conectada e autorizada\')">Simular publicação</button></div>';
+ }
+ if(tab==='aparencia'){
+  m.innerHTML='<h2 class="fd" style="margin:0 0 6px">Aparência <span class="demo-tag">Demonstração</span></h2><p style="color:var(--muted);font-weight:600;margin:0 0 18px">A identidade atual é provisória. Toque numa cor para testar outra identidade na hora — as cores oficiais entram com o proprietário.</p><div class="panel"><h3>Cor de destaque</h3><div class="swatches" id="swatches">'+
+  [['#ff7a00','#ffb020','Laranja energia'],['#dc2626','#f97316','Vermelho corrida'],['#0369a1','#38bdf8','Azul velocidade'],['#7c3aed','#c084fc','Roxo urbano'],['#0d7a38','#22c55e','Verde pedal']].map(function(c){return '<button class="swatch" type="button" title="'+c[2]+'" aria-label="'+c[2]+'" data-a="'+c[0]+'" data-b="'+c[1]+'" style="background:linear-gradient(140deg,'+c[0]+','+c[1]+')"></button>';}).join('')+
+  '</div><p style="color:var(--muted);font-weight:600;line-height:1.6">Feche o painel para ver o site com a nova cor. Recarregar a página volta ao padrão da prévia.</p></div>';
+  m.querySelectorAll('.swatch').forEach(function(s){s.addEventListener('click',function(){
+   document.documentElement.style.setProperty('--accent',s.getAttribute('data-a'));
+   document.documentElement.style.setProperty('--accent2',s.getAttribute('data-b'));
+   m.querySelectorAll('.swatch').forEach(function(x){x.classList.remove('on');});s.classList.add('on');
+   toast('Cor aplicada — feche o painel para ver ✓');
+  });});
+ }
+ if(tab==='config'){
+  m.innerHTML='<h2 class="fd" style="margin:0 0 6px">Configurações da loja</h2><div class="panel" style="margin-top:14px"><p style="line-height:1.95;font-weight:600;color:var(--muted);margin:0"><b style="color:var(--ink)">Nome:</b> Bicicletaria Bike Mania<br><b style="color:var(--ink)">Endereço:</b> '+STORE.address+'<br><b style="color:var(--ink)">WhatsApp:</b> '+STORE.whatsDisplay+'<br><b style="color:var(--ink)">Categorias confirmadas:</b> Bicicletas • Artigos esportivos • Aluguel de bikes<br><b style="color:var(--ink)">A confirmar:</b> peças e acessórios, serviços de oficina, logo/cores oficiais, fotos/produtos/preços<br><b style="color:var(--ink)">Horários:</b> seg/ter/qui/sáb/dom 08h–18h • qua 08h–17h • sex 09h–17h</p></div>';
+ }
+}
+document.getElementById('adminBtn').addEventListener('click',function(){admin.classList.add('open');renderAdmin();});
 document.getElementById('closeAdmin').addEventListener('click',function(){admin.classList.remove('open');});
 </script>
 </body>
