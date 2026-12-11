@@ -361,6 +361,62 @@ footer .logo-text b{color:#fff} footer .logo-text small{color:#8fa8cc}
 }
 @media(max-width:600px){.admin-grid{grid-template-columns:1fr}.stat-grid{grid-template-columns:1fr 1fr}.login-body{padding:22px 20px 24px}.login-head{padding:24px 20px 20px}}
 
+/* ===== RESPONSIVO & UX MOBILE — revisão ===== */
+html,body{overflow-x:clip}
+img{max-width:100%}
+section[id],footer[id]{scroll-margin-top:86px}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:6px}
+.hero h1 .hl{white-space:normal}
+.mock-url{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.svc a.link{min-height:44px}
+.pf-link{min-height:44px}
+footer ul a{min-height:44px}
+.topbar a{min-height:38px}
+.mobile-menu{max-height:calc(100dvh - 78px);overflow-y:auto;-webkit-overflow-scrolling:touch}
+.pf-admin-row b{min-width:0;overflow-wrap:anywhere}
+.admin-color input[type=text]{min-width:0}
+@media(min-width:1021px){.mobile-menu{display:none!important}}
+@media(max-width:768px){
+  .filters{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+  .filters::-webkit-scrollbar{display:none}
+  .filter-btn{flex:none;scroll-snap-align:start}
+  .cat-select{flex:1 0 auto;min-width:240px}
+  .pf-thumb{height:250px}
+  .strip .wrap{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}
+  .sec-head{margin-bottom:36px}
+}
+@media(max-width:600px){
+  .hero h1{font-size:clamp(29px,8.8vw,34px)}
+  .hero p.lead{font-size:16.5px;margin:16px 0 24px}
+  .hero-ctas{flex-direction:column;gap:12px}
+  .hero-ctas .btn{width:100%;flex:none}
+  .hero-badges{margin-top:22px}
+  .hbadge{font-size:12.5px;padding:8px 12px}
+  .float-chip{padding:9px 12px;font-size:12px}
+  .mock{transform:none}
+  .mock-body{padding:16px}
+  .mock-cards{gap:8px}
+  .pf-thumb{height:225px}
+  .faq-item summary{padding:17px 18px;font-size:15.5px}
+  .faq-item .faq-a{padding:0 18px 18px;font-size:15px}
+  .cta-band{padding:34px 22px;border-radius:22px}
+  .diff-panel{padding:26px 20px;border-radius:20px}
+  .topbar{font-size:12.5px}
+  .topbar .wrap{justify-content:center}
+  .dash-top-actions{width:100%}
+  .dash-top-actions .btn{flex:1;min-width:0}
+  .dash-actions .btn{min-width:0;flex:1 1 46%}
+  .admin-scroll{padding:14px 8px calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .wa-float{width:56px;height:56px;right:14px}
+  .login-demo{font-size:13px}
+}
+@media(max-width:380px){
+  .logo-text small{display:none}
+  .mock-links{display:none}
+  .stat-grid{grid-template-columns:1fr}
+  .strip .wrap{grid-template-columns:1fr}
+}
+
 </style>
 </head>
 <body>
@@ -368,9 +424,9 @@ footer .logo-text b{color:#fff} footer .logo-text small{color:#8fa8cc}
 <!-- TOPBAR -->
 <div class="topbar">
   <div class="wrap">
-    <a href="https://wa.me/5511995500747" target="_blank" rel="noopener">
+    <a href="https://wa.me/5511946874090?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20para%20minha%20empresa." target="_blank" rel="noopener">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
-      <span class="js-phone-display">(11) 99550-0747</span>
+      <span class="js-phone-display">(11) 94687-4090</span>
     </a>
     <div class="tb-right">
       <span class="tb-hide">
@@ -415,11 +471,11 @@ footer .logo-text b{color:#fff} footer .logo-text small{color:#8fa8cc}
         <li><a href="#contato" data-menu="5">Fale Conosco</a></li>
       </ul>
       <div class="nav-cta">
-        <a class="nav-phone" href="https://wa.me/5511995500747" target="_blank" rel="noopener">
+        <a class="nav-phone" href="https://wa.me/5511946874090?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20para%20minha%20empresa." target="_blank" rel="noopener">
           <span class="ph-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg></span>
-          <span class="ph-num js-phone-display">(11) 99550-0747</span>
+          <span class="ph-num js-phone-display">(11) 94687-4090</span>
         </a>
-        <a class="btn btn-blue" style="min-height:46px;padding:11px 22px" href="https://wa.me/5511995500747?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20para%20minha%20empresa." target="_blank" rel="noopener">Orçamento On-line</a>
+        <a class="btn btn-blue" style="min-height:46px;padding:11px 22px" href="https://wa.me/5511946874090?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20para%20minha%20empresa." target="_blank" rel="noopener">Orçamento On-line</a>
         <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
@@ -437,7 +493,7 @@ footer .logo-text b{color:#fff} footer .logo-text small{color:#8fa8cc}
       <a href="#empresa" data-menu="3">Empresa</a>
       <a href="#faq" data-menu="4">Dúvidas</a>
       <a href="#contato" data-menu="5">Fale Conosco</a>
-      <a class="btn btn-wa" style="margin-top:14px;width:100%" href="https://wa.me/5511995500747?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20para%20minha%20empresa." target="_blank" rel="noopener">Orçamento On-line no WhatsApp</a>
+      <a class="btn btn-wa" style="margin-top:14px;width:100%" href="https://wa.me/5511946874090?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20para%20minha%20empresa." target="_blank" rel="noopener">Orçamento On-line no WhatsApp</a>
     </div>
   </div>
 </header>
@@ -450,7 +506,7 @@ footer .logo-text b{color:#fff} footer .logo-text small{color:#8fa8cc}
       <h1 style="margin-top:20px"><span id="heroT1">Seu negócio com um </span><span class="hl" id="heroHl">site profissional</span><span id="heroT2"> que trabalha por você</span></h1>
       <p class="lead" id="heroLead">Criamos sites profissionais, lojas virtuais e sistemas web para empresas de todos os segmentos: rápidos, bonitos no celular e prontos para transformar visita em cliente.</p>
       <div class="hero-ctas">
-        <a class="btn btn-wa" href="https://wa.me/5511995500747?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20para%20minha%20empresa." target="_blank" rel="noopener">
+        <a class="btn btn-wa" href="https://wa.me/5511946874090?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20para%20minha%20empresa." target="_blank" rel="noopener">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
           Solicitar orçamento
         </a>
@@ -514,37 +570,37 @@ footer .logo-text b{color:#fff} footer .logo-text small{color:#8fa8cc}
         <span class="svc-ico"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
         <h3>Sites Profissionais</h3>
         <p>Site rápido, moderno e fácil de atualizar, que passa confiança e coloca sua empresa no Google. Ideal para quem hoje só aparece nas redes sociais.</p>
-        <a class="link" href="https://wa.me/5511995500747?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20cria%C3%A7%C3%A3o%20de%20site%20profissional." target="_blank" rel="noopener">Pedir orçamento <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="link" href="https://wa.me/5511946874090?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20cria%C3%A7%C3%A3o%20de%20site%20profissional." target="_blank" rel="noopener">Pedir orçamento <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </article>
       <article class="svc reveal">
         <span class="svc-ico"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12h10.4l2-8H6"/></svg></span>
         <h3>Lojas Virtuais</h3>
         <p>Sua loja aberta 24 horas: catálogo organizado, carrinho de compras e pedidos chegando direto no seu WhatsApp, sem mensalidade de marketplace.</p>
-        <a class="link" href="https://wa.me/5511995500747?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20loja%20virtual." target="_blank" rel="noopener">Pedir orçamento <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="link" href="https://wa.me/5511946874090?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20loja%20virtual." target="_blank" rel="noopener">Pedir orçamento <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </article>
       <article class="svc reveal">
         <span class="svc-ico"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 3h12a1 1 0 0 1 1 1v17l-3-2-2 2-2-2-2 2-2-2-3 2V4a1 1 0 0 1 1-1Z"/><path d="M9 8h6M9 12h6"/></svg></span>
         <h3>Sistemas Web</h3>
         <p>Sistemas personalizados para a rotina da sua empresa: cadastros, pedidos, relatórios e automações acessíveis de qualquer lugar, direto no navegador.</p>
-        <a class="link" href="https://wa.me/5511995500747?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20sistemas%20web." target="_blank" rel="noopener">Pedir orçamento <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="link" href="https://wa.me/5511946874090?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20sistemas%20web." target="_blank" rel="noopener">Pedir orçamento <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </article>
       <article class="svc reveal">
         <span class="svc-ico"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="5" y="8" width="14" height="11" rx="2.5"/><path d="M12 8V4M12 4h.01"/><circle cx="9.5" cy="13.5" r="1" fill="currentColor"/><circle cx="14.5" cy="13.5" r="1" fill="currentColor"/><path d="M9.5 16.8h5"/></svg></span>
         <h3>SEO + Marketing Digital</h3>
         <p>Otimização completa para sua empresa subir nas buscas do Google e ser encontrada por quem já procura o que você vende.</p>
-        <a class="link" href="https://wa.me/5511995500747?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20SEO%20e%20marketing%20digital." target="_blank" rel="noopener">Pedir orçamento <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="link" href="https://wa.me/5511946874090?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20SEO%20e%20marketing%20digital." target="_blank" rel="noopener">Pedir orçamento <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </article>
       <article class="svc reveal">
         <span class="svc-ico"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z"/></svg></span>
         <h3>Anúncios Google Ads</h3>
         <p>Campanhas de links patrocinados para seu site aparecer entre os primeiros resultados do Google e atrair clientes prontos para comprar.</p>
-        <a class="link" href="https://wa.me/5511995500747?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20an%C3%BAncios%20no%20Google%20Ads." target="_blank" rel="noopener">Pedir orçamento <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="link" href="https://wa.me/5511946874090?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20an%C3%BAncios%20no%20Google%20Ads." target="_blank" rel="noopener">Pedir orçamento <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </article>
       <article class="svc reveal">
         <span class="svc-ico"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7Z"/></svg></span>
         <h3>Criação de Logotipo</h3>
         <p>Identidade visual profissional para sua empresa: logotipo personalizado, pensado para o seu segmento e pronto para usar no site e nas redes sociais.</p>
-        <a class="link" href="https://wa.me/5511995500747?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20cria%C3%A7%C3%A3o%20de%20logotipo." target="_blank" rel="noopener">Pedir orçamento <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="link" href="https://wa.me/5511946874090?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20cria%C3%A7%C3%A3o%20de%20logotipo." target="_blank" rel="noopener">Pedir orçamento <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </article>
     </div>
   </div>
@@ -625,9 +681,9 @@ footer .logo-text b{color:#fff} footer .logo-text small{color:#8fa8cc}
         <p>Peça um orçamento gratuito no WhatsApp. A gente entende o que você precisa, mostra uma prévia real do seu site e só então você decide — sem compromisso.</p>
       </div>
       <div class="cta-actions">
-        <a class="btn btn-wa" href="https://wa.me/5511995500747?text=Ol%C3%A1!%20Vi%20seu%20an%C3%BAncio%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">Pedir orçamento gratuito</a>
+        <a class="btn btn-wa" href="https://wa.me/5511946874090?text=Ol%C3%A1!%20Vi%20seu%20an%C3%BAncio%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">Pedir orçamento gratuito</a>
         <a class="btn btn-white" href="#portfolio">Ver projetos entregues</a>
-        <small>Atendimento de seg a sáb · <span class="js-phone-display">(11) 99550-0747</span></small>
+        <small>Atendimento de seg a sáb · <span class="js-phone-display">(11) 94687-4090</span></small>
       </div>
     </div>
   </div>
@@ -642,7 +698,7 @@ footer .logo-text b{color:#fff} footer .logo-text small{color:#8fa8cc}
       <p>Não achou sua dúvida? Chama no WhatsApp que a gente responde sem enrolação.</p>
     </div>
     <div class="faq-list">
-      <details class="faq-item reveal"><summary>Quanto custa criar um site para minha empresa?<span class="fx">+</span></summary><div class="faq-a">Depende do que você precisa: uma página simples custa bem menos que uma loja virtual completa com painel e robô de atendimento. Por isso o orçamento é gratuito e feito sob medida — <a href="https://wa.me/5511995500747?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20para%20minha%20empresa." target="_blank" rel="noopener">chame no WhatsApp</a>, conte o que você vende e receba a proposta com valores e formas de parcelamento antes de decidir.</div></details>
+      <details class="faq-item reveal"><summary>Quanto custa criar um site para minha empresa?<span class="fx">+</span></summary><div class="faq-a">Depende do que você precisa: uma página simples custa bem menos que uma loja virtual completa com painel e robô de atendimento. Por isso o orçamento é gratuito e feito sob medida — <a href="https://wa.me/5511946874090?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20para%20minha%20empresa." target="_blank" rel="noopener">chame no WhatsApp</a>, conte o que você vende e receba a proposta com valores e formas de parcelamento antes de decidir.</div></details>
       <details class="faq-item reveal"><summary>Em quanto tempo meu site fica pronto?<span class="fx">+</span></summary><div class="faq-a">Páginas simples e cardápios digitais costumam ficar prontos em poucos dias. Lojas virtuais e sistemas com automação levam um pouco mais, porque envolvem catálogo, testes e treinamento da equipe. No orçamento, você já recebe o prazo combinado por escrito — e acompanha cada etapa.</div></details>
       <details class="faq-item reveal"><summary>Meu site vai aparecer no Google?<span class="fx">+</span></summary><div class="faq-a">Sim. Todos os sites já nascem com SEO básico: títulos e descrições corretos, páginas rápidas, estrutura pensada para buscas locais (como “pizzaria na sua cidade”) e integração com o perfil da sua empresa. Isso faz sua marca ser encontrada por quem já está procurando o que você vende.</div></details>
       <details class="faq-item reveal"><summary>Eu não entendo de tecnologia. Vocês cuidam de tudo?<span class="fx">+</span></summary><div class="faq-a">Cuidamos. Domínio, hospedagem, publicação e configurações ficam por nossa conta. E com o painel administrativo, você mesmo altera textos, cores, menus e logo quando quiser. Você só precisa mandar suas fotos, produtos e preços — e aprovar a prévia. Depois do lançamento, ensinamos o básico para você acompanhar pedidos e resultados.</div></details>
@@ -688,7 +744,7 @@ footer .logo-text b{color:#fff} footer .logo-text small{color:#8fa8cc}
       <div>
         <h4>Atendimento</h4>
         <ul class="ft-contact">
-          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg><span>WhatsApp<br><a class="js-phone-link" href="https://wa.me/5511995500747" target="_blank" rel="noopener" style="color:#fff;font-weight:700"><span class="js-phone-display">(11) 99550-0747</span></a><br><a id="footerEmail" href="mailto:contato@webcis.com.br" style="color:#fff;font-weight:600">contato@webcis.com.br</a></span></li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg><span>WhatsApp<br><a class="js-phone-link" href="https://wa.me/5511946874090?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20para%20minha%20empresa." target="_blank" rel="noopener" style="color:#fff;font-weight:700"><span class="js-phone-display">(11) 94687-4090</span></a><br><a id="footerEmail" href="mailto:contato@webcis.com.br" style="color:#fff;font-weight:600">contato@webcis.com.br</a></span></li>
           <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg><span>São Paulo-SP<br>Atendemos todo o Brasil</span></li>
           <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Segunda a sábado<br>Orçamento gratuito</span></li>
         </ul>
@@ -904,7 +960,7 @@ footer .logo-text b{color:#fff} footer .logo-text small{color:#8fa8cc}
 </div>
 
 <!-- WHATSAPP FLOAT -->
-<a class="wa-float" href="https://wa.me/5511995500747?text=Ol%C3%A1!%20Vi%20seu%20an%C3%BAncio%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener" aria-label="Falar no WhatsApp da Webcis">
+<a class="wa-float" href="https://wa.me/5511946874090?text=Ol%C3%A1!%20Vi%20seu%20an%C3%BAncio%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener" aria-label="Falar no WhatsApp da Webcis">
   <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
 </a>
 
@@ -914,11 +970,16 @@ footer .logo-text b{color:#fff} footer .logo-text small{color:#8fa8cc}
   window.addEventListener('scroll',function(){header.classList.toggle('scrolled',window.scrollY>10)},{passive:true});
 
   var burger=document.getElementById('burger'), mm=document.getElementById('mobileMenu');
+  function closeMobileMenu(){mm.classList.remove('open');burger.setAttribute('aria-expanded','false');burger.setAttribute('aria-label','Abrir menu')}
   burger.addEventListener('click',function(){
     var open=mm.classList.toggle('open');
     burger.setAttribute('aria-expanded',open?'true':'false');
+    burger.setAttribute('aria-label',open?'Fechar menu':'Abrir menu');
   });
-  mm.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mm.classList.remove('open');burger.setAttribute('aria-expanded','false')})});
+  mm.querySelectorAll('a').forEach(function(a){a.addEventListener('click',closeMobileMenu)});
+  document.addEventListener('click',function(e){if(mm.classList.contains('open')&&!e.target.closest('header'))closeMobileMenu()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&mm.classList.contains('open'))closeMobileMenu()});
+  window.addEventListener('resize',function(){if(window.innerWidth>1020)closeMobileMenu()});
 
   // Dropdown Serviços (toque/clique)
   var dropBtn=document.querySelector('.drop-btn');
@@ -976,7 +1037,7 @@ footer .logo-text b{color:#fff} footer .logo-text small{color:#8fa8cc}
     var list=filtered(), show=list.slice(0,state.shown), html='';
     show.forEach(function(c){
       var label=CAT_LABELS[c[1]]||c[1];
-      html+='<article class="pf-card"><div class="pf-thumb"><img src="'+esc(c[3])+'" alt="Site criado para '+esc(c[0])+'" width="293" height="378"/><span class="pf-cat">'+esc(label)+'</span></div><div class="pf-body"><h3>'+esc(c[0])+'</h3><p>Site de '+esc(label)+' criado pela Webcis — clique para ver o case completo.</p><a class="pf-link" href="'+esc(c[2])+'" target="_blank" rel="noopener">Mais detalhes <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div></article>';
+      html+='<article class="pf-card"><div class="pf-thumb"><img loading="lazy" decoding="async" src="'+esc(c[3])+'" alt="Site criado para '+esc(c[0])+'" width="293" height="378"/><span class="pf-cat">'+esc(label)+'</span></div><div class="pf-body"><h3>'+esc(c[0])+'</h3><p>Site de '+esc(label)+' criado pela Webcis — clique para ver o case completo.</p><a class="pf-link" href="'+esc(c[2])+'" target="_blank" rel="noopener">Mais detalhes <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div></article>';
     });
     grid.innerHTML=html||'<p style="grid-column:1/-1;text-align:center;color:var(--muted)">Nenhum cliente nesta categoria.</p>';
     countEl.textContent='Exibindo '+show.length+' de '+list.length+' clientes com foto real'+(state.cat==='all'?'':' na categoria '+state.cat)+'.';
@@ -1009,7 +1070,7 @@ footer .logo-text b{color:#fff} footer .logo-text small{color:#8fa8cc}
     menu1:'Serviços',menu2:'Clientes',menu3:'Empresa',menu4:'Dúvidas',menu5:'Fale Conosco',
     footerDesc:'Webcis Criação de Sites — sites profissionais, lojas virtuais, sistemas web, SEO e Google Ads para empresas de todos os segmentos, desde 2006.',
     footerCopy:'© Webcis Criação de Sites · São Paulo-SP',
-    phoneDisplay:'(11) 99550-0747',waNumber:'5511995500747',email:'contato@webcis.com.br'
+    phoneDisplay:'(11) 94687-4090',waNumber:'5511946874090',email:'contato@webcis.com.br'
   };
   var cfg=Object.assign({},DEFAULTS);
   try{var saved=localStorage.getItem(KEY);if(saved){cfg=Object.assign({},DEFAULTS,JSON.parse(saved))}}catch(e){}
