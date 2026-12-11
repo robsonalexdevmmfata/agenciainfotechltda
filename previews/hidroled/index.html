@@ -286,7 +286,10 @@
   .demo-user .du-txt{flex:1;min-width:0;line-height:1.35}
   .demo-user .du-role{display:block;font-weight:900;font-size:.92rem}
   .demo-user .du-cred{display:block;font-size:.8rem;color:var(--muted);font-weight:700}
-  .demo-user .du-go{flex:none;background:var(--red);color:#fff;font-weight:900;font-size:.8rem;border-radius:999px;padding:8px 14px}
+  .demo-user .du-go{flex:none;background:var(--red);color:#fff;font-weight:900;font-size:.8rem;border-radius:999px;padding:8px 14px;text-align:center}
+  .demo-user:disabled{opacity:.65;cursor:wait}
+  .field input{transition:border-color .25s ease,background .25s ease,box-shadow .25s ease}
+  .field input.filled{border-color:var(--ok);background:var(--ok-bg);box-shadow:0 0 0 3px rgba(14,138,60,.16)}
   .admin-shell{max-width:1200px;margin:0 auto;padding:22px 20px 60px}
   .admin-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:20px;position:sticky;top:0;z-index:20;background:var(--bg);padding-top:10px;padding-bottom:10px;border-bottom:1px solid var(--line)}
   .logout-btn{display:inline-flex;align-items:center;gap:8px;border:0;background:var(--red);color:#fff;border-radius:999px;padding:0 20px;font-weight:900;font-size:.88rem;min-height:44px;box-shadow:0 6px 16px rgba(232,17,30,.28)}
@@ -808,19 +811,21 @@
       <h2>Painel administrativo</h2>
       <p>Área demonstrativa da prévia: pedidos da sacola, produtos, gráficos e configurações da loja. Nenhum dado sai deste navegador.</p>
       <form id="loginForm">
-        <div class="field"><label for="loginUser">Usuário de demonstração</label><input id="loginUser" type="text" autocomplete="username" placeholder="administrativo ou atendente" required /></div>
+        <div class="field"><label for="loginUser">Login (usuário)</label><input id="loginUser" type="text" autocomplete="username" placeholder="administrativo ou atendente" required /></div>
+        <div class="field"><label for="loginPass">Senha</label><input id="loginPass" type="text" autocomplete="current-password" placeholder="Senha do acesso demonstrativo" required /></div>
         <p id="loginError" style="color:var(--red);font-weight:800;font-size:.86rem;min-height:20px;margin:0 0 8px"></p>
+        <p id="loginFilled" role="status" style="color:var(--ok);font-weight:800;font-size:.86rem;min-height:20px;margin:0 0 8px"></p>
         <button class="btn btn-red" type="submit" style="width:100%">Entrar no painel</button>
       </form>
       <div class="demo-creds">
-        <strong>Acessos de demonstração — toque para entrar direto, sem digitar:</strong>
-        <button type="button" class="demo-user" data-demo-user="administrativo" aria-label="Entrar direto como administrador (acesso demonstrativo)">
-          <span class="du-txt"><span class="du-role">Administrador</span><span class="du-cred">usuário demonstrativo: administrativo</span></span>
-          <span class="du-go">Entrar →</span>
+        <strong>Acessos de demonstração — toque num usuário e o botão completa login e senha no formulário acima:</strong>
+        <button type="button" class="demo-user" data-demo-user="administrativo" aria-label="Completar login e senha do administrador no formulário e entrar">
+          <span class="du-txt"><span class="du-role">Administrador</span><span class="du-cred">login: administrativo · senha: admin2026</span></span>
+          <span class="du-go">Completar login e senha</span>
         </button>
-        <button type="button" class="demo-user" data-demo-user="atendente" aria-label="Entrar direto como atendente (acesso demonstrativo)">
-          <span class="du-txt"><span class="du-role">Atendente</span><span class="du-cred">usuário demonstrativo: atendente</span></span>
-          <span class="du-go">Entrar →</span>
+        <button type="button" class="demo-user" data-demo-user="atendente" aria-label="Completar login e senha do atendente no formulário e entrar">
+          <span class="du-txt"><span class="du-role">Atendente</span><span class="du-cred">login: atendente · senha: atendente2026</span></span>
+          <span class="du-go">Completar login e senha</span>
         </button>
       </div>
       <button class="back-btn" id="loginBackBtn" style="margin-top:18px">← Voltar ao site</button>
@@ -1295,34 +1300,67 @@ function hideAdmin(){ adminView.classList.remove("on"); document.body.style.over
 byId("openAdminBtn").addEventListener("click",showAdmin);
 byId("loginBackBtn").addEventListener("click",hideAdmin);
 byId("exitAdminBtn").addEventListener("click",hideAdmin);
-var DEMO_USERS={"administrativo":"Administrador","atendente":"Atendente"};
-function doLogin(u){
+var DEMO_CREDS={
+  "administrativo":{role:"Administrador", pass:"admin2026"},
+  "atendente":{role:"Atendente", pass:"atendente2026"}
+};
+function doLogin(u, pass){
   u=(u||"").trim().toLowerCase();
-  if(DEMO_USERS[u]){
+  pass=(pass||"").trim();
+  var cred=DEMO_CREDS[u];
+  if(cred && pass===cred.pass){
     byId("loginError").textContent="";
+    byId("loginFilled").textContent="";
     byId("adminLogin").hidden=true; byId("adminDash").hidden=false;
-    byId("adminWho").textContent=DEMO_USERS[u]+" · "+u;
+    byId("adminWho").textContent=cred.role+" · "+u;
     renderAdminData(); adminGo("overview");
-    toast("Bem-vindo ao painel, "+DEMO_USERS[u]+".");
+    toast("Bem-vindo ao painel, "+cred.role+".");
     return true;
   }
-  byId("loginError").textContent="Usuário demonstrativo não reconhecido. Toque num dos acessos de demonstração abaixo.";
+  if(!cred){
+    byId("loginError").textContent="Login não reconhecido. Use administrativo ou atendente — ou toque num usuário abaixo para completar login e senha.";
+  } else {
+    byId("loginError").textContent="Senha incorreta para “"+u+"”. Toque no usuário abaixo para completar login e senha corretos.";
+  }
   return false;
 }
 byId("loginForm").addEventListener("submit",function(e){
   e.preventDefault();
-  doLogin(byId("loginUser").value);
+  doLogin(byId("loginUser").value, byId("loginPass").value);
 });
+var completingLogin=false;
+function completeLogin(user){
+  if(completingLogin) return;
+  var cred=DEMO_CREDS[user]; if(!cred) return;
+  completingLogin=true;
+  var userInput=byId("loginUser"), passInput=byId("loginPass");
+  /* completa login e senha no formulário, visíveis para o cliente conferir */
+  userInput.value=user;
+  passInput.value=cred.pass;
+  userInput.classList.add("filled"); passInput.classList.add("filled");
+  byId("loginError").textContent="";
+  byId("loginFilled").textContent="Login e senha de "+cred.role+" preenchidos no formulário — entrando…";
+  var btns=document.querySelectorAll(".demo-user");
+  btns.forEach(function(b){ b.disabled=true; });
+  setTimeout(function(){
+    btns.forEach(function(b){ b.disabled=false; });
+    completingLogin=false;
+    doLogin(userInput.value, passInput.value);
+  }, 1100);
+}
 document.querySelectorAll(".demo-user").forEach(function(btn){
   btn.addEventListener("click",function(){
-    byId("loginUser").value=btn.getAttribute("data-demo-user");
-    doLogin(btn.getAttribute("data-demo-user"));
+    completeLogin(btn.getAttribute("data-demo-user"));
   });
 });
 byId("logoutBtn").addEventListener("click",function(){
   byId("adminDash").hidden=true; byId("adminLogin").hidden=false;
   byId("adminWho").textContent="";
   byId("loginUser").value="";
+  byId("loginPass").value="";
+  byId("loginUser").classList.remove("filled");
+  byId("loginPass").classList.remove("filled");
+  byId("loginFilled").textContent="";
   byId("loginError").textContent="";
   adminGo("overview");
   adminView.scrollTop=0;
