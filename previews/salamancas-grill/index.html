@@ -129,9 +129,9 @@ form input,form select,form textarea{width:100%;min-width:0;max-width:100%;paddi
 .steps li{color:var(--muted);margin:10px 0}
 .steps li.done{color:var(--ok);font-weight:800}
 /* CHAT */
-.chat-fab{position:fixed;right:16px;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:70;background:var(--brand);color:#fff;border:0;border-radius:99px;padding:11px 17px;font-weight:800;box-shadow:0 10px 26px rgba(180,80,10,.38);font-size:14px;min-height:44px}
+.chat-fab{position:fixed;right:calc(20px + env(safe-area-inset-right,0px));bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:70;background:var(--brand);color:#fff;border:0;border-radius:99px;padding:11px 17px;font-weight:800;box-shadow:0 10px 26px rgba(180,80,10,.38);font-size:14px;min-height:44px}
 .chat-fab.hidden-fab{display:none}
-.chat{position:fixed;right:14px;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:75;width:min(360px,calc(100vw - 24px));height:min(470px,56dvh);max-height:calc(100dvh - 110px);background:#fff;border-radius:22px;box-shadow:0 24px 60px rgba(0,0,0,.3);display:none;flex-direction:column;overflow:hidden;border:1px solid var(--line)}
+.chat{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:75;width:min(360px,calc(100vw - 32px));height:min(420px,45dvh);max-height:45dvh;background:#fff;border-radius:22px;box-shadow:0 24px 60px rgba(0,0,0,.3);display:none;flex-direction:column;overflow:hidden;border:1px solid var(--line)}
 .chat.on{display:flex}
 .chat-head{flex:none;background:var(--dark);color:#fff;padding:15px 18px;display:flex;justify-content:space-between;align-items:center}
 .chat-head b{font-size:16px}.chat-head small{display:block;color:#ffcf9f;font-size:12.5px}
@@ -198,8 +198,8 @@ input[type=color]{height:48px;padding:4px}
 .coupon{width:280px;margin:0 auto;background:#fff;border:1px dashed #bbb;padding:18px;font-family:ui-monospace,monospace;font-size:13px;text-align:center}
 .coupon img{height:46px;margin:0 auto 8px}
 .coupon.w80{width:330px}
-.toast{position:fixed;left:50%;right:auto;transform:translate(-50%,10px);bottom:calc(88px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:999;background:var(--dark);color:#fff;padding:14px 20px;border:2px solid var(--brand);border-radius:14px;font-weight:700;font-size:15px;line-height:1.35;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .12s ease,transform .12s ease,visibility 0s linear .12s;width:max-content;max-width:min(92vw,440px);text-align:center;box-shadow:0 14px 34px rgba(0,0,0,.35)}
-.toast.on{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .12s ease,transform .12s ease,visibility 0s}
+.toast{position:fixed;top:84px;left:50%;right:auto;bottom:auto;transform:translateX(-50%);z-index:2147483647;background:var(--dark);color:#fff;padding:14px 20px;border:2px solid var(--brand);border-radius:14px;font-weight:700;font-size:15px;line-height:1.35;opacity:0;pointer-events:none;width:max-content;max-width:min(92vw,440px);text-align:center;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.toast.on{opacity:1;transform:translateX(-50%)}
 .hidden{display:none!important}
 @media(max-width:900px){
  .nav nav{display:none;position:absolute;top:72px;left:0;right:0;background:#fff;flex-direction:column;padding:10px 16px 16px;border-bottom:1px solid var(--line);box-shadow:0 20px 30px rgba(0,0,0,.1)}
@@ -213,12 +213,12 @@ input[type=color]{height:48px;padding:4px}
 }
 @media(max-width:700px){
  .toolbar{flex-direction:column}.toolbar input[type=search]{width:100%}
- .chat-fab{width:52px;height:52px;padding:0;border-radius:50%;right:12px;font-size:21px;display:grid;place-items:center}
+ .chat-fab{width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;right:calc(20px + env(safe-area-inset-right,0px));bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));font-size:18px;display:grid;place-items:center}
  .chat-fab span{display:none}
  .chat-fab.hidden-fab{display:none}
- .toast{bottom:calc(82px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));max-width:calc(100vw - 24px)}
+ .toast{top:84px;max-width:calc(100vw - 32px);padding:12px 16px;font-size:14.5px}
  .sec{padding:44px 0 86px}
- .chat{right:12px;width:min(340px,calc(100vw - 24px));height:min(400px,50dvh);max-height:calc(100dvh - 124px)}
+ .chat{right:calc(16px + env(safe-area-inset-right,0px));width:min(340px,calc(100vw - 32px));height:45dvh;max-height:45dvh}
  .orders-table,.orders-table tbody,.orders-table tr,.orders-table td{display:block;width:100%}
  .orders-table tr:first-child{display:none}
  .orders-table tr{border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:12px;background:#fff}
@@ -399,7 +399,7 @@ var CATIMG={"Marmitex":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDA
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function priceLabel(p){return p.price?("R$ "+esc(p.price)):"Valor a confirmar"}
 var toastTimer=null;
-function toast(t){var el=$("#toast");if(toastTimer)clearTimeout(toastTimer);el.classList.remove("on");void el.offsetWidth;el.textContent=t;el.classList.add("on");toastTimer=setTimeout(function(){el.classList.remove("on");toastTimer=null},4500)}
+function toast(t){var el=$("#toast");if(toastTimer)clearTimeout(toastTimer);document.body.appendChild(el);el.textContent=t;el.classList.add("on");toastTimer=setTimeout(function(){el.classList.remove("on");toastTimer=null},4500)}
 function applyTheme(){document.documentElement.style.setProperty("--brand",state.brand);document.documentElement.style.setProperty("--brand-dark",state.dark);document.documentElement.style.setProperty("--bg",state.bg);$("#logoImg").src=state.logo;$("#logoFoot").src=state.logo}
 function renderNav(){$("#mainNav").innerHTML=state.menus.map(function(m){return '<a href="'+esc(m.href)+'">'+esc(m.label)+"</a>"}).join("");
  Array.prototype.forEach.call(document.querySelectorAll("#mainNav a"),function(a){a.addEventListener("click",function(){$("#mainNav").classList.remove("open")})})}
