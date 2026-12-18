@@ -55,6 +55,13 @@ table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;ove
 .bars{display:flex;gap:12px;align-items:flex-end;height:150px;padding:18px;background:#fff;border-radius:16px;border:1px solid var(--line)}.bar{flex:1;background:var(--green2);border-radius:8px 8px 0 0;position:relative;min-height:8px}.bar span{position:absolute;bottom:-24px;left:0;right:0;text-align:center;font-size:11px;color:var(--mut)}
 .sec{display:none}.sec.on{display:block}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0;align-items:center}
 #burger{display:none}@media(max-width:820px){#burger{display:inline-flex}.links{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;padding:10px;box-shadow:0 14px 30px rgba(0,0,0,.14)}.links.open{display:flex}nav{flex-wrap:wrap}.split{grid-template-columns:1fr}.adm{grid-template-columns:1fr}.side{position:static;min-height:0;display:flex;flex-wrap:wrap}.side button{width:auto}form .row{grid-template-columns:1fr}.hero{min-height:72vh}.brand b{font-size:17px}table{display:block;overflow-x:auto}}
+
+/* correcoes pos-teste 18/12: ancora sob navbar, logo inteira, produto sem corte, chat sobre rodape */
+section[id],div[id]{scroll-margin-top:118px}
+.brand img{object-fit:contain;background:#fff;padding:2px}
+#loja .card img.ph{object-fit:contain;background:#fff;padding:16px}
+footer{padding-bottom:104px}
+@media(max-width:640px){.chatbtn{padding:12px 16px;font-size:14px;right:12px}section[id],div[id]{scroll-margin-top:150px}}
 </style></head><body>
 <div id="site">
 <div class="notice" id="topNotice">Café Rural aos sábados e domingos, das 8h às 12h — reserve seu lugar na fazenda</div>
@@ -109,7 +116,7 @@ table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;ove
 <div class="row"><div><label>Nome</label><input id="rName" required placeholder="Seu nome"></div>
 <div><label>Sobrenome</label><input id="rLast" required placeholder="Seu sobrenome"></div></div>
 <div class="row"><div><label>E-mail</label><input type="email" id="rEmail" required placeholder="voce@email.com"></div>
-<div><label>WhatsApp</label><input id="rWhats" required placeholder="(18) 99999-9999"></div></div>
+<div><label>WhatsApp</label><input id="rWhats" required placeholder="(18) 9xxxx-xxxx"></div></div>
 <label>Observações (aniversário, acessibilidade, etc.)</label><textarea id="rObs" rows="2"></textarea>
 <div id="resMsg"></div><p><button class="btn gold" type="submit" style="width:100%">Confirmar reserva</button></p></form></div></section>
 
@@ -125,7 +132,7 @@ table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;ove
 <!-- sacola -->
 <div class="drawer" id="bagDrawer"><div class="box"><div style="display:flex;justify-content:space-between;align-items:center"><h2 style="font-size:26px">Sua sacola</h2><button class="btn ghost small" onclick="closeBag()">Fechar ✕</button></div>
 <div id="bagItems"></div><p class="note">Total: <b>a confirmar</b> (preços confirmados pela equipe).</p>
-<form id="orderForm"><label>Nome completo</label><input id="oName" required><label>WhatsApp</label><input id="oWhats" required placeholder="(18) 99999-9999">
+<form id="orderForm"><label>Nome completo</label><input id="oName" required><label>WhatsApp</label><input id="oWhats" required placeholder="(18) 9xxxx-xxxx">
 <label>Retirada ou entrega</label><select id="oMode"><option>Retirar no Espaço Rei do Gado</option><option>Entrega (a combinar)</option></select>
 <label>Observações</label><textarea id="oObs" rows="2"></textarea><div id="orderMsg"></div>
 <p><button class="btn gold" style="width:100%">Enviar pedido pelo site</button></p></form></div></div>
