@@ -336,4 +336,4 @@ function aiCaption(){var t=$("aiTheme").value;var map={
 function renderAll(){renderMenus();renderSlides();renderCats();renderAttractions();renderProducts();renderBag()}
 renderAll();restartAuto();
 $("rDate").value=nextWeekend(0);
-</script></body></html>
+</script><script>document.addEventListener("click",function(e){var a=e.target.closest("#menuLinks a");if(a){var m=document.getElementById("menuLinks");if(m)m.classList.remove("open");}});</script></body></html>
