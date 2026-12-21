@@ -267,6 +267,18 @@ body.com-carrinho .toast{bottom:calc(86px + max(env(safe-area-inset-bottom,0px),
 }
 .mobile-nav{display:none;gap:0;justify-content:space-between;padding:0 10px 7px;flex-wrap:nowrap}
 .mobile-nav a{color:#2c4429;text-decoration:none;font-weight:700;font-size:.84rem;padding:7px 5px;border-radius:999px;white-space:nowrap}
+/* Header interno (dashboard/PDV) no mobile: logo e Menu sem espremer */
+@media(max-width:900px){
+ .side-top{flex-wrap:nowrap;width:100%}
+ .side-top .brand{flex:1 1 auto;min-width:0;overflow:hidden}
+ .side-top .brand img{width:64px;height:44px;flex:0 0 64px}
+ .side-top .brand span{min-width:0}
+ .side-top .brand b{white-space:normal;overflow-wrap:break-word;font-size:1.05rem;line-height:1.12}
+ .side-top .brand small{display:block;white-space:normal}
+ .side button.side-toggle{width:auto;flex:0 0 auto;white-space:nowrap}
+ .menu-tools .chip{flex:0 0 auto;white-space:nowrap}
+ .menu-tools input{flex:1 1 180px;min-width:0}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
