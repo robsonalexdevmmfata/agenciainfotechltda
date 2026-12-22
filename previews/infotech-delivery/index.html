@@ -493,7 +493,11 @@ body.hascart .chatfab{bottom:calc(94px + max(env(safe-area-inset-bottom,0px),var
 .colorrow input[type=text]{flex:1;min-width:0;border:1.5px solid var(--line);border-radius:13px;padding:12px 14px;font-family:"JetBrains Mono",monospace;font-weight:700;text-transform:uppercase}
 .colorrow input[type=text]:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 4px rgba(255,106,0,.14)}
 .uploadgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.uploadbox{border:1.5px dashed #cfcfda;border-radius:18px;padding:18px;background:#fafafc}
+.uploadgrid>*{min-width:0}
+.uploadbox{border:1.5px dashed #cfcfda;border-radius:18px;padding:18px;background:#fafafc;min-width:0;overflow:hidden}
+.tabmock{max-width:100%;overflow:hidden}
+.tabmock span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.identitygrid>*{min-width:0}
 .uploadbox h4{font-size:.98rem;margin-bottom:6px}
 .uploadbox p{color:var(--mut);line-height:1.55;font-size:.88rem;margin:0 0 14px}
 .uploadpreview{min-height:104px;border-radius:15px;display:grid;place-items:center;margin-bottom:14px;padding:14px;background:conic-gradient(#ececf1 25%,#fff 0 50%,#ececf1 0 75%,#fff 0);background-size:22px 22px;border:1px solid var(--line);overflow:hidden;text-align:center}
@@ -546,7 +550,7 @@ body.hascart .chatfab{bottom:calc(94px + max(env(safe-area-inset-bottom,0px),var
 .trialbanner.expired{background:linear-gradient(120deg,#3d0a06,#57150d)}
 .onbsteps{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:16px 0}
 .onbsteps span{background:#f7f7fa;border:1.5px solid var(--line);border-radius:13px;padding:11px 13px;font-weight:800;font-size:.86rem;line-height:1.45}
-@media(max-width:560px){.onbsteps{grid-template-columns:1fr}.slugrow .pre{display:none}
+@media(max-width:560px){.onbsteps{grid-template-columns:1fr}.slugrow .pre{font-size:.74rem;padding-left:10px}
 .slugrow{flex-wrap:wrap}.slugrow input{flex:1 1 100%;padding-bottom:2px!important}
 .slugrow .pos{flex:1 1 100%;justify-content:flex-end;padding:0 13px 9px;background:#fff}}
 /* QR Code das mesas */
@@ -685,7 +689,8 @@ body.hascart .chatfab{bottom:calc(94px + max(env(safe-area-inset-bottom,0px),var
 .pcard{background:#fff;border:1px solid var(--line);border-radius:21px;padding:26px;margin-bottom:18px;box-shadow:var(--sh)}
 .pcard h3{font-size:1.1rem;margin-bottom:18px}
 .bars{display:flex;align-items:flex-end;gap:11px;height:176px;padding-top:8px}
-.bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end}
+.bar{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end}
+.bar span,.bar b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bar i{display:block;width:100%;max-width:54px;border-radius:10px 10px 4px 4px;background:linear-gradient(180deg,#ff8a00,#ff6a00);min-height:8px;transition:height .5s cubic-bezier(.22,1,.36,1)}
 .bar span{font-size:.74rem;color:var(--mut);font-weight:700}
 .bar b{font-size:.76rem;font-family:Sora}
@@ -866,6 +871,12 @@ tbody tr{transition:background .13s}tbody tr:hover{background:#fafafc}
  .conv{grid-template-columns:1fr}.convlist{border-right:0}
  .intgrid{grid-template-columns:1fr}
  .tblwrap{overflow-x:visible}
+ .bars{gap:6px}
+ table.tenantstable thead{display:none}
+ table.tenantstable,table.tenantstable tbody,table.tenantstable tr,table.tenantstable td{display:block;width:100%}
+ table.tenantstable tr{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px;background:#fff}
+ table.tenantstable td{border-bottom:0;padding:4px 0;white-space:normal!important}
+ table.tenantstable td:last-child{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
  table{font-size:.84rem}td,th{padding:9px 5px;word-break:break-word}
  .searchbar select{flex:1}
  .logincard{padding:28px 23px}
@@ -943,7 +954,7 @@ document.addEventListener('click',function(e){
       <div class="mockwrap" aria-hidden="true">
         <div class="floatcard fc1"><b><span class="dot"></span>Pedido #1042 recebido</b><small>2× Smash da Casa · Pix · agora</small></div>
         <div class="mock">
-          <div class="mockbar"><i></i><i></i><i></i><span>painel.hamburgueria-central.com.br</span></div>
+          <div class="mockbar"><i></i><i></i><i></i><span>#/painel/geral · Hamburgueria Central</span></div>
           <div class="mockbody">
             <div class="mockside">
               <div class="who"><span data-store-name>Hamburgueria Central</span><small>Plano Sistema completo</small></div>
@@ -1166,7 +1177,7 @@ document.addEventListener('click',function(e){
           <p class="sub">Sua loja com endereço próprio na internet — sua marca, seu link, seu cliente.</p>
           <ul>
             <li>Tudo do plano Sistema completo</li>
-            <li>Domínio próprio da loja (ex.: sualoja.com.br)</li>
+            <li>Domínio próprio da loja, registrado no nome dela</li>
             <li>Site institucional junto do cardápio</li>
             <li>Aparece no Google com a sua marca</li>
             <li>Link profissional pra divulgar</li>
@@ -1186,7 +1197,7 @@ document.addEventListener('click',function(e){
         <h2>Antes de fechar</h2>
       </div>
       <div class="faq">
-        <details><summary>Como funcionam os 3 dias grátis?</summary><p>Você cadastra seu nome e sobrenome, o WhatsApp da loja, seu e-mail, o nome do restaurante e uma senha. O endereço do seu cardápio (o slug, ex.: sualoja.cozinhaia.com.br/cardapio) é criado automaticamente e dá pra ajustar antes de confirmar. Você entra como proprietário, cria os logins da equipe, personaliza cor, logo e favicon do cardápio e já imprime o QR Code das mesas. Nada é cobrado no cadastro — depois dos 3 dias você escolhe o plano de R$ 120/mês ou o de R$ 200/mês com domínio próprio.</p></details>
+        <details><summary>Como funcionam os 3 dias grátis?</summary><p>Você cadastra seu nome e sobrenome, o WhatsApp da loja, seu e-mail, o nome do restaurante e uma senha. O endereço do seu cardápio (o slug, ex.: #/cardapio/sualoja) é criado automaticamente e dá pra ajustar antes de confirmar. Você entra como proprietário, cria os logins da equipe, personaliza cor, logo e favicon do cardápio e já imprime o QR Code das mesas. Nada é cobrado no cadastro — depois dos 3 dias você escolhe o plano de R$ 120/mês ou o de R$ 200/mês com domínio próprio.</p></details>
         <details><summary>Serve pra que tipo de loja?</summary><p>Lanchonete, pizzaria, restaurante, sorveteria, açaí, marmita, espetaria, japonês e qualquer negócio de comida que venda no balcão, na mesa ou por entrega. O cardápio e o PDV são montados pro seu nicho.</p></details>
         <details><summary>Preciso de computador novo ou impressora especial?</summary><p>Não. O painel roda no navegador do computador ou celular que você já tem, e imprime nas térmicas comuns de 58mm e 80mm, com a logo do restaurante convertida em preto e branco na notinha — dá pra usar a logo da loja ou enviar uma só pra impressora, ajustando tamanho, contraste e inversão.</p></details>
         <details><summary>O cliente precisa baixar aplicativo?</summary><p>Não. Ele abre o link da sua loja, monta o pedido, paga e acompanha o status. Sem cadastro demorado e sem aplicativo ocupando o celular dele.</p></details>
@@ -1238,8 +1249,10 @@ document.addEventListener('click',function(e){
       <div class="shopcard">
         <div class="urlrow">
           <span class="tag amber">Restaurante de demonstração</span>
-          <span class="urlchip">Cardápio online · <b id="shopSlug">hamburgueria-central</b></span>
-          <button class="chip" onclick="copyShopLink()">Copiar link do cardápio</button>
+          <span class="urlchip">Cardápio online · <b id="shopSlug">#/cardapio/hamburgueria-central</b></span>
+          <span class="tag green" id="shopMesaChip" style="display:none"></span>
+          <button class="chip" onclick="copyShopLink(shopMesa)">Copiar link do cardápio</button>
+          <button class="chip" onclick="openShopLink(shopMesa)">Abrir link ↗</button>
         </div>
         <div class="shopidentity">
           <div class="storelogo" data-store-logo-wrap aria-hidden="true"><img data-store-logo alt="" hidden><span data-store-initials>HC</span></div>
@@ -1368,7 +1381,7 @@ document.addEventListener('click',function(e){
         </div>
         <div class="field"><label for="cadNome">Nome do restaurante</label><input id="cadNome" placeholder="Ex.: Pizzaria Bella Massa" autocomplete="organization" oninput="cadSlugFromName()"></div>
         <div class="field"><label for="cadSlug">Endereço do seu cardápio (slug)</label>
-          <div class="slugrow"><input id="cadSlug" placeholder="pizzaria-bella-massa" autocomplete="off" spellcheck="false" maxlength="40" oninput="cadSlugManual()" style="padding-left:13px!important"><span class="pos">.cozinhaia.com.br/cardapio</span></div>
+          <div class="slugrow"><span class="pre">#/cardapio/</span><input id="cadSlug" placeholder="pizzaria-bella-massa" autocomplete="off" spellcheck="false" maxlength="40" oninput="cadSlugManual()" style="padding-left:2px!important"></div>
           <div class="slugstatus" id="cadSlugStatus">Digite o nome do restaurante que o endereço nasce sozinho — dá pra editar.</div>
         </div>
         <div class="f2">
@@ -1536,8 +1549,8 @@ function qrHTML(seed){var h='';for(var i=0;i<81;i++){var v=Math.sin(seed*97+i*13
 
 /* ================= QR CODE REAL DO CARDÁPIO (mesas) =================
    Codificador QR (byte mode, correção H pra aguentar a logo no centro)
-   gerando o link do slug do restaurante: <slug>.cozinhaia.com.br/cardapio?mesa=N
-   (domínio próprio www.<slug>.com.br só no plano de R$ 200, fora do teste) */
+   gerando o link real do slug na URL atual: <url-atual>#/cardapio/<slug>/mesa/N
+   (nunca domínio fake: o QR abre o cardápio desta página, neste endereço) */
 var QR_H_TABLE={1:[17,[[1,9]]],2:[28,[[1,16]]],3:[22,[[2,13]]],4:[16,[[4,9]]],5:[22,[[2,11],[2,12]]],6:[28,[[4,15]]],7:[26,[[4,13],[1,14]]],8:[26,[[4,14],[2,15]]],9:[24,[[4,12],[4,13]]],10:[28,[[6,15],[2,16]]]};
 var QR_ALIGN={1:[],2:[6,18],3:[6,22],4:[6,26],5:[6,30],6:[6,34],7:[6,22,38],8:[6,24,42],9:[6,26,46],10:[6,28,50]};
 var QR_REMAINDER={1:0,2:7,3:7,4:7,5:7,6:7,7:0,8:0,9:0,10:0};
@@ -1711,17 +1724,15 @@ function qrMatrix(text){
  return {size:size,modules:best,version:version};
 }
 var qrMesa='',qrLogoImg=null,qrLogoSrc='',qrPrintDataUrl='';
-function storeHost(slug,plan,trialActive){
- return (plan===200&&!trialActive)?('www.'+slug+'.com.br'):(slug+'.cozinhaia.com.br');
+var shopMesa='';
+function shopPath(mesa,slug){
+ return '#/cardapio/'+encodeURIComponent(slug||store.slug)+(mesa?'/mesa/'+encodeURIComponent(mesa):'');
 }
-function shopUrl(mesa){
- var trialActive=false;
- try{trialActive=typeof trialInfo==='function'&&!!(trialInfo()&&trialInfo().active)}catch(e){}
- return 'https://'+storeHost(store.slug,store.plan,trialActive)+'/cardapio'+(mesa?'?mesa='+encodeURIComponent(mesa):'');
+function shopUrl(mesa,slug){
+ var base=String(location.href||'').split('#')[0];
+ return base+shopPath(mesa,slug);
 }
-function tenantHost(t){
- return storeHost(t.slug,t.plan,t.status==='Teste');
-}
+function tenantPath(t){return shopPath('',t.slug)}
 function rrPath(ctx,x,y,w,h,r){
  r=Math.min(r,w/2,h/2);
  ctx.beginPath();
@@ -1777,7 +1788,7 @@ function drawQrCode(ctx,url,x,y,size){
 function fitFont(ctx,text,maxW,weight,base,family){
  var size=base;
  ctx.font=weight+' '+size+'px '+(family||'Sora, Arial, sans-serif');
- while(ctx.measureText(text).width>maxW&&size>base*0.45){
+ while(ctx.measureText(text).width>maxW&&size>base*0.34){
   size-=2;ctx.font=weight+' '+size+'px '+(family||'Sora, Arial, sans-serif');
  }
  return size;
@@ -1844,8 +1855,8 @@ function drawTableCard(ctx,W,H,mesa){
  ctx.fillStyle=on;ctx.textBaseline='middle';
  ctx.fillText(pillText,W/2,pillY+pillH/2+1);
  ctx.fillStyle='#3c3c48';
- fitFont(ctx,shopUrl(mesa).replace('https://',''),W*0.9,'700',W*0.03,'"JetBrains Mono", monospace');
- ctx.fillText(shopUrl(mesa).replace('https://',''),W/2,pillY+pillH+H*0.042);
+ fitFont(ctx,shopUrl(mesa).replace(/^https?:\/\//,''),W*0.92,'700',W*0.03,'"JetBrains Mono", monospace');
+ ctx.fillText(shopUrl(mesa).replace(/^https?:\/\//,''),W/2,pillY+pillH+H*0.042);
  ctx.fillStyle='#8a8a96';
  ctx.font='600 '+Math.round(W*0.027)+'px "Plus Jakarta Sans", Arial, sans-serif';
  ctx.fillText('Pix, cartão ou dinheiro — você escolhe no pedido',W/2,H*0.962);
@@ -2057,7 +2068,8 @@ function syncStoreIdentity(){
  document.querySelectorAll('[data-remove-logo]').forEach(function(btn){btn.disabled=!store.logo});
  document.querySelectorAll('[data-remove-favicon]').forEach(function(btn){btn.disabled=!store.favicon});
  if($('shopTag'))$('shopTag').textContent=store.tag;
- if($('shopSlug'))$('shopSlug').textContent=store.slug;
+ if($('shopSlug'))$('shopSlug').textContent=shopPath(shopMesa);
+ var _mc=$('shopMesaChip');if(_mc){_mc.style.display=shopMesa?'':'none';_mc.textContent=shopMesa?'🪑 Você está na mesa '+shopMesa:''}
  if($('shopFeeMeta'))$('shopFeeMeta').textContent='Taxa a partir de '+BRL(store.feeBase);
  if($('shopStatus'))$('shopStatus').textContent=store.open?'🟢 Aberto agora · até '+store.openUntil:'🌙 Fechado agora · abre no horário';
  if($('shopBannerImg'))$('shopBannerImg').alt='Banner de '+store.name;
@@ -2250,10 +2262,11 @@ function go(view){
  var _cf=$('chatFab');if(_cf)_cf.style.display=(view==='painel'||view==='super')?'none':'';
  var showCart=view==='loja'&&cartCount()>0;$('cartFab').classList.toggle('show',showCart);document.body.classList.toggle('hascart',showCart);
  window.scrollTo({top:0,behavior:'instant'});
+ currentView=view;
  if(view==='painel'&&session)renderPanel();
- if(view==='painel')try{history.replaceState(null,'','#/painel/'+panelTab)}catch(e){}
  if(view==='super')renderSuper();
- try{history.replaceState(null,'','#/'+view+(view==='painel'?'/'+panelTab:view==='super'?'/'+superTab:''))}catch(e){}
+ var hash=view==='loja'?shopPath(shopMesa):'#/'+view+(view==='painel'?'/'+panelTab:view==='super'?'/'+superTab:'');
+ try{history.replaceState(null,'',hash)}catch(e){}
 }
 
 /* ================= LOJA ================= */
@@ -2370,7 +2383,7 @@ function renderDrawer(){
   +'<div style="height:18px"></div>'
   +'<div class="f2"><div class="field"><label>Seu nome</label><input id="ckName" placeholder="Ex.: Maria Silva"></div>'
   +'<div class="field"><label>Telefone / WhatsApp</label><input id="ckPhone" placeholder="(18) 90000-0000"></div></div>'
-  +'<div class="field"><label>Como quer receber?</label><select id="ckReceive" onchange="renderTotals()"><option>Entrega</option><option>Retirada</option></select></div>'
+  +'<div class="field"><label>Como quer receber?</label><select id="ckReceive" onchange="renderTotals()">'+(shopMesa?'<option selected>Na mesa '+esc(shopMesa)+'</option>':'')+'<option>Entrega</option><option>Retirada</option></select></div>'
   +'<div class="f2"><div class="field"><label>Bairro / entrega</label><select id="ckBairro" onchange="renderTotals()">'+bairroOpts+'</select></div>'
   +'<div class="field"><label>Pagamento</label><select id="ckPay" onchange="renderTotals()"><option>Pix</option><option>Cartão na entrega</option><option>Dinheiro</option></select></div></div>'
   +'<div class="field" id="trocoWrap" style="display:none"><label>Troco pra quanto?</label><input id="ckTroco" type="number" min="0" step="1" placeholder="Ex.: 100"></div>'
@@ -2407,13 +2420,14 @@ function calcCheckout(sub,fee){
 }
 function renderTotals(){
  var el=$('ckTotals');if(!el)return;
- var pickup=$('ckReceive')&&$('ckReceive').value==='Retirada';
+ var receive=$('ckReceive')?$('ckReceive').value:'Entrega';
+ var pickup=receive==='Retirada'||receive.indexOf('Na mesa')===0;
  var b=bairros[+$('ckBairro').value],sub=cartSubtotal();
  var calc=calcCheckout(sub,pickup?0:b.fee);
  $('trocoWrap').style.display=$('ckPay').value==='Dinheiro'?'block':'none';
  el.innerHTML='<div class="totrow"><span>Subtotal</span><span>'+BRL(sub)+'</span></div>'
  +(calc.disc?'<div class="totrow" style="color:var(--ok)"><span>Cupom '+couponLabel+'</span><span>−'+BRL(calc.disc)+'</span></div>':'')
- +'<div class="totrow"><span>'+(pickup?'Retirada no balcão':'Taxa de entrega ('+b.name+')')+'</span><span>'+(calc.fee?BRL(calc.fee):'Grátis 🎉')+'</span></div>'
+ +'<div class="totrow"><span>'+(receive.indexOf('Na mesa')===0?'Consumo na mesa '+esc(shopMesa):pickup?'Retirada no balcão':'Taxa de entrega ('+b.name+')')+'</span><span>'+(calc.fee?BRL(calc.fee):'Grátis 🎉')+'</span></div>'
  +(!pickup&&lojaConfig.freeAbove>0&&sub<lojaConfig.freeAbove?'<p style="color:var(--mut);font-size:.86rem;margin:6px 0">Faltam '+BRL(lojaConfig.freeAbove-sub)+' pra entrega grátis</p>':'')
  +'<div class="totrow grand"><span>Total</span><span>'+BRL(calc.total)+'</span></div>'
  +($('ckPay').value==='Pix'?pixCheckoutHTML(calc.total):'');
@@ -2423,14 +2437,16 @@ function checkout(){
  var name=($('ckName').value||'').trim();
  if(!name){toast('Conta pra gente seu nome pra fechar o pedido 🙂');$('ckName').focus();return}
  var b=bairros[+$('ckBairro').value];
- var pickup=$('ckReceive').value==='Retirada';
+ var receive=$('ckReceive').value;
+ var atTable=receive.indexOf('Na mesa')===0;
+ var pickup=receive==='Retirada'||atTable;
  if(!pickup&&!($('ckAddr').value||'').trim()){toast('Falta o endereço de entrega 🛵');$('ckAddr').focus();return}
- if(!($('ckPhone').value||'').trim()){toast('Informe seu telefone pra loja te avisar do pedido 📞');$('ckPhone').focus();return}
+ if(!atTable&&!($('ckPhone').value||'').trim()){toast('Informe seu telefone pra loja te avisar do pedido 📞');$('ckPhone').focus();return}
  var items=Object.keys(cart).map(function(k){var line=cart[k],p=products.find(function(x){return x.id===line.pid});return{pid:p.id,name:p.name+(line.extras.length?' (+'+line.extras.join(', ')+')':''),qty:line.qty,price:cartUnit(line),extras:line.extras,obs:line.obs}});
  var sub=cartSubtotal();
  var calc=calcCheckout(sub,pickup?0:b.fee);if(couponObj)couponObj.uses++;
- var o={id:nextOrder++,client:name,phone:$('ckPhone').value.trim(),channel:'Site',items:items,fee:calc.fee,discount:calc.disc,pay:$('ckPay').value,status:0,
-   time:new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}),addr:pickup?'Retirada no balcão':b.name+' · '+$('ckAddr').value+', '+($('ckNum').value||'s/n')+($('ckComp').value?' · '+$('ckComp').value:'')+($('ckRef').value?' · Ref.: '+$('ckRef').value:''),
+ var o={id:nextOrder++,client:name,phone:$('ckPhone').value.trim(),channel:atTable?'Mesa':'Site',items:items,fee:calc.fee,discount:calc.disc,pay:$('ckPay').value,status:0,
+   time:new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}),addr:atTable?'Mesa '+shopMesa:pickup?'Retirada no balcão':b.name+' · '+$('ckAddr').value+', '+($('ckNum').value||'s/n')+($('ckComp').value?' · '+$('ckComp').value:'')+($('ckRef').value?' · Ref.: '+$('ckRef').value:''),
    obs:($('ckObs').value||'').trim(),ts:Date.now(),troco:$('ckPay').value==='Dinheiro'?($('ckTroco').value||''):''};
  orders.unshift(o);lastOrder=o;baixaEstoque(items);
  var cli=clientes.find(function(c){return c.tel===o.phone||c.name===o.client});
@@ -4782,10 +4798,24 @@ function confirmModal(title,body,fn){
  +'<button class="btn" style="flex:1" onclick="closeModal();if(_confirmFn)_confirmFn()">Confirmar</button></div>');
 }
 $('modal').addEventListener('click',function(e){if(e.target===$('modal'))closeModal()});
-function copyShopLink(mesa){
- var url=shopUrl(mesa||'');
- if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(function(){toast('🔗 Link do cardápio copiado: '+url)},function(){toast('🔗 Link do cardápio: '+url)})}
- else toast('🔗 Link do cardápio: '+url);
+function copyShopLink(mesa,slug){
+ var url=shopUrl(mesa||'',slug);
+ function fallback(){
+  var ta=document.createElement('textarea');ta.value=url;ta.style.position='fixed';ta.style.opacity='0';
+  document.body.appendChild(ta);ta.focus();ta.select();
+  var ok=false;try{ok=document.execCommand('copy')}catch(e){}
+  ta.remove();
+  toast(ok?'🔗 Link do cardápio copiado: '+url:'🔗 Link do cardápio: '+url);
+ }
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(url).then(function(){toast('🔗 Link do cardápio copiado: '+url)},fallback);
+ }else fallback();
+}
+function openShopLink(mesa,slug){
+ var url=shopUrl(mesa||'',slug);
+ var win=null;
+ try{win=window.open(url,'_blank')}catch(e){}
+ if(!win){location.hash=shopPath(mesa||'',slug);toast('📱 Cardápio aberto: '+url)}
 }
 function authForm(which){
  $('authLogin').style.display=which==='login'?'block':'none';
@@ -4821,9 +4851,9 @@ function slugCheck(slug){
   var suggestion='';
   for(var i=2;i<50;i++){if(!slugTaken(slug+'-'+i)){suggestion=slug+'-'+i;break}}
   return {ok:false,suggestion:suggestion,
-   msg:'⚠️ '+slug+'.cozinhaia.com.br já é de '+(taken==='reservado'?'um endereço reservado da plataforma':taken)+'.'};
+   msg:'⚠️ O endereço #/cardapio/'+slug+' já é de '+(taken==='reservado'?'um endereço reservado da plataforma':taken)+'.'};
  }
- return {ok:true,msg:'✅ '+slug+'.cozinhaia.com.br/cardapio está disponível e fica reservado pra sua loja.'};
+ return {ok:true,msg:'✅ #/cardapio/'+slug+' está disponível — o link do seu cardápio nasce neste endereço e fica reservado pra sua loja.'};
 }
 function cadSlugStatusRender(){
  var input=$('cadSlug'),status=$('cadSlugStatus');
@@ -4917,8 +4947,9 @@ function doCadastro(){
  $('loginUser').value=login;$('loginPass').value='';
  openModal('<span class="tag green">🎁 Conta criada · 3 dias grátis</span>'
  +'<h3 style="font-size:1.4rem;margin:14px 0 8px">Bem-vindo(a), '+esc(nomeProp)+'! '+esc(nome)+' nasceu 🎉</h3>'
- +'<p style="color:var(--mut);line-height:1.7;margin:0">Seu cardápio: <b style="color:var(--ink)">'+esc(slug)+'.cozinhaia.com.br/cardapio</b> '
- +'<button class="mini-btn light" onclick="copyShopLink()">Copiar link</button><br>'
+ +'<p style="color:var(--mut);line-height:1.7;margin:0">Seu cardápio já está no ar neste link:<br><b style="color:var(--ink);word-break:break-all">'+esc(shopUrl())+'</b> '
+ +'<button class="mini-btn light" onclick="copyShopLink()">Copiar link</button> '
+ +'<button class="mini-btn light" onclick="openShopLink()">Abrir cardápio ↗</button><br>'
  +'Você é o <b style="color:var(--ink)">proprietário</b> · login <b style="color:var(--ink)">'+esc(login)+'</b> · WhatsApp da loja '+esc(whatsapp)+'<br>'
  +'Teste grátis até <b style="color:var(--ink)">'+fmtDateTime(trialEndsAt)+'</b>. Depois, '+esc(assinatura.planName)+' por <b style="color:var(--ink)">'+BRL(plan)+'/mês</b> — nada foi cobrado agora.</p>'
  +'<div class="onbsteps"><span>🎨 1. Personalize cor, logo e favicon</span><span>🔑 2. Crie os usuários da equipe</span>'
@@ -4946,7 +4977,7 @@ function finishOnboarding(dest){
    if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
   },120);
  }
- toast('🎉 '+store.name+' no ar em '+store.slug+'.cozinhaia.com.br/cardapio · 3 dias grátis liberados!');
+ toast('🎉 '+store.name+' no ar em '+shopUrl()+' · 3 dias grátis liberados!');
 }
 
 
@@ -4992,7 +5023,7 @@ function vSaasDash(){
 function tenantRows(){
  var q=tenantSearch.trim().toLowerCase();
  return tenants.filter(function(t){return !q||(t.name+' '+t.email+' '+t.tel+' '+t.city).toLowerCase().indexOf(q)>=0}).map(function(t){
-  return '<tr><td><b>'+esc(t.name)+'</b><br><small style="color:var(--mut)">'+tenantHost(t)+'/cardapio</small></td>'
+  return '<tr><td><b>'+esc(t.name)+'</b><br><small style="color:var(--mut)">'+tenantPath(t)+'</small></td>'
   +'<td>'+esc(t.city)+'<br><small style="color:var(--mut)">'+esc(t.email)+'</small></td>'
   +'<td>'+BRL(t.plan)+'/mês</td><td><span class="tag '+(t.status==='Ativo'?'green':t.status==='Teste'?'amber':t.status==='Suspensa'?'grey':'')+'">'+(t.status==='Teste'?'Freemium 3 dias':t.status)+'</span>'
   +(t.trialEndsAt?'<br><small style="color:var(--mut)">'+(t.trialEndsAt>Date.now()?'termina '+fmtDateTime(t.trialEndsAt):'teste encerrado')+'</small>':'')+'</td>'
@@ -5007,15 +5038,17 @@ function vSaasTenants(){
  return phead('Restaurantes da plataforma','Cada restaurante é um tenant isolado, com cardápio, pedidos e assinatura próprios.')
  +'<div class="toolbar"><input type="search" placeholder="🔎 Buscar por nome, e-mail, telefone ou cidade…" value="'+esc(tenantSearch)+'" oninput="tenantSearch=this.value;document.getElementById(\'tenantRows\').innerHTML=tenantRows()" style="flex:1;min-width:240px">'
  +'<button class="btn sm" onclick="tenantNew()">+ Criar restaurante</button></div>'
- +'<div class="pcard"><div class="tblwrap"><table><thead><tr><th>Restaurante</th><th>Cidade / contato</th><th>Plano</th><th>Assinatura</th><th>Pedidos</th><th>Ações</th></tr></thead><tbody id="tenantRows">'+tenantRows()+'</tbody></table></div></div>';
+ +'<div class="pcard"><div class="tblwrap"><table class="tenantstable"><thead><tr><th>Restaurante</th><th>Cidade / contato</th><th>Plano</th><th>Assinatura</th><th>Pedidos</th><th>Ações</th></tr></thead><tbody id="tenantRows">'+tenantRows()+'</tbody></table></div></div>';
 }
 function tenantStatus(id,st){var t=tenants.find(function(x){return x.id===id});t.status=st;renderSuper();toast(st==='Suspensa'?'⏸ '+t.name+' suspenso':'✅ '+t.name+' ativo novamente')}
 function tenantDetail(id){
  var t=tenants.find(function(x){return x.id===id});
  openModal('<span class="tag '+(t.status==='Ativo'?'green':'amber')+'">'+t.status+'</span><h3 style="font-size:1.35rem;margin:12px 0 6px">'+esc(t.name)+'</h3>'
  +'<p style="color:var(--mut);line-height:1.7">Responsável: <b>'+esc(t.resp)+'</b><br>'+esc(t.email)+' · '+esc(t.tel)+'<br>'+esc(t.city)+' · cliente desde '+t.since
- +'<br>Cardápio: <b>'+tenantHost(t)+'/cardapio</b><br>Plano: <b>'+BRL(t.plan)+'/mês</b> · Pedidos no sistema: <b>'+t.orders+'</b></p>'
+ +'<br>Cardápio: <b style="word-break:break-all">'+esc(shopUrl('',t.slug))+'</b><br>Plano: <b>'+BRL(t.plan)+'/mês</b> · Pedidos no sistema: <b>'+t.orders+'</b></p>'
  +'<div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap"><button class="btn" style="flex:1" onclick="tenantEnter('+t.id+')">Acessar painel do restaurante</button>'
+ +'<button class="btn ghost" onclick="copyShopLink(\'\',\''+t.slug+'\')">Copiar link</button>'
+ +'<button class="btn ghost" onclick="tenantOpenMenu('+t.id+')">Abrir cardápio ↗</button>'
  +'<button class="btn ghost" onclick="closeModal()">Fechar</button></div>');
 }
 function tenantEnter(id){
@@ -5031,6 +5064,11 @@ function tenantEnter(id){
  $('loginBox').style.display='none';$('panelBox').style.display='grid';
  go('painel');renderPanel();
  toast('🏪 Você está no painel de '+t.name+' (contexto do tenant)');
+}
+function tenantOpenMenu(id){
+ var t=tenants.find(function(x){return x.id===id});if(!t)return;
+ closeModal();
+ location.hash=shopPath('',t.slug);
 }
 function tenantForm(t){
  return '<div class="field"><label>Nome do restaurante</label><input id="tfName" value="'+esc(t?t.name:'')+'"></div>'
@@ -5119,7 +5157,7 @@ function vSaasSettings(){
  +'<div class="field"><label>Nome da plataforma</label><input id="cfgPlatName" value="Cozinha IA"></div>'
  +'<div class="field"><label>Empresa operadora</label><input id="cfgPlatCompany" value="Agencia Info Tech Ltda"></div>'
  +'<div class="field"><label>E-mail de suporte</label><input id="cfgPlatEmail" value="suporte@agenciainfotech.com.br"></div>'
- +'<div class="field"><label>Remetente dos e-mails automáticos</label><input id="cfgPlatSender" value="Cozinha IA <nao-responda@cozinhaia.com.br>"></div>'
+ +'<div class="field"><label>Remetente dos e-mails automáticos</label><input id="cfgPlatSender" value="Cozinha IA <nao-responda@agenciainfotech.com.br>"></div>'
  +'<button class="btn sm" onclick="toast(\'⚙️ Configurações da plataforma salvas\')">Salvar configurações</button></div>'
  +'<div class="pcard"><h3>Notificações e identidade</h3>'
  +[['notifyTrial','Avisar fim do período de teste'],['notifyInvoice','Cobrança automática de fatura vencida'],['notifyNew','Novo restaurante cadastrado'],['notifyChurn','Cancelamento de assinatura']].map(function(n){
@@ -5150,11 +5188,9 @@ function vCardapio(){
  +'<button class="btn ghost sm" onclick="printQr()">🖨️ Preparar pra imprimir</button>'
  +'<button class="btn ghost sm" onclick="downloadQrSheet()">⬇ Folha mesas 1–12</button>'
  +'<button class="btn ghost sm" onclick="copyShopLink(qrMesa)">Copiar link</button>'
- +'<button class="btn ghost sm" onclick="go(\'loja\')">Abrir cardápio público</button></div>'
+ +'<button class="btn ghost sm" onclick="openShopLink(qrMesa)">Abrir link do cardápio ↗</button></div>'
   +'<p style="color:var(--mut);line-height:1.65;margin:16px 0 0;font-size:.9rem">Dica: imprime em papel fotográfico ou plastifica e põe num display acrílico. Com o número da mesa, o pedido já chega identificado daquela mesa.<br>'
- +(store.plan===200
-   ?'No plano de <b>R$ 200/mês</b> o QR passa a abrir o domínio próprio da loja (<b>www.'+esc(store.slug)+'.com.br/cardapio</b>) assim que ele estiver ativo — é só baixar o cartão de novo.'
-   :'O link usa o slug da loja na plataforma (<b>'+esc(store.slug)+'.cozinhaia.com.br</b>). No plano de <b>R$ 200/mês</b>, com domínio próprio, o QR passa a abrir <b>www.'+esc(store.slug)+'.com.br/cardapio</b> — é só baixar o cartão de novo.')
+ +'<br>O QR abre o link real do slug da loja neste endereço (<b style="word-break:break-all">'+esc(shopUrl(qrMesa))+'</b>) — escaneou, caiu no cardápio. No plano de <b>R$ 200/mês</b>, quando o domínio próprio da loja estiver ativo e apontado, é só baixar o cartão de novo que o QR passa a abrir por ele.'
  +'</p>'
  +'<div class="switchrow" style="margin-top:8px"><span>Loja '+(store.open?'<b style="color:var(--ok)">aberta</b>':'<b style="color:var(--bad)">fechada</b>')+' · até '+store.openUntil+'</span>'
  +'<button class="chip" onclick="store.open=!store.open;cmsSave();renderPanel()">'+(store.open?'Fechar loja':'Abrir loja')+'</button></div>'
@@ -5633,7 +5669,7 @@ function vIntegracoes(){
 function integracaoConfig(i){
  var it=integracoes[i];
  var isPay=it.cat==='pagamento',isPix=it.slug==='pix-direto';
- var webhook=it.webhook||('https://cozinhaia.com.br/webhooks/'+it.slug);
+ var webhook=it.webhook||(String(location.href||'').split('#')[0]+'#/webhooks/'+it.slug);
  openModal('<div class="ic" style="width:50px;height:50px;border-radius:15px;background:#ffedd9;display:grid;place-items:center;font-size:1.45rem;margin-bottom:14px">'+it.icon+'</div>'
  +'<h3 style="font-size:1.3rem;margin-bottom:8px">'+esc(it.name)+'</h3><p style="color:var(--mut);line-height:1.65;margin-top:0">'+esc(it.desc)+'</p>'
  +'<p><span class="tag '+(it.active?'green':(it.configured?'amber':'grey'))+'">'+intStatus(it)+'</span></p>'
@@ -5812,21 +5848,52 @@ function planChange(price){
   });
 }
 
-/* ================= INÍCIO ================= */
+/* ================= INÍCIO / ROTAS =================
+   Link do cardápio: #/cardapio/<slug> e #/cardapio/<slug>/mesa/<n>
+   Abre o cardápio real do restaurante do slug (nesta URL, sem 404). */
+function openMenuBySlug(slug,mesa){
+ slug=decodeURIComponent(String(slug||'')).toLowerCase();
+ shopMesa=mesa?decodeURIComponent(String(mesa)).slice(0,10):'';
+ if(slug&&slug!==store.slug){
+  var t=(typeof tenants!=='undefined'?tenants:[]).find(function(x){return x.slug===slug});
+  if(t){
+   store.name=t.name;store.slug=t.slug;store.plan=t.plan;
+   assinatura.plan=t.plan;
+   assinatura.planName=t.plan===200?'Sistema + domínio próprio':'Sistema completo';
+   assinatura.trialStartedAt=t.trialStartedAt||null;assinatura.trialEndsAt=t.trialEndsAt||null;
+   assinatura.status=t.status==='Teste'?'Freemium · 3 dias grátis':(t.status==='Ativo'?'Ativa':t.status);
+   iaConfig.name='Atendente '+t.name;
+   store.tag='Cardápio digital de '+t.name+' — peça pelo site e acompanhe em tempo real.';
+   if(t.tel)store.phone=t.tel;
+   printer.logo='';printer.logoName='';printer.logoSource='store';printer.logoInvert=false;
+   store.open=t.status!=='Suspensa';
+   resetStoreIdentity();renderCats();renderMenu();
+   if(t.status==='Suspensa')setTimeout(function(){toast('⏸ '+t.name+' está suspenso na plataforma — cardápio fechado pra pedidos')},350);
+  }else{
+   /* Slug novo (ex.: link criado no cadastro e aberto em outra aba):
+      o cardápio nasce do próprio slug, com o nome da loja derivado dele. */
+   var derived=slug.split('-').filter(Boolean).map(function(w){return w.charAt(0).toUpperCase()+w.slice(1)}).join(' ');
+   store.name=derived||store.name;store.slug=slug;
+   store.tag='Cardápio digital de '+store.name+' — peça pelo site e acompanhe em tempo real.';
+   iaConfig.name='Atendente '+store.name;
+   printer.logo='';printer.logoName='';printer.logoSource='store';printer.logoInvert=false;
+   resetStoreIdentity();renderCats();renderMenu();
+  }
+ }
+ go('loja');syncStoreIdentity();
+ if(shopMesa)toast('🪑 Cardápio de '+store.name+' · mesa '+shopMesa+' — pede que chega identificado na sua mesa');
+}
+function routeFromHash(){
+ var h=(location.hash||'').replace(/^#\/?/,'').split('/').filter(function(x){return x!==''});
+ if(h[0]==='cardapio'){openMenuBySlug(h[1]||store.slug,(h[2]==='mesa')?h[3]:'');return}
+ if(h[0]==='loja'){shopMesa='';go('loja');return}
+ if(h[0]==='home'){go('home');return}
+ if(h[0]==='super'){if(h[1])superTab=h[1];go('super');return}
+ if(h[0]==='painel'){if(h[1])panelTab=h[1];go('painel');return}
+}
 syncStoreIdentity();renderCats();renderMenu();syncCartFab();
-window.addEventListener('hashchange',function(){
- var h=(location.hash||'').replace('#/','').split('/');
- if(h[0]==='loja')go('loja');
- else if(h[0]==='home')go('home');
- else if(h[0]==='super'){if(h[1])superTab=h[1];go('super')}
- else if(h[0]==='painel'){if(h[1])panelTab=h[1];go('painel')}
-});
-(function(){
- var h=(location.hash||'').replace('#/','').split('/');
- if(h[0]==='loja')go('loja');
- else if(h[0]==='super'){if(h[1])superTab=h[1];go('super')}
- else if(h[0]==='painel'){go('painel')}
-})();
+window.addEventListener('hashchange',routeFromHash);
+routeFromHash();
 </script>
 </body>
 </html>
