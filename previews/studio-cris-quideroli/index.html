@@ -41,7 +41,9 @@
   --brand:#d98aa5;--brand2:#d9a97e;--brand-soft:#35222b;--gold:#d9b078;--shadow:0 18px 45px rgba(0,0,0,.45)}
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+section[id],header[id],.sec[id]{scroll-margin-top:96px}
+@media(max-width:900px){html{scroll-padding-top:88px}section[id],header[id],.sec[id]{scroll-margin-top:88px}}
 body{margin:0;font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.55;
   padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 img{max-width:100%;display:block}
@@ -361,6 +363,31 @@ input[type=color]{height:52px;padding:4px;cursor:pointer}
 .alert-list button{display:flex;justify-content:space-between;gap:1rem;align-items:center;text-align:left;border:1px solid var(--line);background:var(--bg2);border-radius:14px;padding:.8rem 1rem;min-height:52px;color:var(--ink);font-weight:600;width:100%}
 .alert-list button:hover{border-color:var(--brand)}
 @media(max-width:860px){.side{flex-wrap:wrap;overflow:visible}.side button{flex:1 1 42%;white-space:normal}}
+@media(max-width:640px){
+  .chat-fab{right:12px;padding:.65rem 1rem;font-size:.92rem;min-height:48px}
+  .chat-box{right:12px;bottom:calc(74px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .hero-info .wrap{gap:.35rem 1rem;padding-top:12px;padding-bottom:12px;font-size:.9rem;text-align:center;justify-content:center}
+  .slides{height:min(76vh,600px);min-height:480px}
+  .slide-txt p{font-size:1.02rem}
+  .sec{padding:52px 0}
+  .pkg{padding:28px 20px}
+  .compare{aspect-ratio:4/5}
+  .compare .lbl{font-size:.82rem;padding:.3rem .7rem}
+  .kpis{gap:10px}.kpi{padding:16px}.kpi b{font-size:1.65rem;overflow-wrap:anywhere}
+  .a-panel{padding:18px 14px}
+  .toolbar input,.toolbar select{min-width:0;flex:1 1 140px}
+  .toolbar .btn{flex:1 1 auto}
+  .occ{gap:10px}.occ div{padding:20px 12px}
+  .login-card{padding:28px 20px}
+  .modal{padding:10px}.modal-card{padding:22px 18px}
+  .sum-row b{overflow-wrap:anywhere}
+}
+@media(max-width:400px){
+  .logo b{font-size:1.32rem}
+  .hero-info .wrap span{flex:1 1 100%}
+  .slide-ctas .btn{flex:1 1 auto}
+  .steps span{min-width:0;font-size:.74rem}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -378,7 +405,7 @@ input[type=color]{height:52px;padding:4px;cursor:pointer}
     <a class="logo" href="#inicio"><b id="logoName">Cris Quideroli</b><span>Studio de Beleza</span></a>
     <div class="nav-links" id="navLinks"></div>
     <a class="btn btn-primary btn-sm nav-cta" href="#agendar">Agendar horário</a>
-    <button class="burger" id="burger" aria-label="Abrir menu">☰</button>
+    <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="navLinks">☰</button>
   </div></nav>
 
   <header class="hero" id="inicio">
@@ -498,7 +525,8 @@ input[type=color]{height:52px;padding:4px;cursor:pointer}
           <div class="sum-row"><span>Profissional</span><b id="sumPro">—</b></div>
           <div class="sum-row"><span>Data</span><b id="sumDate">—</b></div>
           <div class="sum-row"><span>Horário</span><b id="sumTime">—</b></div>
-          <div class="sum-row"><span>Valor</span><b id="sumPrice">a confirmar</b></div>
+          <div class="sum-row"><span>Valor do serviço</span><b id="sumPrice">Valor a confirmar</b></div>
+          <div class="sum-row"><span>Duração</span><b id="sumDuration">a confirmar</b></div>
         </div>
         <p>🕖 Ter a Sex, das 7h às 20h30<br>🕖 Sábado, das 7h às 18h30<br>🚫 Domingo e segunda: fechado</p>
         <p>📍 Rua Lauro Dip, 190 — Guaraçaí/SP<br>📞 <a href="tel:+5518996754949" style="color:#fff">(18) 99675-4949</a></p>
@@ -597,7 +625,7 @@ input[type=color]{height:52px;padding:4px;cursor:pointer}
     <div class="panel" style="margin-top:26px">
       <h3>Perguntas frequentes</h3>
       <details><summary>Quanto custa a maquiagem / produção?</summary>
-        <p>Os valores são <b>a confirmar</b> com a equipe, porque variam conforme o serviço e a ocasião (noiva, madrinha, debutante...). Solicite o agendamento online ou ligue para <a href="tel:+5518996754949">(18) 99675-4949</a> que a Cris passa o valor certinho.</p></details>
+        <p id="faqPrice">Os valores são <b>a confirmar</b> com a equipe, porque variam conforme o serviço e a ocasião (noiva, madrinha, debutante...). Solicite o agendamento online ou ligue para <a href="tel:+5518996754949">(18) 99675-4949</a> que a Cris passa o valor certinho.</p></details>
       <details><summary>Como funciona o Dia da Noiva?</summary>
         <p>O studio tem a Casa das Noivas, espaço dedicado ao Dia da Noiva, madrinhas, daminhas e debutantes, com atendimento exclusivo e agenda limitada para eventos. Você reserva a data pelo agendamento online e a equipe organiza a produção completa — maquiagem e penteado — com calma, no mesmo lugar.</p></details>
       <details><summary>Preciso agendar com antecedência?</summary>
@@ -788,10 +816,7 @@ function nextOpenDays(n){var out=[],d=new Date();while(out.length<n){if(HOURS[d.
   ];
   var bd=new Date();bd.setDate(12);
   state.clientsExtra.push({name:'Mariana Souza',phone:'',notes:'',birthday:isoOf(bd)});
-  state.cash=[
-    {id:uid(),date:days[0],desc:'Sinal — Dia da noiva (a confirmar)',type:'entrada',value:0},
-    {id:uid(),date:days[0],desc:'Produtos de maquiagem',type:'saida',value:0}
-  ];
+  state.cash=[];
 })();
 
 /* ---------- site: navegação, slides, serviços, galeria, horários ---------- */
@@ -801,9 +826,10 @@ function renderNav(){
     return '<a href="'+esc(m.href)+'">'+esc(m.label)+'</a>'}).join('')
     +'<a href="#" id="navLogin">Área da equipe</a>';
   $('#navLogin').addEventListener('click',function(e){e.preventDefault();showLogin()});
-  $$('#navLinks a').forEach(function(a){a.addEventListener('click',function(){$('#navLinks').classList.remove('open')})});
+  $$('#navLinks a').forEach(function(a){a.addEventListener('click',function(){$('#navLinks').classList.remove('open');$('#burger').setAttribute('aria-expanded','false')})});
 }
 function renderSlides(){
+  if(slideIdx>=state.settings.slides.length)slideIdx=0;
   var s=state.settings.slides[slideIdx],i=slideIdx;
   $('#slides').innerHTML='<div class="slide active"><img src="'+esc(s.img)+'" style="object-position:'+esc(s.pos||'center 30%')+'" alt="Produção de beleza: maquiagem e penteado">'
     +'<div class="slide-txt"><div class="wrap"><div class="inner">'
@@ -821,13 +847,15 @@ function goSlide(i){slideIdx=(i+state.settings.slides.length)%state.settings.sli
 function restartSlides(){clearInterval(slideTimer);
   if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)
     slideTimer=setInterval(function(){goSlide(slideIdx+1)},5500)}
-function priceLabel(s){return s.price!==''&&s.price!=null&&!isNaN(+s.price)?money(+s.price):'Valor a confirmar'}
+function hasPrice(x){return !!(x&&x.price!==''&&x.price!=null&&String(x.price).trim()!==''&&isFinite(+x.price)&&+x.price>0)}
+function priceLabel(s){return hasPrice(s)?money(+s.price):'Valor a confirmar'}
+function durationLabel(s){var d=s&&s.duration!=null?String(s.duration).trim():'';return d||'a confirmar'}
 function renderServices(){
   var act=state.services.filter(function(s){return s.active});
   $('#svcGrid').innerHTML=act.map(function(s){
     return '<article class="svc"><img src="'+esc(s.img)+'" alt="'+esc(s.name)+'">'
       +'<div class="svc-body"><h3>'+esc(s.name)+'</h3><p>'+esc(s.desc)+'</p>'
-      +'<div class="svc-meta"><span class="price">'+priceLabel(s)+'</span><span class="dur">⏱ Duração '+esc(s.duration)+'</span></div>'
+      +'<div class="svc-meta"><span class="price">'+priceLabel(s)+'</span><span class="dur">⏱ Duração '+esc(durationLabel(s))+'</span></div>'
       +'<button class="btn btn-soft" data-book="'+esc(s.name)+'">Agendar este serviço</button></div></article>'}).join('')
     ||'<p style="color:var(--muted)">Nenhum serviço ativo no momento.</p>';
   $$('#svcGrid [data-book]').forEach(function(b){b.addEventListener('click',function(){prefillBooking(b.dataset.book)})});
@@ -928,11 +956,11 @@ function renderPackages(){
     return '<article class="pkg'+(x.tag?' featured':'')+'">'+(x.tag?'<span class="tag">'+esc(x.tag)+'</span>':'')
       +'<h3>'+esc(x.name)+'</h3><p>'+esc(x.desc)+'</p><ul>'
       +x.items.map(function(i){return '<li>'+esc(i)+'</li>'}).join('')+'</ul>'
-      +'<div class="svc-meta"><span class="price">'+(x.price!==''&&!isNaN(+x.price)?money(+x.price):'Valor a confirmar')+'</span></div>'
+      +'<div class="svc-meta"><span class="price">'+priceLabel(x)+'</span></div>'
       +'<button class="btn btn-primary" data-pkg="'+esc(x.name)+'">Reservar este pacote</button></article>'}).join('')
     ||'<p style="color:var(--muted)">Pacotes a confirmar com a equipe pelo (18) 99675-4949.</p>';
   $$('#pkgGrid [data-pkg]').forEach(function(b){b.addEventListener('click',function(){
-    prefillBooking('Dia da noiva');
+    prefillBooking(/madrinha/i.test(b.dataset.pkg)?'Produção completa':'Dia da noiva');
     $('#bkNotes').value='Tenho interesse no pacote: '+b.dataset.pkg;
     toast('Pacote '+b.dataset.pkg+' anotado — escolha data e horário 👰')})});
 }
@@ -940,6 +968,22 @@ function renderCompare(){
   var c=state.settings.compare;
   $('#cmpA').src=c.a;$('#cmpB').src=c.b;
   $('#cmpLblA').textContent=c.labelA;$('#cmpLblB').textContent=c.labelB;
+}
+function renderFaqPrice(){
+  var el=$('#faqPrice');if(!el)return;
+  var priced=state.services.filter(function(x){return x.active&&hasPrice(x)});
+  var pricedPkg=state.packages.filter(function(x){return x.active&&hasPrice(x)});
+  if(!priced.length&&!pricedPkg.length){
+    el.innerHTML='Os valores são <b>a confirmar</b> com a equipe, porque variam conforme o serviço e a ocasião (noiva, madrinha, debutante...). '
+      +'Solicite o agendamento online ou ligue para <a href="tel:+5518996754949">(18) 99675-4949</a> que a Cris passa o valor certinho.';
+    return;
+  }
+  el.innerHTML=priced.map(function(x){
+      return '<b>'+esc(x.name)+':</b> '+priceLabel(x)+' · duração '+esc(durationLabel(x))}).join('<br>')
+    +(pricedPkg.length?(priced.length?'<br>':'')+pricedPkg.map(function(x){
+      return '<b>Pacote '+esc(x.name)+':</b> '+priceLabel(x)}).join('<br>'):'')
+    +'<br>Os demais serviços e pacotes são <b>a confirmar</b> com a equipe pelo '
+    +'<a href="tel:+5518996754949">(18) 99675-4949</a>.';
 }
 function renderReviews(){
   var ok=state.reviews.filter(function(r){return r.approved});
@@ -959,7 +1003,8 @@ function updateSummary(){
   var iso=$('#bkDate').value;
   $('#sumDate').textContent=iso?(DOW[dowOf(iso)]+', '+fmtDate(iso)):'—';
   $('#sumTime').textContent=bkTime||'—';
-  $('#sumPrice').textContent=svc?priceLabel(svc):'a confirmar';
+  $('#sumPrice').textContent=svc?priceLabel(svc):'Valor a confirmar';
+  $('#sumDuration').textContent=svc?durationLabel(svc):'a confirmar';
   var step=!$('#bkService').value?0:(!iso||!bkTime)?1:2;
   $$('#bookSteps span').forEach(function(s,i){s.classList.toggle('on',i<=step)});
 }
@@ -972,6 +1017,7 @@ function prefillBooking(service){
   toast('Serviço selecionado: '+service+' — agora escolha data e horário 💄');
 }
 $('#bkDate').min=todayIso();
+$('#bkDate').max=isoOf(new Date(Date.now()+365*864e5));
 ['bkService','bkPro','bkDate'].forEach(function(id){
   document.getElementById(id).addEventListener('change',function(){
     if(id!=='bkService')renderSlots();else updateSummary();
@@ -1005,30 +1051,48 @@ $('#bookForm').addEventListener('submit',function(e){
   state.coupons.push({id:uid(),code:retCode,benefit:'Benefício de retorno a definir pela equipe',active:true,uses:0});
   $('#successCoupon').innerHTML='🎁 Cupom de retorno para a próxima visita: <span class="proto">'+retCode+'</span><br><small style="color:var(--muted)">Benefício a confirmar com a equipe no próximo atendimento.</small>'
     +(coupon?'<br><small style="color:var(--ok)">Cupom '+esc(couponCode)+' aplicado nesta solicitação ✓</small>':'');
+  var svcObj=state.services.filter(function(s){return s.name===svc})[0];
   $('#successTxt').textContent=name.split(' ')[0]+', seu '+svc.toLowerCase()+' com '+pro+' foi solicitado para '
-    +DOW[dowOf(iso)].toLowerCase()+', '+fmtDate(iso)+', às '+bkTime+'.';
+    +DOW[dowOf(iso)].toLowerCase()+', '+fmtDate(iso)+', às '+bkTime
+    +'. Valor: '+priceLabel(svcObj).toLowerCase()+' · duração: '+durationLabel(svcObj)+'.';
   $('#successProto').textContent='Protocolo '+proto;
   $('#bookForm').classList.add('hidden');$('#bookSuccess').classList.remove('hidden');
   toast('Agendamento solicitado ✓ Protocolo '+proto);
-  botSay('Recebi sua solicitação, '+name.split(' ')[0]+'! 💄\n'+svc+' · '+fmtDate(iso)+' às '+bkTime+' com '+pro+'.\nProtocolo '+proto+'. A equipe confirma pelo seu WhatsApp.');
+  botSay('Recebi sua solicitação, '+name.split(' ')[0]+'! 💄\n'+svc+' · '+fmtDate(iso)+' às '+bkTime+' com '+pro
+    +'.\nValor: '+priceLabel(svcObj).toLowerCase()+' · duração: '+durationLabel(svcObj)
+    +'.\nProtocolo '+proto+'. A equipe confirma pelo seu WhatsApp.');
 });
 $('#bookAgain').addEventListener('click',function(){
   $('#bookForm').reset();bkTime='';renderBookingOptions();renderSlots();
   $('#bookForm').classList.remove('hidden');$('#bookSuccess').classList.add('hidden');
 });
 $$('[data-book-service]').forEach(function(a){a.addEventListener('click',function(){prefillBooking(a.dataset.bookService)})});
-$('#burger').addEventListener('click',function(){$('#navLinks').classList.toggle('open')});
+$('#burger').addEventListener('click',function(){
+  var open=$('#navLinks').classList.toggle('open');
+  this.setAttribute('aria-expanded',open?'true':'false');
+  this.setAttribute('aria-label',open?'Fechar menu':'Abrir menu')});
+document.addEventListener('keydown',function(e){
+  if(e.key!=='Escape')return;
+  $('#navLinks').classList.remove('open');
+  $('#burger').setAttribute('aria-expanded','false');
+  $('#lightbox').classList.remove('open');
+  $('#chatBox').classList.remove('open');
+  if(typeof closeModal==='function')closeModal();
+});
 $('#lbClose').addEventListener('click',function(){$('#lightbox').classList.remove('open')});
 $('#lightbox').addEventListener('click',function(e){if(e.target===this)this.classList.remove('open')});
 $('#year').textContent=new Date().getFullYear();
 
 /* ---------- lista de espera, avaliacao, comparador ---------- */
 $('#wlDate').min=todayIso();
+$('#wlDate').max=isoOf(new Date(Date.now()+365*864e5));
 $('#waitForm').addEventListener('submit',function(e){
   e.preventDefault();
   var name=$('#wlName').value.trim(),phone=$('#wlPhone').value.trim();
   if(name.length<2){$('#wlErr').textContent='Informe seu nome.';return}
   if(phone.replace(/\D/g,'').length<10){$('#wlErr').textContent='Informe um WhatsApp válido com DDD.';return}
+  if($('#wlDate').value&&($('#wlDate').value<todayIso()||!HOURS[dowOf($('#wlDate').value)])){
+    $('#wlErr').textContent='Escolha uma data de terça a sábado, a partir de hoje.';return}
   $('#wlErr').textContent='';
   state.waitlist.push({id:uid(),name:name,phone:phone,service:$('#wlService').value,
     date:$('#wlDate').value,notes:$('#wlNotes').value.trim(),status:'aguardando'});
@@ -1088,7 +1152,7 @@ function renderQuick(){
 }
 function serviceListTxt(){
   return 'Nossos serviços 💄\n'+state.services.filter(function(s){return s.active}).map(function(s){
-    return '• '+s.name+' — '+priceLabel(s).toLowerCase()}).join('\n')
+    return '• '+s.name+' — '+priceLabel(s).toLowerCase()+' · duração '+durationLabel(s)}).join('\n')
     +'\n\nToque em “Agendar horário” que eu te levo direto para a reserva.';
 }
 function handleChat(raw){
@@ -1106,10 +1170,22 @@ function handleChat(raw){
     setTimeout(function(){$('#chatBox').classList.remove('open');
       document.getElementById('agendar').scrollIntoView({behavior:'smooth'})},900);return;
   }
+  if(/preco|valor|quanto custa|custa/.test(t)){
+    if(svcHit){botReply(svcHit.name+': '+priceLabel(svcHit).toLowerCase()+' · duração '+durationLabel(svcHit)+'. 💰\nA equipe confirma o valor certinho no atendimento: (18) 99675-4949.')}
+    else botReply(serviceListTxt()+'\n\nPacotes 👰\n'
+      +state.packages.filter(function(x){return x.active}).map(function(x){
+        return '• '+x.name+' — '+priceLabel(x).toLowerCase()}).join('\n')
+      +'\n\nItem sem valor aqui é a confirmar com a equipe: (18) 99675-4949. 💰');
+    return}
+  if(/duracao|quanto tempo|demora|dura quanto/.test(t)){
+    botReply(svcHit
+      ?'A duração de '+svcHit.name.toLowerCase()+' é '+durationLabel(svcHit)+'. ⏱ A equipe confirma o tempo certinho ao fechar seu horário.'
+      :'A duração de cada produção é a confirmar com a equipe, conforme o serviço e a ocasião. ⏱ Me diga qual serviço você procura que eu te oriento.');
+    return}
   if(/servic|make|maquiagem|penteado|tranca|semi|producao/.test(t)){botReply(serviceListTxt());return}
   if(/pacote/.test(t)){
     botReply('Nossos pacotes 👰\n'+state.packages.filter(function(x){return x.active}).map(function(x){
-      return '• '+x.name+' — valor a confirmar'}).join('\n')
+      return '• '+x.name+' — '+priceLabel(x).toLowerCase()}).join('\n')
       +'\n\nAbri a seção de pacotes para você ver o que cada um inclui.');
     setTimeout(function(){$('#chatBox').classList.remove('open');
       document.getElementById('pacotes').scrollIntoView({behavior:'smooth'})},900);return}
@@ -1123,8 +1199,6 @@ function handleChat(raw){
       document.getElementById('avaliacoes').scrollIntoView({behavior:'smooth'})},900);return}
   if(/cupom|desconto|retorno/.test(t)){
     botReply('Quem agenda pelo site recebe um cupom de retorno para a próxima visita 🎁 O benefício é confirmado pela equipe no atendimento. Quer agendar?');return}
-  if(/preco|valor|quanto|custa/.test(t)){
-    botReply('Os valores são a confirmar com a equipe, porque variam conforme o serviço e a ocasião (noiva, madrinha, debutante...). 💰\nSolicite o agendamento online ou ligue para (18) 99675-4949 que a Cris passa o valor certinho.');return}
   if(/horario|abre|fecha|funcionamento|domingo|segunda|sabado/.test(t)){
     botReply('Funcionamos de terça a sexta, das 7h às 20h30, e sábado das 7h às 18h30. 🕖\nDomingo e segunda o studio fica fechado.');return}
   if(/endereco|onde|local|chegar|mapa/.test(t)){
@@ -1134,7 +1208,7 @@ function handleChat(raw){
   if(/telefone|whats|contato|ligar/.test(t)){
     botReply('Você fala com o studio pelo (18) 99675-4949 📞 e no Instagram @cris_quideroli 📸');return}
   if(/pagamento|cartao|pix|debito|credito/.test(t)){
-    botReply('As formas de pagamento e o valor do serviço são confirmados pela equipe no atendimento 💄. Quer que eu te ajude a agendar?');return}
+    botReply('As formas de pagamento são confirmadas pela equipe no atendimento 💄. Os valores de cada serviço você vê tocando em “💰 Preços” — item sem valor é a confirmar. Quer que eu te ajude a agendar?');return}
   if(/oi|ola|bom dia|boa tarde|boa noite/.test(t)){
     botReply('Olá! 💄 Que bom te ver por aqui. Quer agendar um horário, conhecer os serviços ou saber do Dia da Noiva?');return}
   if(/obrigad|valeu/.test(t)){botReply('Por nada! 💖 Qualquer dúvida é só chamar. Te esperamos no studio!');return}
@@ -1166,7 +1240,7 @@ var TAB_LABEL={overview:'📊 Visão geral',agenda:'📅 Agenda',pacotes:'👰 P
 function showSite(){
   $('#siteView').classList.remove('hidden');$('#loginView').classList.remove('open');
   $('#adminView').classList.remove('open');$('#chatFab').classList.remove('hidden');
-  renderNav();renderSlides();renderServices();renderPackages();renderCompare();renderReviews();renderBookingOptions();renderSlots();applyColors();
+  renderNav();renderSlides();renderServices();renderPackages();renderCompare();renderReviews();renderFaqPrice();renderBookingOptions();renderSlots();applyColors();
   window.scrollTo(0,0);
 }
 function showLogin(){
@@ -1340,6 +1414,8 @@ function reminderBox(a){
   var msg='Olá, '+a.client.split(' ')[0]+'! 💄 Aqui é do Studio Cris Quideroli. '
     +(a.status==='pendente'?'Recebemos sua solicitação e estamos confirmando: ':'Passando para confirmar seu horário: ')
     +a.service+' no dia '+fmtDate(a.date)+' ('+DOW[dowOf(a.date)].toLowerCase()+') às '+a.time+' com '+a.pro+'. '
+    +'Valor: '+priceLabel(state.services.filter(function(s){return s.name===a.service})[0]).toLowerCase()
+    +' · duração: '+durationLabel(state.services.filter(function(s){return s.name===a.service})[0])+'. '
     +'Estamos na Rua Lauro Dip, 190 — Guaraçaí/SP. Qualquer imprevisto, avise por aqui. Te esperamos! ✨'
     +(a.protocol?' (Protocolo '+a.protocol+')':'');
   openModal('<h3>💬 Lembrete / confirmação</h3>'
@@ -1510,7 +1586,7 @@ function vServicos(){
     +state.services.map(function(s){
       return '<tr><td class="no-l"><img class="thumb" src="'+esc(s.img)+'" alt=""></td>'
         +'<td data-l="Serviço"><b>'+esc(s.name)+'</b><br><small style="color:var(--muted)">'+esc(s.desc)+'</small></td>'
-        +'<td data-l="Preço">'+priceLabel(s)+'</td><td data-l="Duração">'+esc(s.duration)+'</td>'
+        +'<td data-l="Preço">'+priceLabel(s)+'</td><td data-l="Duração">'+esc(durationLabel(s))+'</td>'
         +'<td data-l="No site">'+(s.active?'<span class="badge b-confirmado">visível</span>':'<span class="badge b-bloqueio">oculto</span>')+'</td>'
         +'<td class="no-l"><div class="row-btns"><button class="icon-btn" data-edit-svc="'+s.id+'">Editar</button>'
         +'<button class="icon-btn danger" data-del-svc="'+s.id+'">Excluir</button></div></td></tr>'}).join('')
@@ -1546,7 +1622,7 @@ function editService(s){
   $('#svcForm').addEventListener('submit',function(e){
     e.preventDefault();
     var data={name:$('#sfName').value.trim(),desc:$('#sfDesc').value.trim(),
-      price:$('#sfPrice').value,duration:$('#sfDuration').value.trim()||'a confirmar',
+      price:(+$('#sfPrice').value>0?$('#sfPrice').value:''),duration:$('#sfDuration').value.trim()||'a confirmar',
       img:img,active:$('#sfActive').checked};
     if(!data.name)return;
     if(isNew){data.id=uid();state.services.push(data);toast('Serviço criado e publicado no site ✓')}
@@ -1705,8 +1781,7 @@ function clientHistory(name){
 function vFinanceiro(){
   var done=state.appointments.filter(function(a){return a.status==='concluido'});
   var priced=done.filter(function(a){
-    var s=state.services.filter(function(x){return x.name===a.service})[0];
-    return s&&s.price!==''&&!isNaN(+s.price)});
+    return hasPrice(state.services.filter(function(x){return x.name===a.service})[0])});
   var receita=priced.reduce(function(sum,a){
     return sum+ +state.services.filter(function(x){return x.name===a.service})[0].price},0);
   var entradas=state.cash.filter(function(c){return c.type==='entrada'})
@@ -1717,8 +1792,8 @@ function vFinanceiro(){
     '<div class="kpis">'
     +'<div class="kpi"><small>Atendimentos concluídos</small><b>'+done.length+'</b><span>'+priced.length+' com preço definido</span></div>'
     +'<div class="kpi"><small>Receita de serviços</small><b>'+(priced.length?money(receita):'a confirmar')+'</b><span>defina preços em Serviços</span></div>'
-    +'<div class="kpi"><small>Entradas no caixa</small><b>'+money(entradas)+'</b><span>lançamentos manuais</span></div>'
-    +'<div class="kpi"><small>Saldo do caixa</small><b>'+money(entradas-saidas)+'</b><span>entradas − saídas ('+money(saidas)+')</span></div>'
+    +'<div class="kpi"><small>Entradas no caixa</small><b>'+(state.cash.length?money(entradas):'a confirmar')+'</b><span>lançamentos manuais</span></div>'
+    +'<div class="kpi"><small>Saldo do caixa</small><b>'+(state.cash.length?money(entradas-saidas):'a confirmar')+'</b><span>'+(state.cash.length?'entradas − saídas ('+money(saidas)+')':'sem lançamentos ainda')+'</span></div>'
     +'</div>'
     +'<div class="a-panel"><h3>Caixa</h3><p class="hint">Lance sinais, vendas e despesas. Formas de pagamento a confirmar com a equipe.</p>'
     +'<div class="toolbar"><button class="btn btn-primary btn-sm" id="cashNew">+ Novo lançamento</button></div>'
@@ -1881,7 +1956,7 @@ function vRelatorios(){
 }
 function revenueOf(a){
   var sv=state.services.filter(function(x){return x.name===a.service})[0];
-  return sv&&sv.price!==''&&!isNaN(+sv.price)?+sv.price:null;
+  return hasPrice(sv)?+sv.price:null;
 }
 function revenuePanels(){
   var done=visibleAppts().filter(function(a){return a.status==='concluido'});
@@ -1968,7 +2043,7 @@ function vPacotes(){
       return '<tr><td data-l="Pacote"><b>'+esc(x.name)+'</b>'+(x.tag?'<br><span class="chip">'+esc(x.tag)+'</span>':'')
         +'<br><small style="color:var(--muted)">'+esc(x.desc)+'</small></td>'
         +'<td data-l="Inclui">'+x.items.map(esc).join('<br>')+'</td>'
-        +'<td data-l="Preço">'+(x.price!==''&&!isNaN(+x.price)?money(+x.price):'a confirmar')+'</td>'
+        +'<td data-l="Preço">'+priceLabel(x)+'</td>'
         +'<td data-l="No site">'+(x.active?'<span class="badge b-confirmado">visível</span>':'<span class="badge b-bloqueio">oculto</span>')+'</td>'
         +'<td class="no-l"><div class="row-btns"><button class="icon-btn" data-edit-pkg="'+x.id+'">Editar</button>'
         +'<button class="icon-btn danger" data-del-pkg="'+x.id+'">Excluir</button></div></td></tr>'}).join('')
@@ -2000,7 +2075,7 @@ function editPackage(x){
   $('#pkgForm').addEventListener('submit',function(e){
     e.preventDefault();
     var data={name:$('#pkName').value.trim(),tag:$('#pkTag').value.trim(),
-      desc:$('#pkDesc').value.trim(),price:$('#pkPrice').value,active:$('#pkActive').checked,
+      desc:$('#pkDesc').value.trim(),price:(+$('#pkPrice').value>0?$('#pkPrice').value:''),active:$('#pkActive').checked,
       items:$('#pkItems').value.split('\n').map(function(i){return i.trim()}).filter(Boolean)};
     if(!data.name)return;
     if(isNew){data.id=uid();state.packages.push(data);toast('Pacote publicado no site 👰')}
@@ -2194,7 +2269,7 @@ function vFidelidade(){
 
 /* ---------- início ---------- */
 renderNav();renderSlides();restartSlides();renderServices();renderPackages();
-renderCompare();renderReviews();renderHours();
+renderCompare();renderReviews();renderFaqPrice();renderHours();
 renderBookingOptions();renderSlots();applyColors();
 </script>
 </body>
